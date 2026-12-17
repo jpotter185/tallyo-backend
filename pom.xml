@@ -30,7 +30,7 @@
 		<java.version>17</java.version>
 		<spring-ai.version>2.1.0</spring-ai.version>
 		<!-- Newer than the 2.0.0 Spring AI 2.0.1 ships with; internet-facing, so keep it current. -->
-		<mcp-sdk.version>2.2.0</mcp-sdk.version>
+		<mcp-sdk.version>2.2.1</mcp-sdk.version>
 	</properties>
 	<dependencyManagement>
 		<dependencies>
