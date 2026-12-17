@@ -113,20 +113,33 @@ public interface GameRepository extends JpaRepository<Game, Long> {
             """, nativeQuery = true)
     CurrentContext findCurrentContext(@Param("league") String league, @Param("now") Instant now);
 
-    // Leagues (enum names) the live-update job should poll: a game is live, or
-    // its start time has passed but it's still marked scheduled. The scheduled
+    // Leagues (enum names) the live-update job should poll: a game has started
+    // and isn't final yet, or its start time has passed but it's still marked
+    // scheduled. "Started and not final" goes by ESPN's completed flag rather
+    // than a list of live status names, so pauses (STATUS_DELAYED, rain delays,
+    // suspensions) keep being polled until the game finishes. The scheduled
     // window is short so a postponed/moved game ESPN never flips to live can't
     // keep polling going all night; the daily schedule refresh picks it up.
     @Query(value = "SELECT DISTINCT league " +
             "FROM games " +
             "WHERE (" +
-            "  game_status IN ('STATUS_IN_PROGRESS', 'STATUS_HALFTIME', 'STATUS_END_PERIOD') " +
-            "  AND iso_date >= NOW() - INTERVAL '24 hours'" +
+            "  final_game IS NOT TRUE " +
+            "  AND game_status NOT IN ('STATUS_SCHEDULED', 'STATUS_POSTPONED', 'STATUS_CANCELED') " +
+            "  AND iso_date <= NOW() AND iso_date >= NOW() - INTERVAL '24 hours'" +
             ") OR (" +
             "  game_status = 'STATUS_SCHEDULED' " +
             "  AND iso_date <= NOW() AND iso_date >= NOW() - INTERVAL '4 hours'" +
             ")", nativeQuery = true)
     List<String> findLeaguesNeedingUpdate();
+
+    // Games that started in [after, before) but were never stored as final:
+    // the live job stopped polling before ESPN marked them completed. The
+    // daily refresh re-fetches these.
+    @Query("SELECT g FROM Game g WHERE (g.finalGame IS NULL OR g.finalGame = false) " +
+            "AND g.gameStatus NOT IN ('STATUS_SCHEDULED', 'STATUS_POSTPONED', 'STATUS_CANCELED') " +
+            "AND g.isoDate >= :after AND g.isoDate < :before")
+    List<Game> findUnfinishedStartedGames(@Param("after") Instant after,
+                                          @Param("before") Instant before);
 
     @Query(value = "SELECT DISTINCT iso_date " +
             "FROM games " +

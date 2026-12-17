@@ -24,6 +24,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionTemplate;
 
+import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
@@ -44,6 +45,9 @@ public class GameServiceImpl implements GameService {
     private static final Set<String> AWAITING_PLAY_STATUSES =
             Set.of("STATUS_SCHEDULED", "STATUS_POSTPONED");
     private static final int SCHEDULE_LOOKBACK_DAYS = 7;
+    private static final Duration LIVE_JOB_WINDOW = Duration.ofHours(24);
+    private static final Duration UNFINISHED_REPAIR_LOOKBACK = Duration.ofDays(365);
+    private static final ZoneId ESPN_SCOREBOARD_ZONE = ZoneId.of("America/New_York");
 
     private final GameRepository gameRepository;
     private final EspnService espnService;
@@ -281,7 +285,55 @@ public class GameServiceImpl implements GameService {
                 logger.error("Schedule refresh failed for {}: {}", league, e.getMessage());
             }
         }
+        try {
+            repairUnfinishedGames();
+        } catch (Exception e) {
+            logger.error("Unfinished game repair failed: {}", e.getMessage());
+        }
         logger.info("Finished refreshing schedules in {}ms", System.currentTimeMillis() - startTime);
+    }
+
+    // A game the live job stopped polling before ESPN marked it completed
+    // (e.g. a status it didn't treat as live) would otherwise stay stuck
+    // mid-game forever: the schedule refresh never overwrites started games.
+    // Re-fetch each one from its scoreboard day (ESPN keys those by Eastern
+    // date) and save it with its summary. Games from the last 24h are left to
+    // the live job; older than a year are left alone.
+    private void repairUnfinishedGames() {
+        Instant now = Instant.now();
+        List<Game> stuck = gameRepository.findUnfinishedStartedGames(
+                now.minus(UNFINISHED_REPAIR_LOOKBACK), now.minus(LIVE_JOB_WINDOW));
+        if (stuck.isEmpty()) {
+            return;
+        }
+        logger.info("Re-fetching {} started but unfinished games: {}",
+                stuck.size(), stuck.stream().map(Game::getId).toList());
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd");
+        Map<League, Map<LocalDate, Set<Integer>>> byLeagueAndDay = stuck.stream()
+                .filter(game -> game.getLeague() != null && !game.getLeague().isRetired())
+                .collect(Collectors.groupingBy(Game::getLeague,
+                        Collectors.groupingBy(game -> game.getIsoDate().atZone(ESPN_SCOREBOARD_ZONE).toLocalDate(),
+                                Collectors.mapping(Game::getId, Collectors.toSet()))));
+        int repaired = 0;
+        for (Map.Entry<League, Map<LocalDate, Set<Integer>>> leagueEntry : byLeagueAndDay.entrySet()) {
+            League league = leagueEntry.getKey();
+            for (Map.Entry<LocalDate, Set<Integer>> dayEntry : leagueEntry.getValue().entrySet()) {
+                String day = dayEntry.getKey().format(formatter);
+                try {
+                    List<Game> refetched = espnService.fetchGames(league, day, day, false).stream()
+                            .filter(game -> dayEntry.getValue().contains(game.getId()))
+                            .toList();
+                    updateLiveGames(league, refetched);
+                    repaired += (int) refetched.stream()
+                            .filter(game -> Boolean.TRUE.equals(game.getFinalGame()))
+                            .count();
+                } catch (Exception e) {
+                    logger.error("Could not re-fetch unfinished {} games for {}: {}",
+                            league, day, e.getMessage());
+                }
+            }
+        }
+        logger.info("Re-fetched unfinished games: {} of {} now final", repaired, stuck.size());
     }
 
     // A schedule-only Game carries null stats/leaders/scoringPlays collections;

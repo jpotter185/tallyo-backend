@@ -11,6 +11,7 @@ import org.mockito.InOrder;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.support.TransactionTemplate;
 
+import java.time.Instant;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -135,6 +136,39 @@ class GameServiceImplTest {
 
         verify(gameRepository, never()).deleteStatsByGameIds(anyList());
         verify(gameRepository, never()).deleteGamesByIds(anyList());
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void stuckUnfinishedGameIsRefetchedFromItsEasternScoreboardDay() {
+        // Monday night kickoff: Nov 24 01:15 UTC is Nov 23 on ESPN's scoreboard.
+        Game stuck = Game.builder().id(7).league(League.NFL).gameStatus("STATUS_DELAYED")
+                .finalGame(false).isoDate(Instant.parse("2026-11-24T01:15:00Z")).build();
+        Game nowFinal = Game.builder().id(7).league(League.NFL).gameStatus("STATUS_FINAL")
+                .finalGame(true).isoDate(stuck.getIsoDate()).build();
+        Game otherGameThatDay = Game.builder().id(8).league(League.NFL).gameStatus("STATUS_FINAL")
+                .finalGame(true).isoDate(stuck.getIsoDate()).build();
+        when(gameRepository.findUnfinishedStartedGames(any(), any())).thenReturn(List.of(stuck));
+        when(espnService.fetchGames(League.NFL, "20261123", "20261123", false))
+                .thenReturn(List.of(otherGameThatDay, nowFinal));
+        when(gameRepository.findAllById(List.of(7L))).thenReturn(List.of(stuck));
+
+        service.refreshSchedulesDaily();
+
+        verify(espnService).attachStatsToGame(nowFinal, League.NFL);
+        verify(espnService, never()).attachStatsToGame(otherGameThatDay, League.NFL);
+        ArgumentCaptor<List<Game>> saved = ArgumentCaptor.forClass(List.class);
+        verify(gameRepository, org.mockito.Mockito.atLeastOnce()).saveAll(saved.capture());
+        assertThat(saved.getAllValues()).contains(List.of(nowFinal));
+    }
+
+    @Test
+    void noUnfinishedGamesMakesNoScoreboardCalls() {
+        when(gameRepository.findUnfinishedStartedGames(any(), any())).thenReturn(List.of());
+
+        service.refreshSchedulesDaily();
+
+        verify(espnService, never()).fetchGames(any(League.class), anyString(), anyString(), anyBoolean());
     }
 
     private Game game(int id, String status, boolean finalGame) {
