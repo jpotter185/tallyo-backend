@@ -7,6 +7,13 @@ on:
     # Docs-only changes don't need a redeploy
     paths-ignore:
       - "**.md"
+  # Started by dependabot-review.yml after it merges (a merge made with GITHUB_TOKEN does not trigger push), or by hand
+  workflow_dispatch:
+
+# One deploy at a time (two merges close together would otherwise git pull + compose up at once)
+concurrency:
+  group: deploy
+  cancel-in-progress: false
 
 jobs:
   deploy:

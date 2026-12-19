@@ -27,6 +27,8 @@ Dependabot (`.github/dependabot.yml`) opens weekly grouped PRs for Maven, the `d
 - **`liquibase/liquibase`**: stay on 4.x. 5.0's image ships without JDBC drivers, so the `migrate` service would lose the Postgres driver (it would need `lpm add postgresql` in a custom image).
 - **`postgres`**: a major needs a dump/restore, not a tag change.
 
+`.github/workflows/dependabot-review.yml` merges low-risk Dependabot PRs by itself and then starts `deploy.yml`. All three gates must pass: a policy check (patch or minor only; only `pom.xml`, the Maven wrapper, `dockerfile` or `docker-compose.yml` changed; never GitHub Actions, `postgres`, `liquibase`, `eclipse-temurin`, Hibernate or a Spring Boot minor), `./mvnw test` plus a boot against Postgres 15 with migrations, and a read-only Claude review that answers `LOW`. Every other PR gets a comment saying why and waits for a human. Maven and Docker updates wait 5 days after release (`cooldown`); security updates do not. The workflow needs `CLAUDE_CODE_OAUTH_TOKEN` as a Dependabot secret.
+
 ## Architecture
 
 Package root: `com.tallyo.tallyo_backend`. Flow for a request: `controller` → `service` (business logic, calls `EspnService` for live data or `GameRepository` for stored data) → `mapper` converts between ESPN `model` objects, JPA `entity` objects, and response `dto` objects.

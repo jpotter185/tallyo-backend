@@ -4,6 +4,10 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # Wait 5 days after a release before proposing it (lets hijacked or broken releases get pulled first;
+    # security updates skip this)
+    cooldown:
+      default-days: 5
     open-pull-requests-limit: 5
     groups:
       minor-and-patch:
@@ -13,6 +17,10 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # Wait 5 days after a release before proposing it (lets hijacked or broken releases get pulled first;
+    # security updates skip this)
+    cooldown:
+      default-days: 5
     ignore:
       # Only run on Java LTS releases (25, 29, ...); bump the major by hand
       - dependency-name: "eclipse-temurin"
@@ -22,6 +30,10 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # Wait 5 days after a release before proposing it (lets hijacked or broken releases get pulled first;
+    # security updates skip this)
+    cooldown:
+      default-days: 5
     ignore:
       # Postgres major upgrades need a dump/restore or pg_upgrade; bump by hand
       - dependency-name: "postgres"
