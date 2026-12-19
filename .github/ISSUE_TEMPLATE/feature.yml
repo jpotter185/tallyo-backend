@@ -1,0 +1,26 @@
+name: Feature
+description: An idea for the backend, to build in a Claude Code session (feature skill)
+labels: ["feature"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What
+      description: What should exist or change? Endpoint, behavior, league, stat...
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: What it is for (e.g. a frontend screen, an MCP question).
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: How you will know it works (example request/response, what the frontend shows).
+  - type: textarea
+    id: out
+    attributes:
+      label: Not in scope
+      description: Anything to leave out for now.

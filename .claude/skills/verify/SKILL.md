@@ -13,6 +13,13 @@ localhost:5432 (user `tallyo`, trust auth). Skip the setup below, and use
 Teardown steps. Drive the same endpoints with `verify-app.sh get '/path?query'`
 (or `post`) instead of curl: it adds the API key and prints the body and HTTP status.
 
+**In a Claude Code cloud session:** the SessionStart hook (`.claude/hooks/cloud-setup.sh`) already started Postgres 15 in
+Docker on localhost:5432 (user `tallyo`, trust auth; its message says whether it worked). Use the CI flow:
+`./.github/scripts/verify-app.sh start|get|post|logs|stop`. The cloud environment must allow ESPN
+(`site.api.espn.com`, `sports.core.api.espn.com`) or the startup refresh fails. If the hook reported a failure:
+`docker logs tallyo-pg`, or start it by hand with
+`docker run -d --name tallyo-pg -p 5432:5432 -e POSTGRES_USER=tallyo -e POSTGRES_HOST_AUTH_METHOD=trust postgres:15-alpine`.
+
 **On the Mac:** Homebrew Postgres 15 is installed at `/opt/homebrew/opt/postgresql@15/bin`.
 Spin up a throwaway cluster in the session scratchpad (never reuse a real data dir):
 

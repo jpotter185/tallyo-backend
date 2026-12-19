@@ -61,6 +61,18 @@ Endpoints computing "current" context or date boundaries accept a `userTimeZone`
 
 `openapi.yaml` is maintained by hand and is the source of truth consumed by the frontend's generated types. Any change to endpoint behavior, params, or response shape must update `openapi.yaml` in the same change. CI (`openapi-check.yml`) validates the YAML parses, that the project compiles and that the tests pass, but does not diff the contract against the code — keeping them in sync is manual.
 
+## Feature work (Mac or Claude Code cloud sessions)
+
+New features and changes follow the `feature` skill (`.claude/skills/feature/`): plan first (API contract, database,
+ESPN fields, league flags), build on a branch with tests, verify against Postgres (`verify` skill), and open a PR using
+`.github/pull_request_template.md`. Never merge; merging deploys. Ideas live as GitHub issues labeled `feature`
+(issue form "Feature").
+
+Cloud sessions (claude.ai/code, environment "tallyo-backend": Limited network + package managers + ESPN domains, no
+secrets): `.claude/hooks/cloud-setup.sh` starts Postgres 15 in Docker at session start, and `.claude/hooks/cloud-guard.py`
+refuses pushes to `main`, force pushes and merges. Both do nothing outside the cloud (`CLAUDE_CODE_REMOTE`). `gh issue`/`gh pr`
+fail there (GraphQL blocked): use `gh api repos/jpotter185/tallyo-backend/...`.
+
 ## Server-filed issues (`from-server`)
 
 The watchdog on the prod host (jack-server) files issues labeled `from-server` for bugs it sees in production logs.
