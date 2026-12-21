@@ -171,6 +171,48 @@ class GameServiceImplTest {
         verify(espnService, never()).fetchGames(any(League.class), anyString(), anyString(), anyBoolean());
     }
 
+    // Scheduled jobs run on a pool, so the live job and the schedule refresh can overlap.
+    // The schedule refresh may fetch from ESPN meanwhile, but must not save games while a
+    // live update is mid-save (it could overwrite a just-started game with its bare copy).
+    @Test
+    @SuppressWarnings("unchecked")
+    void scheduleRefreshWaitsForLiveUpdateToFinishSaving() throws Exception {
+        Game live = game(1, "STATUS_IN_PROGRESS", false);
+        when(gameRepository.findLeaguesNeedingUpdate()).thenReturn(List.of("MLB"));
+        when(espnService.fetchGames(any(League.class), anyString(), anyString(), anyBoolean()))
+                .thenReturn(List.of(live));
+        when(espnService.fetchGamesForRange(any(League.class), any(), any())).thenReturn(List.of());
+        java.util.concurrent.CountDownLatch liveSaving = new java.util.concurrent.CountDownLatch(1);
+        java.util.concurrent.CountDownLatch releaseLive = new java.util.concurrent.CountDownLatch(1);
+        java.util.concurrent.atomic.AtomicInteger scheduleSaves = new java.util.concurrent.atomic.AtomicInteger();
+        when(gameRepository.saveAll(anyList())).thenAnswer(invocation -> {
+            List<Game> games = invocation.getArgument(0);
+            if (games.contains(live)) {
+                liveSaving.countDown();
+                assertThat(releaseLive.await(5, java.util.concurrent.TimeUnit.SECONDS)).isTrue();
+            } else {
+                scheduleSaves.incrementAndGet();
+            }
+            return games;
+        });
+
+        Thread liveJob = new Thread(service::updateGamesForToday);
+        liveJob.start();
+        assertThat(liveSaving.await(5, java.util.concurrent.TimeUnit.SECONDS)).isTrue();
+        Thread scheduleJob = new Thread(service::refreshSchedulesDaily);
+        scheduleJob.start();
+
+        verify(espnService, org.mockito.Mockito.timeout(5000))
+                .fetchGamesForRange(eq(League.active().get(0)), any(), any());
+        Thread.sleep(200);
+        assertThat(scheduleSaves.get()).isZero();
+
+        releaseLive.countDown();
+        liveJob.join(5000);
+        scheduleJob.join(5000);
+        assertThat(scheduleSaves.get()).isEqualTo(League.active().size());
+    }
+
     private Game game(int id, String status, boolean finalGame) {
         return Game.builder().id(id).league(League.MLB).gameStatus(status).finalGame(finalGame).build();
     }

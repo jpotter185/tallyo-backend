@@ -36,6 +36,8 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.locks.ReentrantLock;
+import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
 @Service
@@ -52,6 +54,13 @@ public class GameServiceImpl implements GameService {
     private final GameRepository gameRepository;
     private final EspnService espnService;
     private final TransactionTemplate transactionTemplate;
+    // Scheduled jobs run on a thread pool (spring.task.scheduling.pool.size), and the
+    // startup refresh runs on the main thread, so the live job and the schedule refresh
+    // can overlap. Both save games: a schedule-only save racing a live save could
+    // overwrite a just-started game with its bare scheduled copy (orphan-deleting its
+    // stats). Only the read-check-save steps are locked, not the ESPN schedule fetches,
+    // so a long schedule refresh doesn't stall live updates.
+    private final ReentrantLock gameWriteLock = new ReentrantLock();
 
     public GameServiceImpl(GameRepository gameRepository, EspnService espnService,
                            TransactionTemplate transactionTemplate) {
@@ -216,7 +225,8 @@ public class GameServiceImpl implements GameService {
         // upstream errors, etc.) can't starve the rest of the leagues of updates.
         for (League league : leagues) {
             try {
-                updatedGameCount += updateLiveGames(league, espnService.fetchGames(league, yesterday, today, false));
+                List<Game> games = espnService.fetchGames(league, yesterday, today, false);
+                updatedGameCount += withGameWriteLock(() -> updateLiveGames(league, games));
             } catch (Exception e) {
                 logger.error("Error updating games for league {}:", league, e);
             }
@@ -253,6 +263,15 @@ public class GameServiceImpl implements GameService {
         return toSave.size();
     }
 
+    private <T> T withGameWriteLock(Supplier<T> work) {
+        gameWriteLock.lock();
+        try {
+            return work.get();
+        } finally {
+            gameWriteLock.unlock();
+        }
+    }
+
     @EventListener(ApplicationReadyEvent.class)
     public void refreshSchedulesOnStartup() {
         refreshSchedules();
@@ -277,8 +296,10 @@ public class GameServiceImpl implements GameService {
         for (League league : League.active()) {
             try {
                 List<Game> games = espnService.fetchGamesForRange(league, start, end);
-                int saved = saveScheduleGames(games);
-                int pruned = pruneStaleScheduledGames(league, games, start, end);
+                int[] counts = withGameWriteLock(() -> new int[]{
+                        saveScheduleGames(games), pruneStaleScheduledGames(league, games, start, end)});
+                int saved = counts[0];
+                int pruned = counts[1];
                 logger.info("Refreshed schedule for {}: saved {} of {} games, pruned {} stale",
                         league, saved, games.size(), pruned);
             } catch (Exception e) {
@@ -323,7 +344,7 @@ public class GameServiceImpl implements GameService {
                     List<Game> refetched = espnService.fetchGames(league, day, day, false).stream()
                             .filter(game -> dayEntry.getValue().contains(game.getId()))
                             .toList();
-                    updateLiveGames(league, refetched);
+                    withGameWriteLock(() -> updateLiveGames(league, refetched));
                     repaired += (int) refetched.stream()
                             .filter(game -> Boolean.TRUE.equals(game.getFinalGame()))
                             .count();
