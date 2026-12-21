@@ -146,4 +146,21 @@ public interface GameRepository extends JpaRepository<Game, Long> {
             "WHERE league = :league",
             nativeQuery = true)
     List<Instant> getGameDates(@Param("league") String league);
+
+    // Start time of each team's newest stored game (scheduled ones included), as
+    // [teamId, Instant] rows, one query per side. Used to keep an older game
+    // (a backfill or repair) from overwriting a team's current record.
+    @Query("SELECT g.homeTeam.teamKey.teamId, MAX(g.isoDate) FROM Game g " +
+            "WHERE g.league = :league " +
+            "AND g.homeTeam.teamKey.teamId IN :teamIds " +
+            "GROUP BY g.homeTeam.teamKey.teamId")
+    List<Object[]> findLatestHomeGameTimes(@Param("league") League league,
+                                           @Param("teamIds") Collection<Integer> teamIds);
+
+    @Query("SELECT g.awayTeam.teamKey.teamId, MAX(g.isoDate) FROM Game g " +
+            "WHERE g.league = :league " +
+            "AND g.awayTeam.teamKey.teamId IN :teamIds " +
+            "GROUP BY g.awayTeam.teamKey.teamId")
+    List<Object[]> findLatestAwayGameTimes(@Param("league") League league,
+                                           @Param("teamIds") Collection<Integer> teamIds);
 }
