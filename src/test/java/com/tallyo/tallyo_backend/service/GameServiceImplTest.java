@@ -11,7 +11,10 @@ import org.mockito.InOrder;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.support.TransactionTemplate;
 
+import java.time.Clock;
 import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneOffset;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -110,8 +113,8 @@ class GameServiceImplTest {
 
     @Test
     void staleScheduledGamesAreDeletedAfterTheirChildRows() {
-        when(espnService.fetchGamesForRange(eq(League.MLB), any(), any()))
-                .thenReturn(List.of(game(1, "STATUS_SCHEDULED", false)));
+        when(espnService.fetchScheduleForRange(eq(League.MLB), any(), any()))
+                .thenReturn(new EspnService.RangeFetchResult(List.of(game(1, "STATUS_SCHEDULED", false)), List.of()));
         when(gameRepository.findStaleScheduledGameIds(eq(League.MLB), any(), any(), eq(List.of(1))))
                 .thenReturn(List.of(99));
 
@@ -128,13 +131,39 @@ class GameServiceImplTest {
 
     @Test
     void noStaleGamesDeletesNothing() {
-        when(espnService.fetchGamesForRange(eq(League.MLB), any(), any()))
-                .thenReturn(List.of(game(1, "STATUS_SCHEDULED", false)));
+        when(espnService.fetchScheduleForRange(eq(League.MLB), any(), any()))
+                .thenReturn(new EspnService.RangeFetchResult(List.of(game(1, "STATUS_SCHEDULED", false)), List.of()));
         when(gameRepository.findStaleScheduledGameIds(any(), any(), any(), any())).thenReturn(List.of());
 
         service.refreshSchedulesDaily();
 
         verify(gameRepository, never()).deleteStatsByGameIds(anyList());
+        verify(gameRepository, never()).deleteGamesByIds(anyList());
+    }
+
+    @Test
+    void scheduleWindowIsRollingAndCrossesTheYearBoundary() {
+        service.clock = Clock.fixed(Instant.parse("2026-12-21T12:00:00Z"), ZoneOffset.UTC);
+
+        service.refreshSchedulesDaily();
+
+        verify(espnService).fetchScheduleForRange(League.NFL,
+                LocalDate.of(2026, 12, 14), LocalDate.of(2027, 6, 19));
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void failedDaySavesTheOtherDaysButSkipsPruning() {
+        Game fetched = game(1, "STATUS_SCHEDULED", false);
+        when(espnService.fetchScheduleForRange(eq(League.MLB), any(), any()))
+                .thenReturn(new EspnService.RangeFetchResult(List.of(fetched), List.of(LocalDate.of(2027, 1, 3))));
+
+        service.refreshSchedulesDaily();
+
+        ArgumentCaptor<List<Game>> saved = ArgumentCaptor.forClass(List.class);
+        verify(gameRepository, org.mockito.Mockito.atLeastOnce()).saveAll(saved.capture());
+        assertThat(saved.getAllValues()).contains(List.of(fetched));
+        verify(gameRepository, never()).findStaleScheduledGameIds(eq(League.MLB), any(), any(), any());
         verify(gameRepository, never()).deleteGamesByIds(anyList());
     }
 
