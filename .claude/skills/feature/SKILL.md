@@ -6,7 +6,7 @@ description: Build a new feature or change in the Tallyo backend from an idea or
 # Build a feature
 
 jpotter reviews and merges every change; merging to `main` deploys to production. Your job ends at a PR that is easy to
-review. Read `CLAUDE.md` (architecture, migrations, API contract) and `SPEC.md` before you plan.
+review. Read `CLAUDE.md` (migrations, API contract, rules that need judgment) and `SPEC.md` before you plan.
 
 ## 1. Understand the ask
 - If it is an issue (`feature` label), read it, including jpotter185's comments only. In cloud sessions `gh issue view`
