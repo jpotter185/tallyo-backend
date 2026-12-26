@@ -23,6 +23,7 @@ import com.tallyo.tallyo_backend.repository.GameRepository;
 import com.tallyo.tallyo_backend.repository.TeamRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
 import org.springframework.data.domain.Page;
@@ -92,6 +93,12 @@ public class GameServiceImpl implements GameService {
     private final SeasonLeaderService seasonLeaderService;
     // Replaced in tests to pin "today" for the schedule window.
     Clock clock = Clock.systemDefaultZone();
+    // How far ahead the startup refresh looks (TALLYO_STARTUP_REFRESH_DAYS). The daily
+    // refresh always covers the full window. verify-app.sh shortens this, since it waits
+    // for the startup refresh. Keep the default in production: a stored game that ESPN
+    // moved past a short window looks stale and is pruned until the next daily refresh.
+    @Value("${tallyo.startup-refresh-days:" + SCHEDULE_LOOKAHEAD_DAYS + "}")
+    int startupRefreshDays = SCHEDULE_LOOKAHEAD_DAYS;
     // Scheduled jobs run on a thread pool (spring.task.scheduling.pool.size), and the
     // startup refresh runs on the main thread, so the live job and the schedule refresh
     // can overlap. Both save games: a schedule-only save racing a live save could
@@ -388,26 +395,26 @@ public class GameServiceImpl implements GameService {
 
     @EventListener(ApplicationReadyEvent.class)
     public void refreshSchedulesOnStartup() {
-        refreshSchedules();
+        refreshSchedules(startupRefreshDays);
     }
 
     @Scheduled(cron = "0 0 4 * * *", zone = "America/New_York")
     public void refreshSchedulesDaily() {
-        refreshSchedules();
+        refreshSchedules(SCHEDULE_LOOKAHEAD_DAYS);
     }
 
-    // Seeds/refreshes the next SCHEDULE_LOOKAHEAD_DAYS of schedule for every league
+    // Seeds/refreshes the next lookaheadDays of schedule for every league
     // so the 20s live-update job has upcoming games to trigger on. Schedule-only,
     // but ESPN takes one date per request, so this is one request per day per
     // league, plus one summary per game that is some team's next one within five
     // weeks, for the teams' season leaders. Past days are mostly skipped: games
     // that have started aren't saved here anyway; the short lookback only lets
     // pruning catch recently replaced placeholders.
-    private void refreshSchedules() {
+    private void refreshSchedules(int lookaheadDays) {
         long startTime = System.currentTimeMillis();
         LocalDate today = LocalDate.now(clock);
         LocalDate start = today.minusDays(SCHEDULE_LOOKBACK_DAYS);
-        LocalDate end = today.plusDays(SCHEDULE_LOOKAHEAD_DAYS);
+        LocalDate end = today.plusDays(lookaheadDays);
         logger.info("Refreshing schedules for all leagues from {} to {}", start, end);
         Map<League, List<Game>> schedules = new LinkedHashMap<>();
         for (League league : League.active()) {

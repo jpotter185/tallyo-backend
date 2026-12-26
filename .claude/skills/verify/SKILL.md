@@ -45,9 +45,11 @@ for f in db/migrations/*.sql; do psql -h localhost -U tallyo postgres -v ON_ERRO
 API_KEY=verify-key SPRING_DATASOURCE_USERNAME=tallyo ./mvnw -q spring-boot:run
 ```
 
-Run in background; ready in ~15s. On startup it fetches the full current-year
+Run in background; ready in ~15s. On startup it fetches the next 180 days of
 schedule for every league from ESPN (real network calls), so games appear
-without any manual step.
+without any manual step. `TALLYO_STARTUP_REFRESH_DAYS=3` shortens that.
+`verify-app.sh start` covers the next 3 days; `start 30` covers 30, for a league
+with no games this week.
 
 ## Drive
 

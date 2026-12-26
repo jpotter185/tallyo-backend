@@ -235,6 +235,31 @@ class GameServiceImplTest {
     }
 
     @Test
+    void startupRefreshCoversTheFullWindowUnlessShortened() {
+        service.clock = Clock.fixed(Instant.parse("2026-12-21T12:00:00Z"), ZoneOffset.UTC);
+
+        service.refreshSchedulesOnStartup();
+        verify(espnService).fetchScheduleForRange(League.NFL,
+                LocalDate.of(2026, 12, 14), LocalDate.of(2027, 6, 19));
+
+        service.startupRefreshDays = 3;
+        service.refreshSchedulesOnStartup();
+        verify(espnService).fetchScheduleForRange(League.NFL,
+                LocalDate.of(2026, 12, 14), LocalDate.of(2026, 12, 24));
+    }
+
+    @Test
+    void dailyRefreshIgnoresTheStartupSetting() {
+        service.clock = Clock.fixed(Instant.parse("2026-12-21T12:00:00Z"), ZoneOffset.UTC);
+        service.startupRefreshDays = 3;
+
+        service.refreshSchedulesDaily();
+
+        verify(espnService).fetchScheduleForRange(League.NFL,
+                LocalDate.of(2026, 12, 14), LocalDate.of(2027, 6, 19));
+    }
+
+    @Test
     @SuppressWarnings("unchecked")
     void failedDaySavesTheOtherDaysButSkipsPruning() {
         Game fetched = game(1, "STATUS_SCHEDULED", false);
