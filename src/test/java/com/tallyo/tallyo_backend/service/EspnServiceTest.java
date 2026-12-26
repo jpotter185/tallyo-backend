@@ -4,11 +4,13 @@ import com.tallyo.tallyo_backend.config.EspnApiProperties;
 import com.tallyo.tallyo_backend.entity.Game;
 import com.tallyo.tallyo_backend.enums.League;
 import com.tallyo.tallyo_backend.mapper.EspnGameMapper;
+import com.tallyo.tallyo_backend.model.espn.box_score.EspnBoxscoreResponse;
 import com.tallyo.tallyo_backend.model.espn.scoreboard.EspnScoreboardResponse;
 import com.tallyo.tallyo_backend.model.espn.scoreboard.Event;
 import org.junit.jupiter.api.Test;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestTemplate;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -52,5 +54,53 @@ class EspnServiceTest {
 
         assertThat(result.games()).containsExactly(firstGame, thirdGame);
         assertThat(result.failedDays()).containsExactly(LocalDate.of(2027, 1, 1));
+    }
+
+    @Test
+    void pregameSummaryGivesSeasonLeadersButNoGameLeaders() {
+        summary("pre");
+        Game game = Game.builder().id(7).build();
+
+        assertThat(espnService.fetchSeasonLeaders(game, League.NFL)).singleElement().satisfies(leader -> {
+            assertThat(leader.getKey().getTeamId()).isEqualTo(21);
+            assertThat(leader.getKey().getStatName()).isEqualTo("passingYards");
+            assertThat(leader.getDisplayValue()).isEqualTo("3512 YDS, 28 TD");
+            assertThat(leader.getPlayerShortName()).isEqualTo("T. Passer");
+        });
+        // The scoreboard said the game had started, but the summary hadn't caught up.
+        espnService.attachStatsToGame(game, League.NFL);
+        assertThat(game.getLeaders()).isEmpty();
+    }
+
+    @Test
+    void startedSummaryGivesGameLeadersButNoSeasonLeaders() {
+        for (String state : List.of("in", "post")) {
+            summary(state);
+            Game game = Game.builder().id(7).build();
+
+            assertThat(espnService.fetchSeasonLeaders(game, League.NFL)).isEmpty();
+            espnService.attachStatsToGame(game, League.NFL);
+            assertThat(game.getLeaders()).hasSize(1);
+        }
+    }
+
+    // A summary with one leader, for a game in this ESPN state. Only the fields the
+    // mapper reads, nested the way ESPN nests them.
+    private void summary(String state) {
+        EspnBoxscoreResponse summary = new JsonMapper().readValue("""
+                {
+                  "header": {"competitions": [{"status": {"type": {"state": "%s"}}}]},
+                  "leaders": [
+                    {"team": {"id": "21"}, "leaders": [
+                      {"name": "passingYards", "displayName": "Passing Yards", "leaders": [
+                        {"value": 3512, "displayValue": "3512 YDS, 28 TD",
+                         "athlete": {"fullName": "Test Passer", "shortName": "T. Passer"}}]},
+                      {"name": "rushingYards", "displayName": "Rushing Yards", "leaders": []}]},
+                    {"team": {"id": "34"}}
+                  ]
+                }
+                """.formatted(state), EspnBoxscoreResponse.class);
+        when(restTemplate.getForObject(endsWith("/football/nfl/summary?event=7"), eq(EspnBoxscoreResponse.class)))
+                .thenReturn(summary);
     }
 }

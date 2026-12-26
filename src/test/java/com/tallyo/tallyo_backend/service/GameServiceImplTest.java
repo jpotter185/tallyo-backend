@@ -38,8 +38,9 @@ class GameServiceImplTest {
     private final GameRepository gameRepository = mock(GameRepository.class);
     private final EspnService espnService = mock(EspnService.class);
     private final TeamRepository teamRepository = mock(TeamRepository.class);
+    private final SeasonLeaderService seasonLeaderService = mock(SeasonLeaderService.class);
     private final GameServiceImpl service = new GameServiceImpl(gameRepository, espnService,
-            new TransactionTemplate(mock(PlatformTransactionManager.class)), teamRepository);
+            new TransactionTemplate(mock(PlatformTransactionManager.class)), teamRepository, seasonLeaderService);
 
     @Test
     void backfillOfOlderGameKeepsStoredTeamRow() {
@@ -182,6 +183,24 @@ class GameServiceImplTest {
         order.verify(gameRepository).deletePlayersByGameIds(List.of(99));
         order.verify(gameRepository).deleteOddsByGameIds(List.of(99));
         order.verify(gameRepository).deleteGamesByIds(List.of(99));
+    }
+
+    @Test
+    void scheduleRefreshUpdatesSeasonLeadersAndOneLeagueFailingLeavesTheRest() {
+        service.clock = Clock.fixed(Instant.parse("2026-12-26T09:00:00Z"), ZoneOffset.UTC);
+        List<Game> nfl = List.of(game(1, "STATUS_SCHEDULED", false));
+        List<Game> nhl = List.of(game(2, "STATUS_SCHEDULED", false));
+        when(espnService.fetchScheduleForRange(eq(League.NFL), any(), any()))
+                .thenReturn(new EspnService.RangeFetchResult(nfl, List.of()));
+        when(espnService.fetchScheduleForRange(eq(League.NHL), any(), any()))
+                .thenReturn(new EspnService.RangeFetchResult(nhl, List.of()));
+        org.mockito.Mockito.doThrow(new IllegalStateException("db"))
+                .when(seasonLeaderService).refresh(eq(League.NFL), any(), any());
+
+        service.refreshSchedulesDaily();
+
+        verify(seasonLeaderService).refresh(League.NFL, nfl, service.clock.instant());
+        verify(seasonLeaderService).refresh(League.NHL, nhl, service.clock.instant());
     }
 
     @Test

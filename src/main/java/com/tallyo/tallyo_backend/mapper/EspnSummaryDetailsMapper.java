@@ -24,8 +24,16 @@ import java.util.Set;
  * hockey and baseball have plays (filtered on scoringPlay=true), soccer has
  * keyEvents (filtered on scoringPlay=true). Leaders share one nesting across
  * sports; baseball summaries have no top-level leaders, so none are stored.
+ * Until a game starts, its summary lists season leaders instead of the game's.
  */
 public class EspnSummaryDetailsMapper {
+
+    /** ESPN's state for the summary's game: "pre", "in" or "post". Null if the summary doesn't say. */
+    public String toGameState(EspnBoxscoreResponse summary) {
+        JsonNode header = summary.getHeader();
+        return header == null ? null
+                : textOrNull(header.path("competitions").path(0).path("status").path("type").path("state"));
+    }
 
     public List<GameLeader> toLeaders(EspnBoxscoreResponse summary, int gameId) {
         List<GameLeader> result = new ArrayList<>();

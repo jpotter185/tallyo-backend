@@ -24,5 +24,6 @@ class TextColumnsTest {
         assertText(ScoringPlay.class, "displayText");
         assertText(GameStat.class, "statValue");
         assertText(GameLeader.class, "displayValue");
+        assertText(TeamSeasonLeader.class, "displayValue");
     }
 }

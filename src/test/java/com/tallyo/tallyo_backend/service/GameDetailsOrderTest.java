@@ -8,6 +8,9 @@ import com.tallyo.tallyo_backend.entity.GameLeader;
 import com.tallyo.tallyo_backend.entity.GameLeaderKey;
 import com.tallyo.tallyo_backend.entity.GamePlayer;
 import com.tallyo.tallyo_backend.entity.GamePlayerKey;
+import com.tallyo.tallyo_backend.entity.TeamSeasonLeader;
+import com.tallyo.tallyo_backend.entity.TeamSeasonLeaderKey;
+import com.tallyo.tallyo_backend.enums.League;
 import com.tallyo.tallyo_backend.repository.GameRepository;
 import com.tallyo.tallyo_backend.repository.TeamRepository;
 import org.junit.jupiter.api.Test;
@@ -26,8 +29,10 @@ class GameDetailsOrderTest {
     private static final int GAME_ID = 401873140;
 
     private final GameRepository gameRepository = mock(GameRepository.class);
+    private final SeasonLeaderService seasonLeaderService = mock(SeasonLeaderService.class);
     private final GameServiceImpl service = new GameServiceImpl(gameRepository, mock(EspnService.class),
-            new TransactionTemplate(mock(PlatformTransactionManager.class)), mock(TeamRepository.class));
+            new TransactionTemplate(mock(PlatformTransactionManager.class)), mock(TeamRepository.class),
+            seasonLeaderService);
 
     @Test
     void leadersComeBackInStatOrderWhateverTheStoredOrder() {
@@ -46,6 +51,48 @@ class GameDetailsOrderTest {
                 "sacks", "totalTackles", "someNewStat");
         assertThat(details.getLeaders()).extracting(StatLeaderResponse::getTeamId)
                 .startsWith(21, 34, 21, 34);
+    }
+
+    @Test
+    void upcomingGameHasOnlySeasonLeaders() {
+        Game game = game("STATUS_SCHEDULED");
+        game.addLeaders(List.of(leader(21, "passingYards")));
+
+        GameDetailsResponse details = service.getGameDetails(GAME_ID);
+
+        assertThat(details.getLeaders()).isEmpty();
+        assertThat(details.getSeasonLeaders()).singleElement().satisfies(leader -> {
+            assertThat(leader.getName()).isEqualTo("rushingYards");
+            assertThat(leader.getPlayerName()).isEqualTo("Season Rusher");
+            assertThat(leader.getTeamId()).isEqualTo(21);
+        });
+    }
+
+    @Test
+    void startedGameHasOnlyItsOwnLeaders() {
+        for (String status : List.of("STATUS_IN_PROGRESS", "STATUS_FINAL")) {
+            Game game = game(status);
+            // Nothing to show in the first minutes: still no season stats.
+            assertThat(service.getGameDetails(GAME_ID).getLeaders()).isEmpty();
+            assertThat(service.getGameDetails(GAME_ID).getSeasonLeaders()).isEmpty();
+
+            game.addLeaders(List.of(leader(21, "passingYards")));
+            assertThat(service.getGameDetails(GAME_ID).getLeaders()).hasSize(1);
+            assertThat(service.getGameDetails(GAME_ID).getSeasonLeaders()).isEmpty();
+        }
+    }
+
+    // Stores a game in this status, whose teams have a season leader.
+    private Game game(String status) {
+        Game game = new Game();
+        game.setId(GAME_ID);
+        game.setGameStatus(status);
+        when(gameRepository.findById((long) GAME_ID)).thenReturn(Optional.of(game));
+        when(seasonLeaderService.findForGame(game)).thenReturn(List.of(TeamSeasonLeader.builder()
+                .key(new TeamSeasonLeaderKey(League.NFL, 21, "rushingYards"))
+                .playerName("Season Rusher")
+                .build()));
+        return game;
     }
 
     @Test

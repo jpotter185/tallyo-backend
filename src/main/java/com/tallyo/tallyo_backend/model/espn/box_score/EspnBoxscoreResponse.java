@@ -13,6 +13,7 @@ import tools.jackson.databind.JsonNode;
 public class EspnBoxscoreResponse {
     Boxscore boxscore;
     // Shapes of these vary per sport; parsed leniently by EspnSummaryDetailsMapper.
+    JsonNode header;
     JsonNode leaders;
     JsonNode scoringPlays;
     JsonNode plays;

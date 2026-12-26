@@ -148,7 +148,7 @@ Main endpoints:
 | `GET` | `/games/context` | Returns current year, season type, week, and date for a league. |
 | `GET` | `/games/dates` | Returns known game dates for a league in the requested timezone. |
 | `GET` | `/games/nhl-dates` | Legacy NHL-specific date endpoint. |
-| `GET` | `/games/{gameId}/details` | Returns box score stats, scoring plays, and stat leaders for a game. |
+| `GET` | `/games/{gameId}/details` | Returns box score stats, scoring plays, and stat leaders for a game (season leaders until it starts). |
 | `GET` | `/standings` | Returns standings groups for a league. |
 | `POST` | `/games` | Manually fetches and stores games from ESPN. |
 
