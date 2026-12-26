@@ -2,7 +2,10 @@ package com.tallyo.tallyo_backend.service;
 
 import com.tallyo.tallyo_backend.dto.UnconfirmedFinal;
 import com.tallyo.tallyo_backend.dto.UnreadRanking;
+import com.tallyo.tallyo_backend.dto.UnreadStatTotals;
 import com.tallyo.tallyo_backend.entity.Game;
+import com.tallyo.tallyo_backend.entity.GamePlayer;
+import com.tallyo.tallyo_backend.entity.GamePlayerKey;
 import com.tallyo.tallyo_backend.entity.GameStat;
 import com.tallyo.tallyo_backend.entity.GameStatKey;
 import com.tallyo.tallyo_backend.entity.ScoringPlay;
@@ -481,6 +484,68 @@ class GameServiceImplTest {
 
         verify(espnService, org.mockito.Mockito.times(5))
                 .fetchGames(eq(League.CFB), anyString(), anyString(), eq(false));
+    }
+
+    @Test
+    void dailyRefreshFillsInTeamTotalsWithoutSavingTheGame() {
+        nothingToConfirm();
+        when(gameRepository.findFinalsWithoutStatTotals()).thenReturn(List.of(
+                new UnreadStatTotals(7, League.NFL), new UnreadStatTotals(8, League.CFB)));
+        when(espnService.fetchPlayers(7, League.NFL)).thenReturn(List.of(
+                statRow(7, "p1", 0, "264|2-15"), statRow(7, "p2", 1, null)));
+        // This one's request failed.
+        when(espnService.fetchPlayers(8, League.CFB)).thenReturn(List.of());
+
+        service.refreshSchedulesDaily();
+
+        verify(gameRepository).updateStatTotals(7, 21, "passing", "YDS|SACKS", "264|2-15");
+        verify(gameRepository).markStatTotalsRead(7);
+        verify(gameRepository, never()).markStatTotalsRead(8);
+        assertThat(savedGames()).isEmpty();
+    }
+
+    @Test
+    void fillingInTeamTotalsIsLimitedPerRefresh() {
+        nothingToConfirm();
+        when(gameRepository.findFinalsWithoutStatTotals()).thenReturn(unreadTotals(600));
+        when(espnService.fetchPlayers(org.mockito.ArgumentMatchers.anyInt(), any()))
+                .thenReturn(List.of(statRow(1, "p1", 0, "264|2-15")));
+
+        service.refreshSchedulesDaily();
+
+        verify(espnService, org.mockito.Mockito.times(500))
+                .fetchPlayers(org.mockito.ArgumentMatchers.anyInt(), any());
+    }
+
+    @Test
+    void fillingInTeamTotalsStopsWhenEspnKeepsFailing() {
+        nothingToConfirm();
+        when(gameRepository.findFinalsWithoutStatTotals()).thenReturn(unreadTotals(30));
+        when(espnService.fetchPlayers(org.mockito.ArgumentMatchers.anyInt(), any())).thenReturn(List.of());
+
+        service.refreshSchedulesDaily();
+
+        verify(espnService, org.mockito.Mockito.times(10))
+                .fetchPlayers(org.mockito.ArgumentMatchers.anyInt(), any());
+    }
+
+    private void nothingToConfirm() {
+        dailyRefreshSees(finishedGame(3, "12-3"), bareFinishedGame(3, "12-3"));
+        when(gameRepository.findUnconfirmedFinals(any(), any(), any())).thenReturn(List.of());
+    }
+
+    private static List<UnreadStatTotals> unreadTotals(int count) {
+        return java.util.stream.IntStream.range(0, count)
+                .mapToObj(id -> new UnreadStatTotals(id, League.NFL)).toList();
+    }
+
+    private static GamePlayer statRow(int gameId, String playerId, int displayOrder, String totals) {
+        return GamePlayer.builder()
+                .key(new GamePlayerKey(gameId, 21, playerId, "passing"))
+                .displayOrder(displayOrder)
+                .statLabels("YDS|SACKS")
+                .statTotals(totals)
+                .build();
     }
 
     private static final Instant NOW = Instant.parse("2026-12-26T09:00:00Z");
