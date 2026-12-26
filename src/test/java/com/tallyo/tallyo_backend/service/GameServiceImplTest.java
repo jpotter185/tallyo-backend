@@ -10,6 +10,7 @@ import com.tallyo.tallyo_backend.entity.GameStat;
 import com.tallyo.tallyo_backend.entity.GameStatKey;
 import com.tallyo.tallyo_backend.entity.ScoringPlay;
 import com.tallyo.tallyo_backend.entity.ScoringPlayKey;
+import com.tallyo.tallyo_backend.enums.GameState;
 import com.tallyo.tallyo_backend.enums.League;
 import com.tallyo.tallyo_backend.entity.Team;
 import com.tallyo.tallyo_backend.entity.TeamKey;
@@ -212,6 +213,33 @@ class GameServiceImplTest {
         verify(seasonLeaderService).refresh(League.NHL, nhl, service.clock.instant());
     }
 
+    // A schedule-only save carries no stats, so it must never replace a game that started.
+    @Test
+    void scheduleRefreshSavesOnlyGamesThatHaveNotStarted() {
+        Game canceled = game(4, "STATUS_CANCELED", false);
+        canceled.setGameState(GameState.CANCELED);
+        Game postponed = game(5, "STATUS_POSTPONED", false);
+        postponed.setGameState(GameState.POSTPONED);
+        // Saved by an app version that didn't store the state.
+        Game upcomingWithoutState = game(6, "STATUS_SCHEDULED", false);
+        upcomingWithoutState.setGameState(null);
+        Game finalWithoutState = game(7, "STATUS_FINAL", true);
+        finalWithoutState.setGameState(null);
+        Game finalWithOldState = game(9, "STATUS_FINAL", true);
+        finalWithOldState.setGameState(GameState.SCHEDULED);
+        when(gameRepository.findAllById(any())).thenReturn(List.of(
+                game(1, "STATUS_SCHEDULED", false), game(2, "STATUS_SECOND_HALF", false),
+                game(3, "STATUS_FULL_TIME", true), canceled, postponed, upcomingWithoutState,
+                finalWithoutState, finalWithOldState));
+        when(espnService.fetchScheduleForRange(eq(League.MLS), any(), any()))
+                .thenReturn(new EspnService.RangeFetchResult(java.util.stream.IntStream.rangeClosed(1, 9)
+                        .mapToObj(id -> game(id, "STATUS_SCHEDULED", false)).toList(), List.of()));
+
+        service.refreshSchedulesDaily();
+
+        assertThat(savedGames()).extracting(Game::getId).containsExactly(1, 5, 6, 8);
+    }
+
     @Test
     void noStaleGamesDeletesNothing() {
         when(espnService.fetchScheduleForRange(eq(League.MLB), any(), any()))
@@ -254,11 +282,11 @@ class GameServiceImplTest {
     @SuppressWarnings("unchecked")
     void stuckUnfinishedGameIsRefetchedFromItsEasternScoreboardDay() {
         // Monday night kickoff: Nov 24 01:15 UTC is Nov 23 on ESPN's scoreboard.
-        Game stuck = Game.builder().id(7).league(League.NFL).gameStatus("STATUS_DELAYED")
+        Game stuck = Game.builder().id(7).league(League.NFL).gameStatus("STATUS_DELAYED").gameState(GameState.LIVE)
                 .finalGame(false).isoDate(Instant.parse("2026-11-24T01:15:00Z")).build();
-        Game nowFinal = Game.builder().id(7).league(League.NFL).gameStatus("STATUS_FINAL")
+        Game nowFinal = Game.builder().id(7).league(League.NFL).gameStatus("STATUS_FINAL").gameState(GameState.FINAL)
                 .finalGame(true).isoDate(stuck.getIsoDate()).build();
-        Game otherGameThatDay = Game.builder().id(8).league(League.NFL).gameStatus("STATUS_FINAL")
+        Game otherGameThatDay = Game.builder().id(8).league(League.NFL).gameStatus("STATUS_FINAL").gameState(GameState.FINAL)
                 .finalGame(true).isoDate(stuck.getIsoDate()).build();
         when(gameRepository.findUnfinishedStartedGames(any(), any())).thenReturn(List.of(stuck));
         when(espnService.fetchGames(League.NFL, "20261123", "20261123", false))
@@ -593,7 +621,8 @@ class GameServiceImplTest {
     }
 
     private Game bareFinishedGame(int winner, String homeRecord) {
-        return Game.builder().id(1).league(League.NFL).gameStatus("STATUS_FINAL").finalGame(true).isoDate(KICKOFF)
+        return Game.builder().id(1).league(League.NFL).gameStatus("STATUS_FINAL")
+                .gameState(GameState.FINAL).finalGame(true).isoDate(KICKOFF)
                 .homeScore("21").awayScore("19").winner(winner).homeRecordAtTimeOfGame(homeRecord).build();
     }
 
@@ -602,6 +631,9 @@ class GameServiceImplTest {
     }
 
     private Game game(int id, String status, boolean finalGame) {
-        return Game.builder().id(id).league(League.MLB).gameStatus(status).finalGame(finalGame).build();
+        return Game.builder().id(id).league(League.MLB).gameStatus(status)
+                .gameState(finalGame ? GameState.FINAL
+                        : "STATUS_SCHEDULED".equals(status) ? GameState.SCHEDULED : GameState.LIVE)
+                .finalGame(finalGame).build();
     }
 }

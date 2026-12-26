@@ -5,6 +5,7 @@ import com.tallyo.tallyo_backend.entity.GameLeader;
 import com.tallyo.tallyo_backend.entity.Team;
 import com.tallyo.tallyo_backend.entity.TeamSeasonLeader;
 import com.tallyo.tallyo_backend.entity.TeamSeasonLeaderKey;
+import com.tallyo.tallyo_backend.enums.GameState;
 import com.tallyo.tallyo_backend.enums.League;
 import com.tallyo.tallyo_backend.repository.TeamSeasonLeaderRepository;
 import org.slf4j.Logger;
@@ -52,7 +53,7 @@ public class SeasonLeaderService {
         long start = System.currentTimeMillis();
         Map<Integer, Game> nextGames = new LinkedHashMap<>();
         games.stream()
-                .filter(game -> "STATUS_SCHEDULED".equals(game.getGameStatus())
+                .filter(game -> game.getGameState() == GameState.SCHEDULED
                         && game.getIsoDate() != null
                         && game.getIsoDate().isAfter(now)
                         && game.getIsoDate().isBefore(now.plus(LOOKAHEAD)))

@@ -10,6 +10,7 @@ import com.tallyo.tallyo_backend.entity.GamePlayer;
 import com.tallyo.tallyo_backend.entity.GamePlayerKey;
 import com.tallyo.tallyo_backend.entity.TeamSeasonLeader;
 import com.tallyo.tallyo_backend.entity.TeamSeasonLeaderKey;
+import com.tallyo.tallyo_backend.enums.GameState;
 import com.tallyo.tallyo_backend.enums.League;
 import com.tallyo.tallyo_backend.repository.GameRepository;
 import com.tallyo.tallyo_backend.repository.TeamRepository;
@@ -56,7 +57,7 @@ class GameDetailsOrderTest {
 
     @Test
     void upcomingGameHasOnlySeasonLeaders() {
-        Game game = game("STATUS_SCHEDULED");
+        Game game = game(GameState.SCHEDULED);
         game.addLeaders(List.of(leader(21, "passingYards")));
 
         GameDetailsResponse details = service.getGameDetails(GAME_ID);
@@ -71,8 +72,8 @@ class GameDetailsOrderTest {
 
     @Test
     void startedGameHasOnlyItsOwnLeaders() {
-        for (String status : List.of("STATUS_IN_PROGRESS", "STATUS_FINAL")) {
-            Game game = game(status);
+        for (GameState state : List.of(GameState.LIVE, GameState.FINAL)) {
+            Game game = game(state);
             // Nothing to show in the first minutes: still no season stats.
             assertThat(service.getGameDetails(GAME_ID).getLeaders()).isEmpty();
             assertThat(service.getGameDetails(GAME_ID).getSeasonLeaders()).isEmpty();
@@ -83,11 +84,11 @@ class GameDetailsOrderTest {
         }
     }
 
-    // Stores a game in this status, whose teams have a season leader.
-    private Game game(String status) {
+    // Stores a game in this state, whose teams have a season leader.
+    private Game game(GameState state) {
         Game game = new Game();
         game.setId(GAME_ID);
-        game.setGameStatus(status);
+        game.setGameState(state);
         when(gameRepository.findById((long) GAME_ID)).thenReturn(Optional.of(game));
         when(seasonLeaderService.findForGame(game)).thenReturn(List.of(TeamSeasonLeader.builder()
                 .key(new TeamSeasonLeaderKey(League.NFL, 21, "rushingYards"))
@@ -113,7 +114,7 @@ class GameDetailsOrderTest {
 
     @Test
     void tablesCarryEspnsTeamTotal() {
-        Game game = game("STATUS_FINAL");
+        Game game = game(GameState.FINAL);
         game.addPlayers(List.of(
                 row("passing", "p1", 0, "264|2-15|--|"), row("passing", "p2", 1, null),
                 // ESPN had none, and saved before totals were.
@@ -129,7 +130,7 @@ class GameDetailsOrderTest {
 
     @Test
     void lineupBeforeAGameHasNoTeamTotal() {
-        game("STATUS_SCHEDULED").addPlayers(List.of(row("batting", "p1", 0, ".250|12")));
+        game(GameState.SCHEDULED).addPlayers(List.of(row("batting", "p1", 0, ".250|12")));
 
         assertThat(service.getGameDetails(GAME_ID).getPlayers()).singleElement()
                 .satisfies(group -> assertThat(group.getTotals()).isNull());

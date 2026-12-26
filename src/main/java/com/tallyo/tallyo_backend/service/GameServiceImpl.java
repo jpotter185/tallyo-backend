@@ -15,6 +15,7 @@ import com.tallyo.tallyo_backend.entity.GamePlayer;
 import com.tallyo.tallyo_backend.entity.ScoringPlay;
 import com.tallyo.tallyo_backend.entity.Team;
 import com.tallyo.tallyo_backend.entity.TeamKey;
+import com.tallyo.tallyo_backend.enums.GameState;
 import com.tallyo.tallyo_backend.enums.League;
 import com.tallyo.tallyo_backend.exception.InvalidRequestException;
 import com.tallyo.tallyo_backend.exception.ResourceNotFoundException;
@@ -57,8 +58,6 @@ import java.util.stream.Collectors;
 public class GameServiceImpl implements GameService {
 
     private static final Logger logger = LoggerFactory.getLogger(GameServiceImpl.class);
-    private static final Set<String> AWAITING_PLAY_STATUSES =
-            Set.of("STATUS_SCHEDULED", "STATUS_POSTPONED");
     private static final int SCHEDULE_LOOKBACK_DAYS = 7;
     // Rolling, not tied to the calendar year, so late-December refreshes still
     // seed January games (NFL weeks 17-18 and playoffs, bowls, NHL).
@@ -160,8 +159,7 @@ public class GameServiceImpl implements GameService {
 
         // Exactly one of the two leader lists can have entries, so season stats never mix
         // with the game's own.
-        boolean awaitingPlay = game.getGameStatus() != null
-                && AWAITING_PLAY_STATUSES.contains(game.getGameStatus());
+        boolean awaitingPlay = isAwaitingPlay(game);
         List<StatLeaderResponse> seasonLeaders = !awaitingPlay
                 ? List.of()
                 : seasonLeaderService.findForGame(game).stream()
@@ -326,8 +324,7 @@ public class GameServiceImpl implements GameService {
                 })
                 .toList();
         toUpdate.stream()
-                .filter(game -> game.getGameStatus() != null
-                        && !AWAITING_PLAY_STATUSES.contains(game.getGameStatus()))
+                .filter(game -> !isAwaitingPlay(game))
                 .forEach(game -> espnService.attachStatsToGame(game, league));
         // A finished game whose summary failed or came back incomplete keeps what's
         // stored; the next run tries again.
@@ -338,10 +335,10 @@ public class GameServiceImpl implements GameService {
                 .filter(game -> !incomplete.contains(game.getId()))
                 .toList();
         toSave.stream()
-                .filter(game -> Boolean.TRUE.equals(game.getFinalGame()))
+                .filter(GameServiceImpl::isFinal)
                 .forEach(game -> {
                     Game existing = stored.get(game.getId());
-                    boolean wasFinal = existing != null && Boolean.TRUE.equals(existing.getFinalGame());
+                    boolean wasFinal = existing != null && isFinal(existing);
                     game.setFinalSince(wasFinal && existing.getFinalSince() != null
                             ? existing.getFinalSince() : now);
                 });
@@ -350,8 +347,16 @@ public class GameServiceImpl implements GameService {
         return toSave.size();
     }
 
+    private static boolean isFinal(Game game) {
+        return game.getGameState() == GameState.FINAL;
+    }
+
+    private static boolean isAwaitingPlay(Game game) {
+        return game.getGameState() != null && game.getGameState().isAwaitingPlay();
+    }
+
     private static boolean isFinalWithStats(Game game) {
-        return game != null && Boolean.TRUE.equals(game.getFinalGame()) && !isEmpty(game.getStats());
+        return game != null && isFinal(game) && !isEmpty(game.getStats());
     }
 
     // Ids of the fetched games that would delete stored details if they were saved. In a
@@ -495,9 +500,7 @@ public class GameServiceImpl implements GameService {
                             .filter(game -> dayEntry.getValue().contains(game.getId()))
                             .toList();
                     withGameWriteLock(() -> updateLiveGames(league, refetched));
-                    repaired += (int) refetched.stream()
-                            .filter(game -> Boolean.TRUE.equals(game.getFinalGame()))
-                            .count();
+                    repaired += (int) refetched.stream().filter(GameServiceImpl::isFinal).count();
                 } catch (Exception e) {
                     logger.error("Could not re-fetch unfinished {} games for {}: {}",
                             league, day, e.getMessage());
@@ -629,7 +632,7 @@ public class GameServiceImpl implements GameService {
                 try {
                     List<Game> refetched = espnService.fetchGames(league, day, day, false).stream()
                             .filter(game -> dayEntry.getValue().contains(game.getId()))
-                            .filter(game -> Boolean.TRUE.equals(game.getFinalGame()))
+                            .filter(GameServiceImpl::isFinal)
                             .toList();
                     List<Game> complete = new ArrayList<>();
                     for (Game game : refetched) {
@@ -712,15 +715,16 @@ public class GameServiceImpl implements GameService {
     // live games are owned by the 20s job and finished games don't change.
     private int saveScheduleGames(List<Game> games) {
         List<Long> ids = games.stream().map(game -> (long) game.getId()).toList();
-        Map<Integer, String> existingStatuses = gameRepository.findAllById(ids).stream()
-                .collect(Collectors.toMap(Game::getId,
-                        game -> game.getGameStatus() == null ? "" : game.getGameStatus()));
+        // The final flag counts too, because an older app version leaves the state out of date
+        // on a game it finishes. A game without a state gets one here.
+        Set<Integer> started = gameRepository.findAllById(ids).stream()
+                .filter(game -> Boolean.TRUE.equals(game.getFinalGame())
+                        || (game.getGameState() != null && !isAwaitingPlay(game)))
+                .map(Game::getId)
+                .collect(Collectors.toSet());
 
         List<Game> toSave = games.stream()
-                .filter(game -> {
-                    String status = existingStatuses.get(game.getId());
-                    return status == null || status.isEmpty() || AWAITING_PLAY_STATUSES.contains(status);
-                })
+                .filter(game -> !started.contains(game.getId()))
                 .toList();
         keepCurrentTeams(toSave);
         gameRepository.saveAll(toSave);
