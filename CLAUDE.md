@@ -18,6 +18,7 @@ Spring Boot API for the Tallyo sports dashboard. It ingests ESPN data into Postg
 - `openapi.yaml` is written by hand and the frontend's types are generated from it, so any change to an endpoint's params or response shape updates `openapi.yaml` in the same change. CI only checks that it parses; nothing diffs it against the code.
 - Controllers return DTOs, never JPA entities.
 - Per-league behavior comes from the flags on the `League` enum, not hardcoded checks. `WORLD_CUP` is retired but kept so stored rows stay valid, so use `League.active()`, not `values()`.
+- Whether a game is scheduled, live, final, postponed or canceled comes from `Game.gameState`, not from ESPN's status names, which differ by sport. `GameState.from` reads those names (so does `EspnGameMapper`, to tell a game that was played out from a forfeit). `gameStatus` is there for the frontend and MCP clients.
 - Returned date context depends on the caller's `userTimeZone` (default `America/New_York`), so don't hardcode a timezone for it.
 - `GameServiceImpl` skips games already stored as final with stats on purpose: saving a game without its summary orphan-deletes its stats. ESPN can mark a game completed before it posts the winner, last score and records, so a game is still refreshed for 15 minutes after it goes final, and once more by the daily refresh.
 - ESPN's depth chart ignores injuries, so combine it with the injury status. ESPN's game-summary injury list is capped at 5 per team and the league feed at 25, which is why `InjuryServiceImpl` reads each team's roster.

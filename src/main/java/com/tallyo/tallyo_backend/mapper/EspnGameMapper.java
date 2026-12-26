@@ -4,6 +4,7 @@ import com.tallyo.tallyo_backend.entity.Game;
 import com.tallyo.tallyo_backend.entity.GameOdd;
 import com.tallyo.tallyo_backend.entity.Team;
 import com.tallyo.tallyo_backend.entity.TeamKey;
+import com.tallyo.tallyo_backend.enums.GameState;
 import com.tallyo.tallyo_backend.enums.League;
 import com.tallyo.tallyo_backend.model.espn.scoreboard.*;
 import com.tallyo.tallyo_backend.model.espn.scoreboard.Record;
@@ -104,6 +105,10 @@ public class EspnGameMapper {
                         .map(Status::getType)
                         .map(StatusType::getName)
                         .orElse(null))
+                .gameState(Optional.ofNullable(status)
+                        .map(Status::getType)
+                        .map(type -> GameState.from(type.getState(), type.getName(), type.getCompleted()))
+                        .orElse(GameState.SCHEDULED))
                 .finalGame(Optional.ofNullable(status)
                         .map(Status::getType)
                         .map(StatusType::getCompleted)

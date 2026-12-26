@@ -7,6 +7,7 @@ import com.tallyo.tallyo_backend.entity.Team;
 import com.tallyo.tallyo_backend.entity.TeamKey;
 import com.tallyo.tallyo_backend.entity.TeamSeasonLeader;
 import com.tallyo.tallyo_backend.entity.TeamSeasonLeaderKey;
+import com.tallyo.tallyo_backend.enums.GameState;
 import com.tallyo.tallyo_backend.enums.League;
 import com.tallyo.tallyo_backend.repository.TeamSeasonLeaderRepository;
 import org.junit.jupiter.api.Test;
@@ -58,9 +59,9 @@ class SeasonLeaderServiceTest {
     @Test
     void skipsStartedPostponedAndFarOffGames() {
         Game live = game(1, 10, 20, 1);
-        live.setGameStatus("STATUS_IN_PROGRESS");
+        live.setGameState(GameState.LIVE);
         Game postponed = game(2, 10, 20, 1);
-        postponed.setGameStatus("STATUS_POSTPONED");
+        postponed.setGameState(GameState.POSTPONED);
         Game dueNow = game(3, 10, 20, 0);
         Game nextSeason = game(4, 10, 20, 60);
 
@@ -126,7 +127,7 @@ class SeasonLeaderServiceTest {
     }
 
     private static Game game(int id, int homeId, int awayId, int daysFromNow) {
-        return Game.builder().id(id).league(League.NFL).gameStatus("STATUS_SCHEDULED")
+        return Game.builder().id(id).league(League.NFL).gameState(GameState.SCHEDULED)
                 .year(2026).seasonType(REGULAR).isoDate(NOW.plus(Duration.ofDays(daysFromNow)))
                 .homeTeam(team(homeId)).awayTeam(team(awayId)).build();
     }

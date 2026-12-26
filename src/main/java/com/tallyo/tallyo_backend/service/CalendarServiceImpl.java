@@ -8,6 +8,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
+import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
@@ -19,6 +20,8 @@ public class CalendarServiceImpl implements CalendarService {
 
     private final GameRepository gameRepository;
     private static final Logger logger = LoggerFactory.getLogger(CalendarServiceImpl.class);
+    // How long after its start a game can still be live, as in GameServiceImpl.
+    private static final Duration LIVE_WINDOW = Duration.ofHours(24);
 
     public CalendarServiceImpl(GameRepository gameRepository) {
         this.gameRepository = gameRepository;
@@ -36,7 +39,8 @@ public class CalendarServiceImpl implements CalendarService {
     public CurrentContext getCurrentContext(League league, String timezone) {
 
 
-        CurrentContext context = gameRepository.findCurrentContext(league.name(), Instant.now());
+        Instant now = Instant.now();
+        CurrentContext context = gameRepository.findCurrentContext(league.name(), now, now.minus(LIVE_WINDOW));
         LocalDate today = LocalDate.now(ZoneId.of(timezone));
         String formatted = today.toString();
 

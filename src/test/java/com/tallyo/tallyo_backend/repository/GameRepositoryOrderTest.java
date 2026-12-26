@@ -2,6 +2,7 @@ package com.tallyo.tallyo_backend.repository;
 
 import com.tallyo.tallyo_backend.dto.UnconfirmedFinal;
 import com.tallyo.tallyo_backend.entity.Game;
+import com.tallyo.tallyo_backend.enums.GameState;
 import com.tallyo.tallyo_backend.enums.League;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIf;
@@ -49,11 +50,13 @@ class GameRepositoryOrderTest {
     @Autowired
     private GameRepository gameRepository;
 
-    private static Game game(int id, String status, Boolean finalGame, Instant start) {
+    private static Game game(int id, String status, boolean finalGame, Instant start) {
         Game g = new Game();
         g.setId(id);
         g.setLeague(League.MLS);
         g.setGameStatus(status);
+        g.setGameState(GameState.from(finalGame ? "post" : "STATUS_SCHEDULED".equals(status) ? "pre" : "in",
+                status, finalGame));
         g.setFinalGame(finalGame);
         g.setIsoDate(start);
         return g;
@@ -66,15 +69,83 @@ class GameRepositoryOrderTest {
                 game(1, "STATUS_FULL_TIME", true, now.minus(Duration.ofHours(5))),
                 game(2, "STATUS_SCHEDULED", false, now.plus(Duration.ofHours(2))),
                 game(3, "STATUS_SECOND_HALF", false, now.minus(Duration.ofHours(1))),
-                game(4, "STATUS_FINAL", null, now.minus(Duration.ofHours(6))),
+                game(4, "STATUS_FINAL_PEN", true, now.minus(Duration.ofHours(6))),
                 game(5, "STATUS_FIRST_HALF", false, now.minus(Duration.ofMinutes(20))),
-                game(6, "STATUS_POSTPONED", false, now.minus(Duration.ofHours(3)))
+                game(6, "STATUS_POSTPONED", false, now.minus(Duration.ofHours(3))),
+                game(7, "STATUS_DELAYED", false, now.plus(Duration.ofHours(3)))
         ));
 
         List<Integer> ids = gameRepository.getGames(League.MLS, 0, 0, 0, null, null, PageRequest.of(0, 10))
                 .map(Game::getId).getContent();
 
-        assertThat(ids).containsExactly(3, 5, 6, 2, 4, 1);
+        assertThat(ids).containsExactly(3, 5, 6, 2, 7, 4, 1);
+    }
+
+    @Test
+    void leagueIsPolledWhileAGameIsLiveOrDueToStart() {
+        Instant now = Instant.now();
+        Game postponed = game(1, "STATUS_POSTPONED", false, now.minus(Duration.ofHours(1)));
+        Game lateStart = game(2, "STATUS_SCHEDULED", false, now.minus(Duration.ofHours(5)));
+        Game stuck = game(3, "STATUS_SECOND_HALF", false, now.minus(Duration.ofHours(25)));
+        gameRepository.saveAllAndFlush(List.of(postponed, lateStart, stuck));
+        assertThat(gameRepository.findLeaguesNeedingUpdate()).isEmpty();
+
+        for (Game polled : List.of(
+                game(4, "STATUS_SCHEDULED", false, now.minus(Duration.ofHours(3))),
+                game(4, "STATUS_DELAYED", false, now.minus(Duration.ofHours(5))),
+                game(4, "STATUS_SECOND_HALF", false, now.minus(Duration.ofHours(1))))) {
+            gameRepository.saveAndFlush(polled);
+            assertThat(gameRepository.findLeaguesNeedingUpdate()).as(polled.getGameStatus()).containsExactly("MLS");
+        }
+
+        Game withoutState = game(4, "STATUS_SECOND_HALF", false, now.minus(Duration.ofHours(1)));
+        withoutState.setGameState(null);
+        gameRepository.saveAndFlush(withoutState);
+        assertThat(gameRepository.findLeaguesNeedingUpdate()).containsExactly("MLS");
+    }
+
+    @Test
+    void unfinishedGamesAreTheOnesStillLiveADayLater() {
+        Instant now = Instant.now();
+        Instant start = now.minus(Duration.ofHours(30));
+        gameRepository.saveAllAndFlush(List.of(
+                game(1, "STATUS_SECOND_HALF", false, start),
+                game(2, "STATUS_FULL_TIME", true, start),
+                game(3, "STATUS_POSTPONED", false, start),
+                game(4, "STATUS_CANCELED", false, start),
+                game(5, "STATUS_SECOND_HALF", false, now.minus(Duration.ofHours(1)))));
+
+        assertThat(gameRepository.findUnfinishedStartedGames(now.minus(Duration.ofDays(2)),
+                now.minus(Duration.ofHours(24)))).extracting(Game::getId).containsExactly(1);
+    }
+
+    // Weeks tell which game the context came from. A soccer half was never "in progress" here
+    // before, and a game stuck as live must not hold the context on an old week.
+    @Test
+    void contextIsTheLiveGameThenTheNextOne() {
+        Instant now = Instant.now();
+        gameRepository.saveAllAndFlush(List.of(
+                inWeek(1, game(1, "STATUS_SECOND_HALF", false, now.minus(Duration.ofDays(30)))),
+                inWeek(2, game(2, "STATUS_FULL_TIME", true, now.minus(Duration.ofDays(2)))),
+                inWeek(4, game(4, "STATUS_SCHEDULED", false, now.plus(Duration.ofDays(5)))),
+                inWeek(5, game(5, "STATUS_DELAYED", false, now.plus(Duration.ofDays(9))))));
+        assertThat(contextWeek(now)).isEqualTo(4);
+
+        gameRepository.saveAndFlush(inWeek(3, game(3, "STATUS_SECOND_HALF", false, now.minus(Duration.ofHours(1)))));
+        assertThat(contextWeek(now)).isEqualTo(3);
+
+        gameRepository.deleteAllById(List.of(3L, 4L, 5L));
+        gameRepository.flush();
+        assertThat(contextWeek(now)).isEqualTo(2);
+    }
+
+    private int contextWeek(Instant now) {
+        return gameRepository.findCurrentContext("MLS", now, now.minus(Duration.ofHours(24))).getWeek();
+    }
+
+    private static Game inWeek(int week, Game game) {
+        game.setWeek(week);
+        return game;
     }
 
     @Test

@@ -25,9 +25,9 @@ public interface GameRepository extends JpaRepository<Game, Long> {
 
     // Stale scheduled games that ESPN no longer lists for the fetched window
     // (ESPN replaces placeholder events with new ids, leaving duplicates).
-    // Restricted to STATUS_SCHEDULED so finished games are never touched.
+    // Restricted to scheduled games so finished games are never touched.
     @Query("SELECT g.id FROM Game g WHERE g.league = :league " +
-            "AND g.gameStatus = 'STATUS_SCHEDULED' " +
+            "AND g.gameState = SCHEDULED " +
             "AND g.isoDate BETWEEN :windowStart AND :windowEnd " +
             "AND g.id NOT IN :fetchedIds")
     List<Integer> findStaleScheduledGameIds(@Param("league") League league,
@@ -74,14 +74,11 @@ public interface GameRepository extends JpaRepository<Game, Long> {
             "AND (:week = 0 OR g.week = :week) " +
             "AND (CAST(:startDate AS timestamp) IS NULL OR g.isoDate >= :startDate) " +
             "AND (CAST(:endDate AS timestamp) IS NULL OR g.isoDate < :endDate) " +
-            // Live, then awaiting play, then final. Goes by ESPN's completed
-            // flag and start time, not live/final status names, which differ
-            // by sport (soccer: STATUS_FIRST_HALF, STATUS_FULL_TIME, ...).
-            // Same notion of "live" as findLeaguesNeedingUpdate.
+            // Live, then awaiting play (and called off), then final. A held-up game that
+            // moved to a later day isn't live yet.
             "ORDER BY CASE " +
-            "  WHEN g.finalGame = true OR g.gameStatus = 'STATUS_FINAL' THEN 3 " +
-            "  WHEN g.gameStatus IN ('STATUS_SCHEDULED', 'STATUS_POSTPONED', 'STATUS_CANCELED') THEN 2 " +
-            "  WHEN g.isoDate <= CURRENT_TIMESTAMP THEN 1 " +
+            "  WHEN g.gameState = FINAL THEN 3 " +
+            "  WHEN g.gameState = LIVE AND g.isoDate <= CURRENT_TIMESTAMP THEN 1 " +
             "  ELSE 2 " +
             "END, g.isoDate")
     Page<Game> getGames(@Param("league") League league,
@@ -93,6 +90,8 @@ public interface GameRepository extends JpaRepository<Game, Long> {
                         Pageable pageable);
 
 
+    // The live game, else the next one, else the last one played. A game still marked live a
+    // day after it started is stuck (see findUnfinishedStartedGames) and doesn't count.
     @Query(value = """
                 SELECT
                     g.year,
@@ -102,54 +101,53 @@ public interface GameRepository extends JpaRepository<Game, Long> {
                 FROM games g
                 WHERE g.league = :league
                   AND (
-                      g.game_status IN ('STATUS_IN_PROGRESS','STATUS_HALFTIME','STATUS_END_PERIOD')
+                      (g.game_state = 'LIVE' AND g.iso_date BETWEEN :liveSince AND :now)
                       OR g.iso_date >= :now
-                      OR g.final_game = true
+                      OR g.game_state = 'FINAL'
                   )
                 ORDER BY
                     CASE
-                        WHEN g.game_status IN ('STATUS_IN_PROGRESS','STATUS_HALFTIME','STATUS_END_PERIOD') THEN 0
+                        WHEN g.game_state = 'LIVE' AND g.iso_date BETWEEN :liveSince AND :now THEN 0
                         WHEN g.iso_date >= :now THEN 1
-                        WHEN g.final_game = true THEN 2
-                        ELSE 3
+                        ELSE 2
                     END,
                     CASE WHEN g.iso_date >= :now THEN g.iso_date END ASC,
                     CASE WHEN g.iso_date < :now THEN g.iso_date END DESC,
                     g.id DESC
                 LIMIT 1
             """, nativeQuery = true)
-    CurrentContext findCurrentContext(@Param("league") String league, @Param("now") Instant now);
+    CurrentContext findCurrentContext(@Param("league") String league,
+                                      @Param("now") Instant now,
+                                      @Param("liveSince") Instant liveSince);
 
     // Leagues (enum names) the live-update job should poll: a game has started
     // and isn't final yet, or its start time has passed but it's still marked
     // scheduled, or it went final in the last 15 minutes (ESPN can post the winner,
     // records and last stats after that; keep the interval equal to
-    // GameServiceImpl.FINAL_SETTLE_WINDOW). "Started and not final" goes by ESPN's completed flag rather
-    // than a list of live status names, so pauses (STATUS_DELAYED, rain delays,
-    // suspensions) keep being polled until the game finishes. The scheduled
+    // GameServiceImpl.FINAL_SETTLE_WINDOW). Pauses count as live, so they keep being
+    // polled until the game finishes. A game without a state was saved by an older app
+    // version; being polled gives it one. The scheduled
     // window is short so a postponed/moved game ESPN never flips to live can't
     // keep polling going all night; the daily schedule refresh picks it up.
     @Query(value = "SELECT DISTINCT league " +
             "FROM games " +
             "WHERE (" +
-            "  final_game IS NOT TRUE " +
-            "  AND game_status NOT IN ('STATUS_SCHEDULED', 'STATUS_POSTPONED', 'STATUS_CANCELED') " +
+            "  (game_state = 'LIVE' OR game_state IS NULL) " +
             "  AND iso_date <= NOW() AND iso_date >= NOW() - INTERVAL '24 hours'" +
             ") OR (" +
-            "  game_status = 'STATUS_SCHEDULED' " +
+            "  game_state = 'SCHEDULED' " +
             "  AND iso_date <= NOW() AND iso_date >= NOW() - INTERVAL '4 hours'" +
             ") OR (" +
-            "  final_game = TRUE " +
+            "  game_state = 'FINAL' " +
             "  AND final_since >= NOW() - INTERVAL '15 minutes' " +
             "  AND iso_date >= NOW() - INTERVAL '24 hours'" +
             ")", nativeQuery = true)
     List<String> findLeaguesNeedingUpdate();
 
-    // Games that started in [after, before) but were never stored as final:
+    // Games that started in [after, before) but are still stored as live:
     // the live job stopped polling before ESPN marked them completed. The
     // daily refresh re-fetches these.
-    @Query("SELECT g FROM Game g WHERE (g.finalGame IS NULL OR g.finalGame = false) " +
-            "AND g.gameStatus NOT IN ('STATUS_SCHEDULED', 'STATUS_POSTPONED', 'STATUS_CANCELED') " +
+    @Query("SELECT g FROM Game g WHERE (g.gameState = LIVE OR g.gameState IS NULL) " +
             "AND g.isoDate >= :after AND g.isoDate < :before")
     List<Game> findUnfinishedStartedGames(@Param("after") Instant after,
                                           @Param("before") Instant before);
@@ -157,9 +155,8 @@ public interface GameRepository extends JpaRepository<Game, Long> {
     // Finished games that started in [after, before) and haven't been re-read from
     // ESPN since they ended. Ones the live job is still refreshing are left out.
     @Query("SELECT new com.tallyo.tallyo_backend.dto.UnconfirmedFinal(g.id, g.league, g.isoDate) " +
-            "FROM Game g WHERE g.finalGame = true " +
+            "FROM Game g WHERE g.gameState = FINAL " +
             "AND (g.finalConfirmed IS NULL OR g.finalConfirmed = false) " +
-            "AND g.gameStatus NOT IN ('STATUS_POSTPONED', 'STATUS_CANCELED') " +
             "AND (g.finalSince IS NULL OR g.finalSince < :settledBefore) " +
             "AND g.isoDate >= :after AND g.isoDate < :before")
     List<UnconfirmedFinal> findUnconfirmedFinals(@Param("after") Instant after,
@@ -185,7 +182,7 @@ public interface GameRepository extends JpaRepository<Game, Long> {
 
     // Finished games with a player table whose team total was never read, newest first.
     @Query("SELECT new com.tallyo.tallyo_backend.dto.UnreadStatTotals(g.id, g.league) " +
-            "FROM Game g WHERE g.finalGame = true " +
+            "FROM Game g WHERE g.gameState = FINAL " +
             "AND EXISTS (SELECT p.key.playerId FROM GamePlayer p WHERE p.key.gameId = g.id " +
             "AND p.displayOrder = 0 AND p.statTotals IS NULL) " +
             "ORDER BY g.isoDate DESC")

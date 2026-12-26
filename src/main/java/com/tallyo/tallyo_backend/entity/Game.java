@@ -3,6 +3,7 @@ package com.tallyo.tallyo_backend.entity;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.tallyo.tallyo_backend.dto.StatResponse;
+import com.tallyo.tallyo_backend.enums.GameState;
 import com.tallyo.tallyo_backend.enums.League;
 import jakarta.persistence.*;
 import lombok.*;
@@ -88,7 +89,12 @@ public class Game {
     private int winner;
     @Column(columnDefinition = "text")
     private String headline;
+    // ESPN's status name, for display. Its names differ by sport, so checks go by gameState.
     private String gameStatus;
+    // An app version without this column leaves it null on games it adds and out of date on
+    // games it updates.
+    @Enumerated(EnumType.STRING)
+    private GameState gameState;
     private String homeWinPercentage;
     private String awayWinPercentage;
     private Boolean finalGame;
