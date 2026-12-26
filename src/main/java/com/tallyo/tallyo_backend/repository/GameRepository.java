@@ -71,11 +71,15 @@ public interface GameRepository extends JpaRepository<Game, Long> {
             "AND (:week = 0 OR g.week = :week) " +
             "AND (CAST(:startDate AS timestamp) IS NULL OR g.isoDate >= :startDate) " +
             "AND (CAST(:endDate AS timestamp) IS NULL OR g.isoDate < :endDate) " +
+            // Live, then awaiting play, then final. Goes by ESPN's completed
+            // flag and start time, not live/final status names, which differ
+            // by sport (soccer: STATUS_FIRST_HALF, STATUS_FULL_TIME, ...).
+            // Same notion of "live" as findLeaguesNeedingUpdate.
             "ORDER BY CASE " +
-            "  WHEN g.gameStatus = 'STATUS_IN_PROGRESS' OR g.gameStatus = 'STATUS_END_PERIOD' OR g.gameStatus = 'STATUS_HALFTIME' THEN 1 " +
-            "  WHEN g.gameStatus = 'STATUS_SCHEDULED' THEN 2 " +
-            "  WHEN g.gameStatus = 'STATUS_FINAL' THEN 3 " +
-            "  ELSE 4 " +
+            "  WHEN g.finalGame = true OR g.gameStatus = 'STATUS_FINAL' THEN 3 " +
+            "  WHEN g.gameStatus IN ('STATUS_SCHEDULED', 'STATUS_POSTPONED', 'STATUS_CANCELED') THEN 2 " +
+            "  WHEN g.isoDate <= CURRENT_TIMESTAMP THEN 1 " +
+            "  ELSE 2 " +
             "END, g.isoDate")
     Page<Game> getGames(@Param("league") League league,
                         @Param("year") int year,
