@@ -1,0 +1,29 @@
+# Files the auto-fix (claude-fix.yml) must not change. The only list: the prompt shows it, and
+# .github/scripts/check-protected-paths.sh enforces it on the pushed branch and on the PR.
+#
+# One pattern per line. `*` also matches `/`, and case is ignored (a new `Dockerfile` would win over `dockerfile`).
+# `add-only PATTERN`: new files are fine; changing, renaming or deleting an existing one is not.
+
+# Workflows, their scripts, and this list
+.github/*
+# Runs on the server on every deploy (docker compose also picks up compose.yaml and docker-compose.override.yml)
+deploy.sh
+docker-compose*
+compose*.y*ml
+dockerfile*
+pom.xml
+mvnw*
+.mvn/*
+# Secrets and auth (data/ holds the log viewer's users on the server)
+data/*
+.env*
+*/.env*
+*/SecurityConfig.java
+# Migrations: Liquibase checksums the deployed ones
+db/changelog.yaml
+add-only db/migrations/*
+# Code that Claude Code sessions run (.claude/settings.json already denies editing these)
+.claude/hooks/*
+.claude/settings*
+.mcp.json
+scripts/check.sh
