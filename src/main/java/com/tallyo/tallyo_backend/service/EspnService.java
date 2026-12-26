@@ -88,8 +88,7 @@ public class EspnService {
             game.addStats(toGameStats(summary, game.getId()));
             // The summary can lag the scoreboard at the start of a game (or be fetched before
             // it, by a backfill). Its leaders are season leaders then, not this game's.
-            boolean isPregame = PREGAME_STATE.equals(espnSummaryDetailsMapper.toGameState(summary))
-                    && !Boolean.TRUE.equals(game.getFinalGame());
+            boolean isPregame = PREGAME_STATE.equals(espnSummaryDetailsMapper.toGameState(summary));
             game.addLeaders(isPregame ? List.of() : espnSummaryDetailsMapper.toLeaders(summary, game.getId()));
             game.addScoringPlays(espnSummaryDetailsMapper.toScoringPlays(summary, league, game));
             if (league.isSupportsPlayerStats()) {

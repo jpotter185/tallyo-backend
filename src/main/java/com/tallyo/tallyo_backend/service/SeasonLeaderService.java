@@ -32,8 +32,9 @@ import java.util.stream.Stream;
 public class SeasonLeaderService {
 
     private static final Logger logger = LoggerFactory.getLogger(SeasonLeaderService.class);
-    // Far enough for bye weeks and bowl gaps, without polling leagues between seasons.
-    private static final Duration LOOKAHEAD = Duration.ofDays(14);
+    // Far enough for the gap between the college regular season and the bowls, without
+    // polling leagues between seasons.
+    private static final Duration LOOKAHEAD = Duration.ofDays(35);
 
     private final EspnService espnService;
     private final TeamSeasonLeaderRepository repository;
@@ -89,7 +90,8 @@ public class SeasonLeaderService {
             return List.of();
         }
         return repository.findByTeams(game.getLeague(), teamIds).stream()
-                // Preseason numbers don't belong on a regular-season game, nor last year's on this year's.
+                // Rows are tagged with the game they came from, so preseason rows stay off
+                // regular-season games, and last season's off this season's.
                 .filter(leader -> leader.getYear() == game.getYear() && leader.getSeasonType() == game.getSeasonType())
                 .sorted(Comparator.comparing((TeamSeasonLeader leader) -> leader.getKey().getStatName(),
                                 StatDisplayOrder.LEADER_ORDER)

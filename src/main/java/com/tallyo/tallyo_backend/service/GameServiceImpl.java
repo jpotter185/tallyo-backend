@@ -328,7 +328,7 @@ public class GameServiceImpl implements GameService {
     // Seeds/refreshes the next SCHEDULE_LOOKAHEAD_DAYS of schedule for every league
     // so the 20s live-update job has upcoming games to trigger on. Schedule-only,
     // but ESPN takes one date per request, so this is one request per day per
-    // league, plus one summary per game that is some team's next one within two
+    // league, plus one summary per game that is some team's next one within five
     // weeks, for the teams' season leaders. Past days are mostly skipped: games
     // that have started aren't saved here anyway; the short lookback only lets
     // pruning catch recently replaced placeholders.
