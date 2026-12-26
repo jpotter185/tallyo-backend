@@ -10,10 +10,13 @@ import com.tallyo.tallyo_backend.entity.Game;
 import com.tallyo.tallyo_backend.entity.GameLeader;
 import com.tallyo.tallyo_backend.entity.GamePlayer;
 import com.tallyo.tallyo_backend.entity.ScoringPlay;
+import com.tallyo.tallyo_backend.entity.Team;
+import com.tallyo.tallyo_backend.entity.TeamKey;
 import com.tallyo.tallyo_backend.enums.League;
 import com.tallyo.tallyo_backend.exception.InvalidRequestException;
 import com.tallyo.tallyo_backend.exception.ResourceNotFoundException;
 import com.tallyo.tallyo_backend.repository.GameRepository;
+import com.tallyo.tallyo_backend.repository.TeamRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
@@ -35,9 +38,13 @@ import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.locks.ReentrantLock;
+import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
 @Service
@@ -57,12 +64,21 @@ public class GameServiceImpl implements GameService {
     private final GameRepository gameRepository;
     private final EspnService espnService;
     private final TransactionTemplate transactionTemplate;
+    private final TeamRepository teamRepository;
     // Replaced in tests to pin "today" for the schedule window.
     Clock clock = Clock.systemDefaultZone();
+    // Scheduled jobs run on a thread pool (spring.task.scheduling.pool.size), and the
+    // startup refresh runs on the main thread, so the live job and the schedule refresh
+    // can overlap. Both save games: a schedule-only save racing a live save could
+    // overwrite a just-started game with its bare scheduled copy (orphan-deleting its
+    // stats). Only the read-check-save steps are locked, not the ESPN schedule fetches,
+    // so a long schedule refresh doesn't stall live updates.
+    private final ReentrantLock gameWriteLock = new ReentrantLock();
 
     public GameServiceImpl(GameRepository gameRepository, EspnService espnService,
-                           TransactionTemplate transactionTemplate) {
+                           TransactionTemplate transactionTemplate, TeamRepository teamRepository) {
         this.gameRepository = gameRepository;
+        this.teamRepository = teamRepository;
         this.espnService = espnService;
         this.transactionTemplate = transactionTemplate;
     }
@@ -104,6 +120,7 @@ public class GameServiceImpl implements GameService {
             throw new InvalidRequestException("League " + league.getId() + " is retired and no longer updated");
         }
         List<Game> games = espnService.fetchGames(league, year, shouldFetchStats);
+        keepCurrentTeams(games);
         gameRepository.saveAll(games);
         return games;
     }
@@ -227,7 +244,8 @@ public class GameServiceImpl implements GameService {
         // upstream errors, etc.) can't starve the rest of the leagues of updates.
         for (League league : leagues) {
             try {
-                updatedGameCount += updateLiveGames(league, espnService.fetchGames(league, yesterday, today, false));
+                List<Game> games = espnService.fetchGames(league, yesterday, today, false);
+                updatedGameCount += withGameWriteLock(() -> updateLiveGames(league, games));
             } catch (Exception e) {
                 logger.error("Error updating games for league {}:", league, e);
             }
@@ -260,8 +278,18 @@ public class GameServiceImpl implements GameService {
                 .filter(game -> game.getGameStatus() != null
                         && !AWAITING_PLAY_STATUSES.contains(game.getGameStatus()))
                 .forEach(game -> espnService.attachStatsToGame(game, league));
+        keepCurrentTeams(toSave);
         gameRepository.saveAll(toSave);
         return toSave.size();
+    }
+
+    private <T> T withGameWriteLock(Supplier<T> work) {
+        gameWriteLock.lock();
+        try {
+            return work.get();
+        } finally {
+            gameWriteLock.unlock();
+        }
     }
 
     @EventListener(ApplicationReadyEvent.class)
@@ -290,12 +318,14 @@ public class GameServiceImpl implements GameService {
             try {
                 EspnService.RangeFetchResult fetched = espnService.fetchScheduleForRange(league, start, end);
                 List<Game> games = fetched.games();
-                int saved = saveScheduleGames(games);
                 // A game missing from a day that failed to fetch isn't stale.
-                int pruned = 0;
-                if (fetched.failedDays().isEmpty()) {
-                    pruned = pruneStaleScheduledGames(league, games, start, end);
-                } else {
+                boolean canPrune = fetched.failedDays().isEmpty();
+                int[] counts = withGameWriteLock(() -> new int[]{
+                        saveScheduleGames(games),
+                        canPrune ? pruneStaleScheduledGames(league, games, start, end) : 0});
+                int saved = counts[0];
+                int pruned = counts[1];
+                if (!canPrune) {
                     logger.warn("Skipping pruning for {}: {} days failed to fetch",
                             league, fetched.failedDays().size());
                 }
@@ -343,7 +373,7 @@ public class GameServiceImpl implements GameService {
                     List<Game> refetched = espnService.fetchGames(league, day, day, false).stream()
                             .filter(game -> dayEntry.getValue().contains(game.getId()))
                             .toList();
-                    updateLiveGames(league, refetched);
+                    withGameWriteLock(() -> updateLiveGames(league, refetched));
                     repaired += (int) refetched.stream()
                             .filter(game -> Boolean.TRUE.equals(game.getFinalGame()))
                             .count();
@@ -372,8 +402,90 @@ public class GameServiceImpl implements GameService {
                     return status == null || status.isEmpty() || AWAITING_PLAY_STATUSES.contains(status);
                 })
                 .toList();
+        keepCurrentTeams(toSave);
         gameRepository.saveAll(toSave);
         return toSave.size();
+    }
+
+    // A team has one shared teams row, and saving a game cascades the Team the
+    // mapper built from that game over it (record, home/road record, score,
+    // name, logo). So that row keeps the team's current values, every game in
+    // the batch is pointed at one Team per team: the one from the batch's newest
+    // game. If that game started over a day ago (a backfill of an old season or
+    // a repair of an old game) and the team has a newer stored game, scheduled
+    // ones included, the stored row is kept as is. Live and upcoming games carry
+    // the current record, so they always write. Per-game score and record live
+    // on Game.
+    void keepCurrentTeams(List<Game> games) {
+        Map<TeamKey, Game> newestGame = new HashMap<>();
+        Comparator<Game> byStart = Comparator.comparing(Game::getIsoDate,
+                Comparator.nullsFirst(Comparator.naturalOrder()));
+        for (Game game : games) {
+            for (Team team : new Team[]{game.getHomeTeam(), game.getAwayTeam()}) {
+                if (team != null && team.getTeamKey() != null) {
+                    newestGame.merge(team.getTeamKey(), game,
+                            (current, candidate) -> byStart.compare(candidate, current) >= 0 ? candidate : current);
+                }
+            }
+        }
+        if (newestGame.isEmpty()) {
+            return;
+        }
+
+        Instant recent = Instant.now().minus(LIVE_JOB_WINDOW);
+        Set<TeamKey> older = newestGame.entrySet().stream()
+                .filter(entry -> entry.getValue().getIsoDate() == null
+                        || entry.getValue().getIsoDate().isBefore(recent))
+                .map(Map.Entry::getKey)
+                .collect(Collectors.toSet());
+        Map<TeamKey, Instant> latestStoredStart = older.isEmpty() ? Map.of() : latestGameTimes(older);
+        Set<TeamKey> keepStored = new HashSet<>();
+        older.forEach(key -> {
+            Instant stored = latestStoredStart.get(key);
+            Instant start = newestGame.get(key).getIsoDate();
+            if (stored != null && (start == null || start.isBefore(stored))) {
+                keepStored.add(key);
+            }
+        });
+        Map<TeamKey, Team> storedTeams = keepStored.isEmpty() ? Map.of()
+                : teamRepository.findAllById(keepStored).stream()
+                .collect(Collectors.toMap(Team::getTeamKey, team -> team));
+
+        Map<TeamKey, Team> current = new HashMap<>();
+        newestGame.forEach((key, game) -> current.put(key,
+                storedTeams.getOrDefault(key, teamOf(game, key))));
+        for (Game game : games) {
+            if (game.getHomeTeam() != null && game.getHomeTeam().getTeamKey() != null) {
+                game.setHomeTeam(current.get(game.getHomeTeam().getTeamKey()));
+            }
+            if (game.getAwayTeam() != null && game.getAwayTeam().getTeamKey() != null) {
+                game.setAwayTeam(current.get(game.getAwayTeam().getTeamKey()));
+            }
+        }
+    }
+
+    private static Team teamOf(Game game, TeamKey key) {
+        return game.getHomeTeam() != null && key.equals(game.getHomeTeam().getTeamKey())
+                ? game.getHomeTeam() : game.getAwayTeam();
+    }
+
+    private Map<TeamKey, Instant> latestGameTimes(Set<TeamKey> keys) {
+        Map<TeamKey, Instant> latest = new HashMap<>();
+        Map<League, List<Integer>> idsByLeague = keys.stream()
+                .filter(key -> key.getLeague() != null)
+                .collect(Collectors.groupingBy(TeamKey::getLeague,
+                        Collectors.mapping(TeamKey::getTeamId, Collectors.toList())));
+        idsByLeague.forEach((league, ids) -> {
+            List<Object[]> rows = new ArrayList<>(gameRepository.findLatestHomeGameTimes(league, ids));
+            rows.addAll(gameRepository.findLatestAwayGameTimes(league, ids));
+            for (Object[] row : rows) {
+                if (row[0] instanceof Number teamId && row[1] instanceof Instant start) {
+                    latest.merge(new TeamKey(teamId.intValue(), league), start,
+                            (a, b) -> a.isAfter(b) ? a : b);
+                }
+            }
+        });
+        return latest;
     }
 
     // ESPN sometimes replaces a scheduled event with a new id (common with CFB

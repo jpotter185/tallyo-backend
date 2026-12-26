@@ -15,8 +15,8 @@ public class GameResponseMapper {
         return GameResponse.builder()
                 .id(String.valueOf(game.getId()))
                 .league(game.getLeague() != null ? game.getLeague().name().toLowerCase() : null)
-                .homeTeam(toTeamResponse(game.getHomeTeam()))
-                .awayTeam(toTeamResponse(game.getAwayTeam()))
+                .homeTeam(toTeamResponse(game.getHomeTeam(), game.getHomeScore(), game.getHomeRecordAtTimeOfGame()))
+                .awayTeam(toTeamResponse(game.getAwayTeam(), game.getAwayScore(), game.getAwayRecordAtTimeOfGame()))
                 .stadiumName(game.getStadiumName())
                 .location(game.getLocation())
                 .isoDate(game.getIsoDate() != null ? game.getIsoDate().toString() : null)
@@ -53,7 +53,9 @@ public class GameResponseMapper {
                 .build();
     }
 
-    private TeamResponse toTeamResponse(Team team) {
+    // The Team row is shared by every game the team plays, so its score and
+    // record are whichever game was saved last. Take them from the game.
+    private TeamResponse toTeamResponse(Team team, String score, String record) {
         if (team == null) {
             return null;
         }
@@ -72,7 +74,7 @@ public class GameResponseMapper {
                 .primaryColor(team.getPrimaryColor())
                 .alternateColor(team.getAlternateColor())
                 .location(team.getLocation())
-                .record(team.getRecord())
+                .record(record)
                 .seed(team.getSeed())
                 .ranking(team.getRanking())
                 .wins(team.getWins())
@@ -89,7 +91,7 @@ public class GameResponseMapper {
                 .pointDifferential(team.getPointDifferential())
                 .streak(team.getStreak())
                 .winPercent(team.getWinPercent())
-                .score(team.getScore())
+                .score(score)
                 .build();
     }
 }

@@ -14,6 +14,14 @@ spring:
           standings, box scores, and NFL injuries. Leagues: nfl, cfb, nhl, mls, mlb. For "this
           week" or "today", use get_current_games, or get_context to fill in find_games filters.
 
+  # Default is one scheduler thread, so the 6-hourly NFL injury refresh (~64 sequential
+  # ESPN requests) stalled the 20s live score job. GameServiceImpl locks its game writes so
+  # the live job and the schedule refresh can't interleave saves.
+  task:
+    scheduling:
+      pool:
+        size: 4
+
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/postgres}
     username: ${SPRING_DATASOURCE_USERNAME}
