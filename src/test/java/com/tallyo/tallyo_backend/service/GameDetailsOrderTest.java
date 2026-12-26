@@ -9,6 +9,7 @@ import com.tallyo.tallyo_backend.entity.GameLeaderKey;
 import com.tallyo.tallyo_backend.entity.GamePlayer;
 import com.tallyo.tallyo_backend.entity.GamePlayerKey;
 import com.tallyo.tallyo_backend.repository.GameRepository;
+import com.tallyo.tallyo_backend.repository.TeamRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -26,7 +27,7 @@ class GameDetailsOrderTest {
 
     private final GameRepository gameRepository = mock(GameRepository.class);
     private final GameServiceImpl service = new GameServiceImpl(gameRepository, mock(EspnService.class),
-            new TransactionTemplate(mock(PlatformTransactionManager.class)));
+            new TransactionTemplate(mock(PlatformTransactionManager.class)), mock(TeamRepository.class));
 
     @Test
     void leadersComeBackInStatOrderWhateverTheStoredOrder() {
