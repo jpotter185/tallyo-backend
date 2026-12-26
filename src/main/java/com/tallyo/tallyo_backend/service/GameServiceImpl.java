@@ -431,7 +431,7 @@ public class GameServiceImpl implements GameService {
         }
     }
 
-    // Runs once, on the scheduler's threads, so the app is ready without waiting for ESPN.
+    // Runs once, on the scheduler's threads, so the app is ready without waiting for it.
     @Scheduled(initialDelay = 0)
     public void refreshSchedulesOnStartup() {
         refreshSchedules(startupRefreshDays);
@@ -514,13 +514,16 @@ public class GameServiceImpl implements GameService {
     }
 
     // A stored game that ESPN no longer lists on its day was replaced, or moved. If it could
-    // have moved past the end of this refresh, the rest of the season is read too, so only
-    // replaced games are pruned and a moved one gets its new date.
+    // have moved past the end of this refresh, the rest of the season is read too (about 145
+    // requests), so only replaced games are pruned and a moved one gets its new date.
     private EspnService.RangeFetchResult fetchSchedule(League league, LocalDate start, LocalDate end,
                                                        LocalDate seasonEnd) {
         EspnService.RangeFetchResult near = espnService.fetchScheduleForRange(league, start, end);
-        if (!end.isBefore(seasonEnd) || !near.failedDays().isEmpty()
-                || findStaleGames(league, near.games(), start, end).isEmpty()) {
+        if (!end.isBefore(seasonEnd) || !near.failedDays().isEmpty()) {
+            return near;
+        }
+        Set<Integer> listed = near.games().stream().map(Game::getId).collect(Collectors.toSet());
+        if (listed.containsAll(gameRepository.findGameIdsAwaitingPlay(league, windowStart(start), windowEnd(end)))) {
             return near;
         }
         logger.info("Reading the rest of the {} season, because stored games are missing from their days", league);
@@ -883,11 +886,16 @@ public class GameServiceImpl implements GameService {
     // ESPN sometimes replaces a scheduled event with a new id (common with CFB
     // preseason placeholders), leaving the old id in our DB as a duplicate.
     // Delete scheduled games in the refreshed window that ESPN no longer lists.
+    // An empty fetch skips pruning so a bad ESPN response can't wipe a schedule.
     // A stale game can still have child rows (stats from a game that went live
     // and was reset to scheduled), which are deleted along with it.
     private int pruneStaleScheduledGames(League league, List<Game> fetchedGames,
                                          LocalDate start, LocalDate end) {
-        List<Integer> staleIds = findStaleGames(league, fetchedGames, start, end);
+        if (fetchedGames.isEmpty()) {
+            return 0;
+        }
+        List<Integer> staleIds = gameRepository.findStaleScheduledGameIds(league, windowStart(start), windowEnd(end),
+                fetchedGames.stream().map(Game::getId).toList());
         if (staleIds.isEmpty()) {
             return 0;
         }
@@ -895,17 +903,14 @@ public class GameServiceImpl implements GameService {
         return deleteGames(staleIds);
     }
 
-    // Nothing is stale after an empty fetch, so a bad ESPN response can't wipe a schedule.
     // The window starts a day after the first fetched date: ESPN's scoreboard
     // days aren't UTC days, so a game near that edge may not have been fetched.
-    private List<Integer> findStaleGames(League league, List<Game> fetchedGames, LocalDate start, LocalDate end) {
-        if (fetchedGames.isEmpty()) {
-            return List.of();
-        }
-        Instant windowStart = start.plusDays(1).atStartOfDay(ZoneOffset.UTC).toInstant();
-        Instant windowEnd = end.plusDays(1).atStartOfDay(ZoneOffset.UTC).toInstant();
-        List<Integer> fetchedIds = fetchedGames.stream().map(Game::getId).toList();
-        return gameRepository.findStaleScheduledGameIds(league, windowStart, windowEnd, fetchedIds);
+    private static Instant windowStart(LocalDate start) {
+        return start.plusDays(1).atStartOfDay(ZoneOffset.UTC).toInstant();
+    }
+
+    private static Instant windowEnd(LocalDate end) {
+        return end.plusDays(1).atStartOfDay(ZoneOffset.UTC).toInstant();
     }
 
     // Children first, all in one transaction, so a failure leaves nothing half-deleted.

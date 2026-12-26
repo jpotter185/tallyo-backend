@@ -304,8 +304,7 @@ class GameServiceImplTest {
                         List.of(game(1, "STATUS_SCHEDULED", false)), List.of()));
         when(espnService.fetchScheduleForRange(League.MLB, LocalDate.of(2027, 1, 27), LocalDate.of(2027, 6, 20)))
                 .thenReturn(new EspnService.RangeFetchResult(List.of(moved), List.of()));
-        when(gameRepository.findStaleScheduledGameIds(eq(League.MLB), any(), any(), eq(List.of(1))))
-                .thenReturn(List.of(2, 3));
+        when(gameRepository.findGameIdsAwaitingPlay(eq(League.MLB), any(), any())).thenReturn(List.of(1, 2, 3));
         when(gameRepository.findStaleScheduledGameIds(eq(League.MLB), any(), any(), eq(List.of(1, 2))))
                 .thenReturn(List.of(3));
 
@@ -322,11 +321,12 @@ class GameServiceImplTest {
         when(espnService.fetchScheduleForRange(eq(League.MLB), any(), any()))
                 .thenReturn(new EspnService.RangeFetchResult(List.of(game(1, "STATUS_SCHEDULED", false)), List.of()))
                 .thenReturn(new EspnService.RangeFetchResult(List.of(), List.of(LocalDate.of(2027, 3, 3))));
-        when(gameRepository.findStaleScheduledGameIds(eq(League.MLB), any(), any(), any())).thenReturn(List.of(3));
+        when(gameRepository.findGameIdsAwaitingPlay(eq(League.MLB), any(), any())).thenReturn(List.of(1, 3));
 
         service.refreshSchedulesDaily();
 
-        verify(gameRepository, never()).deleteGamesByIds(anyList());
+        verify(espnService).fetchScheduleForRange(League.MLB, LocalDate.of(2027, 1, 27), LocalDate.of(2027, 6, 20));
+        verify(gameRepository, never()).findStaleScheduledGameIds(eq(League.MLB), any(), any(), any());
     }
 
     @Test
