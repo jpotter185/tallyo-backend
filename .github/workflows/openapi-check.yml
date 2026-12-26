@@ -15,6 +15,9 @@ jobs:
       - name: Validate OpenAPI YAML syntax
         run: ruby -e "require 'yaml'; YAML.load_file('openapi.yaml'); puts 'openapi.yaml valid'"
 
+      - name: Test the auto-fix limits
+        run: ./.github/scripts/test-auto-fix-limits.sh
+
       - name: Setup Java
         uses: actions/setup-java@v6
         with:

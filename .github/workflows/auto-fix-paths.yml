@@ -1,0 +1,41 @@
+name: Auto-fix protected paths
+
+# Fails a PR from the auto-fix (claude-fix.yml) that changes a file listed in .github/auto-fix/protected-paths.txt, again on
+# every push to it. Other PRs skip the job, which counts as passing, so this can be a required check on main.
+#
+# pull_request_target runs this file, the script and the list from main, so a PR can't edit its own check. That is safe
+# only because nothing from the PR is checked out or run here: its commits are fetched and compared, and the token can
+# only read. Keep it that way.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  auto-fix-paths:
+    if: >-
+      startsWith(github.event.pull_request.head.ref, 'claude/issue-') ||
+      github.event.pull_request.user.login == 'claude[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v7
+        with:
+          ref: refs/heads/main
+          fetch-depth: 0
+
+      - name: Fail if the PR changes a protected file
+        env:
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git fetch -q origin "refs/pull/$PR/head"
+          if ./.github/scripts/check-protected-paths.sh refs/remotes/origin/main "$HEAD_SHA"; then
+            echo "no protected file changed"
+          else
+            echo "::error::This PR changes files the auto-fix may not touch (above), or could not be checked. The list is .github/auto-fix/protected-paths.txt."
+            exit 1
+          fi

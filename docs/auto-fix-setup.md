@@ -41,6 +41,20 @@ Settings → Rules → Rulesets → **New ruleset** → **New branch ruleset**:
   the bypass box. The bot can open PRs but its tools don't include merging, so nothing lands without you.
 - Save.
 
+Then make the protected-paths check required, so a bad auto-fix PR can't be merged by accident. In the same ruleset,
+check **Require status checks to pass**, click **Add checks**, and add `auto-fix-paths`. GitHub only offers checks it has
+seen, so do this after a PR has been opened with `auto-fix-paths.yml` on main. Other PRs skip that job, which counts as passing.
+
+### What the auto-fix may do
+
+Two lists in `.github/auto-fix/` hold the limits, and `claude-fix.yml` reads both:
+
+- `allowed-tools.txt`: the commands Claude may run. Anything else is denied. `./mvnw` and `psql` can run any code, so
+  this keeps Claude on track but isn't a sandbox. The network allowlist in the workflow, the `protect-main` ruleset, the
+  protected paths and your review are what limit a bad run.
+- `protected-paths.txt`: the files it may not change. `check-protected-paths.sh` enforces it twice, on the pushed branch
+  (the run fails and comments on the issue) and on the PR (the `auto-fix-paths` check).
+
 ## 4. First run: issue #4 (varchar overflow)
 
 Re-adding the label starts the workflow:

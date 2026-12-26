@@ -1,0 +1,60 @@
+# Tools the auto-fix (claude-fix.yml) may use, one permission rule per line. BRANCH and ISSUE are filled in per run.
+# claude-fix.yml sets `--permission-mode default`, so a call that needs a rule and has none is denied. This isn't a
+# sandbox: ./mvnw and psql can run any code. See "What the auto-fix may do" in docs/auto-fix-setup.md.
+#
+# Left out on purpose:
+#   find, sed    `find -exec`/`-delete` and sed's `e`/`w` commands run programs and change files, and a rule can't
+#                exclude them. Claude Code runs their read-only forms inside the repo without a rule.
+#   sort *       `sort -o` writes a file and `--compress-program` runs one, so only fixed forms are listed.
+#   curl         verify-app.sh get/post reaches localhost only.
+
+Read
+Edit
+MultiEdit
+Write
+Glob
+Grep
+LS
+Skill
+TodoWrite
+
+# Build, test and drive the app
+Bash(./mvnw:*)
+Bash(./.github/scripts/verify-app.sh:*)
+Bash(psql -h localhost -U tallyo:*)
+# Postgres's own log
+Bash(docker ps:*)
+Bash(docker logs:*)
+
+# Git: read, undo a change to a file, commit, and push this run's branch only
+Bash(git status:*)
+Bash(git diff:*)
+Bash(git log:*)
+Bash(git show:*)
+Bash(git checkout --:*)
+Bash(git restore:*)
+Bash(git add:*)
+Bash(git commit:*)
+Bash(git push -u origin BRANCH)
+Bash(git push -q -u origin BRANCH)
+Bash(git push origin BRANCH)
+Bash(git push -q origin BRANCH)
+
+# GitHub: this issue, and opening the PR
+Bash(gh issue view ISSUE:*)
+Bash(gh issue comment ISSUE:*)
+Bash(gh pr create:*)
+
+# Look at files and trim output
+Bash(mkdir -p .claude-tmp)
+Bash(cat:*)
+Bash(tail:*)
+Bash(head:*)
+Bash(grep:*)
+Bash(wc:*)
+Bash(ls:*)
+Bash(diff:*)
+Bash(sort)
+Bash(sort -u)
+Bash(sort -n)
+Bash(sort -rn)
