@@ -60,6 +60,11 @@ public enum League {
         return this == WORLD_CUP;
     }
 
+    /** Leagues whose teams have a Top 25, which ESPN's scoreboard gives as of each game's week. */
+    public boolean hasRankings() {
+        return this == CFB;
+    }
+
     /** Leagues that are listed and fetched from ESPN (everything except retired ones). */
     public static List<League> active() {
         return Arrays.stream(values()).filter(league -> !league.isRetired()).toList();

@@ -2,6 +2,7 @@ package com.tallyo.tallyo_backend.repository;
 
 import com.tallyo.tallyo_backend.dto.CurrentContext;
 import com.tallyo.tallyo_backend.dto.UnconfirmedFinal;
+import com.tallyo.tallyo_backend.dto.UnreadRanking;
 import com.tallyo.tallyo_backend.entity.Game;
 import com.tallyo.tallyo_backend.enums.League;
 import org.springframework.data.domain.Page;
@@ -163,6 +164,23 @@ public interface GameRepository extends JpaRepository<Game, Long> {
     List<UnconfirmedFinal> findUnconfirmedFinals(@Param("after") Instant after,
                                                  @Param("before") Instant before,
                                                  @Param("settledBefore") Instant settledBefore);
+
+    // Games that started before "before" and were saved before rankings were read,
+    // newest first.
+    @Query("SELECT new com.tallyo.tallyo_backend.dto.UnreadRanking(g.id, g.isoDate) " +
+            "FROM Game g WHERE g.league = :league " +
+            "AND (g.homeRank IS NULL OR g.awayRank IS NULL) " +
+            "AND g.isoDate < :before " +
+            "ORDER BY g.isoDate DESC")
+    List<UnreadRanking> findGamesWithoutRankings(@Param("league") League league,
+                                                 @Param("before") Instant before);
+
+    @Modifying
+    @Transactional
+    @Query("UPDATE Game g SET g.homeRank = :homeRank, g.awayRank = :awayRank WHERE g.id = :id")
+    int updateRankings(@Param("id") int id,
+                       @Param("homeRank") Integer homeRank,
+                       @Param("awayRank") Integer awayRank);
 
     @Query(value = "SELECT DISTINCT iso_date " +
             "FROM games " +

@@ -25,4 +25,5 @@ public class Competitor {
     private List<Object> statistics;
     private List<Record> records;
     private Boolean winner;
+    private CuratedRank curatedRank;
 }

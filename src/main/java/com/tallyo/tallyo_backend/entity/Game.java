@@ -99,6 +99,12 @@ public class Game {
     // True once the daily refresh has re-read the finished game from ESPN. Null on rows
     // saved before this column existed.
     private Boolean finalConfirmed;
+    // Each team's ranking in the week of the game, as ESPN numbers it (99 is unranked). Kept
+    // here because the teams row is shared by all of a team's games. Null in leagues without
+    // rankings, and on games saved before these columns existed until the daily refresh
+    // fills them in.
+    private Integer homeRank;
+    private Integer awayRank;
 
     public void addStats(List<GameStat> newStats) {
         if (this.stats == null) {
