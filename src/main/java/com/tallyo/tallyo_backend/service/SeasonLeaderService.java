@@ -1,0 +1,127 @@
+package com.tallyo.tallyo_backend.service;
+
+import com.tallyo.tallyo_backend.entity.Game;
+import com.tallyo.tallyo_backend.entity.GameLeader;
+import com.tallyo.tallyo_backend.entity.Team;
+import com.tallyo.tallyo_backend.entity.TeamSeasonLeader;
+import com.tallyo.tallyo_backend.entity.TeamSeasonLeaderKey;
+import com.tallyo.tallyo_backend.enums.League;
+import com.tallyo.tallyo_backend.repository.TeamSeasonLeaderRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.support.TransactionTemplate;
+
+import java.time.Duration;
+import java.time.Instant;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
+/**
+ * Each team's season stat leaders, for games that haven't started.
+ *
+ * ESPN's summary of a game lists both teams' season leaders until it starts, then the
+ * game's own. So one summary per team, that of its next game, covers all of the team's
+ * upcoming games. Leagues whose summaries list no leaders (baseball) store nothing.
+ */
+@Service
+public class SeasonLeaderService {
+
+    private static final Logger logger = LoggerFactory.getLogger(SeasonLeaderService.class);
+    // Far enough for bye weeks and bowl gaps, without polling leagues between seasons.
+    private static final Duration LOOKAHEAD = Duration.ofDays(14);
+
+    private final EspnService espnService;
+    private final TeamSeasonLeaderRepository repository;
+    private final TransactionTemplate transactionTemplate;
+
+    public SeasonLeaderService(EspnService espnService, TeamSeasonLeaderRepository repository,
+                               TransactionTemplate transactionTemplate) {
+        this.espnService = espnService;
+        this.repository = repository;
+        this.transactionTemplate = transactionTemplate;
+    }
+
+    /** Refreshes the leaders of every team with a game soon. {@code games} is the league's schedule. */
+    public void refresh(League league, List<Game> games, Instant now) {
+        long start = System.currentTimeMillis();
+        Map<Integer, Game> nextGames = new LinkedHashMap<>();
+        games.stream()
+                .filter(game -> "STATUS_SCHEDULED".equals(game.getGameStatus())
+                        && game.getIsoDate() != null
+                        && game.getIsoDate().isAfter(now)
+                        && game.getIsoDate().isBefore(now.plus(LOOKAHEAD)))
+                .sorted(Comparator.comparing(Game::getIsoDate))
+                .forEach(game -> teamIds(game).forEach(teamId -> nextGames.putIfAbsent(teamId, game)));
+
+        List<Game> toFetch = nextGames.values().stream().distinct().toList();
+        int refreshed = 0;
+        for (Game game : toFetch) {
+            try {
+                Map<Integer, List<GameLeader>> byTeam = espnService.fetchSeasonLeaders(game, league).stream()
+                        .filter(leader -> leader.getPlayerName() != null || leader.getPlayerShortName() != null)
+                        .collect(Collectors.groupingBy(leader -> leader.getKey().getTeamId()));
+                for (Map.Entry<Integer, List<GameLeader>> team : byTeam.entrySet()) {
+                    // A team without leaders in the response keeps the ones it has.
+                    if (nextGames.get(team.getKey()) == game) {
+                        replaceLeaders(league, team.getKey(), game, team.getValue());
+                        refreshed++;
+                    }
+                }
+            } catch (Exception e) {
+                logger.warn("Season leader refresh failed for {} game {}: {}", league, game.getId(), e.getMessage());
+            }
+        }
+        if (!toFetch.isEmpty()) {
+            logger.info("Refreshed season leaders for {}: {} of {} teams from {} games in {}ms",
+                    league, refreshed, nextGames.size(), toFetch.size(), System.currentTimeMillis() - start);
+        }
+    }
+
+    /** Season leaders of both teams, from the same season and season type as the game, in display order. */
+    public List<TeamSeasonLeader> findForGame(Game game) {
+        List<Integer> teamIds = teamIds(game).toList();
+        if (game.getLeague() == null || teamIds.isEmpty()) {
+            return List.of();
+        }
+        return repository.findByTeams(game.getLeague(), teamIds).stream()
+                // Preseason numbers don't belong on a regular-season game, nor last year's on this year's.
+                .filter(leader -> leader.getYear() == game.getYear() && leader.getSeasonType() == game.getSeasonType())
+                .sorted(Comparator.comparing((TeamSeasonLeader leader) -> leader.getKey().getStatName(),
+                                StatDisplayOrder.LEADER_ORDER)
+                        .thenComparing(leader -> leader.getKey().getTeamId()))
+                .toList();
+    }
+
+    private void replaceLeaders(League league, Integer teamId, Game source, List<GameLeader> leaders) {
+        Instant updatedAt = Instant.now();
+        List<TeamSeasonLeader> rows = leaders.stream()
+                .map(leader -> TeamSeasonLeader.builder()
+                        .key(new TeamSeasonLeaderKey(league, teamId, leader.getKey().getStatName()))
+                        .year(source.getYear())
+                        .seasonType(source.getSeasonType())
+                        .displayName(leader.getDisplayName())
+                        .statValue(leader.getStatValue())
+                        .displayValue(leader.getDisplayValue())
+                        .playerName(leader.getPlayerName())
+                        .playerShortName(leader.getPlayerShortName())
+                        .updatedAt(updatedAt)
+                        .build())
+                .toList();
+        transactionTemplate.executeWithoutResult(status -> {
+            repository.deleteByTeam(league, teamId);
+            repository.saveAll(rows);
+        });
+    }
+
+    private static Stream<Integer> teamIds(Game game) {
+        return Stream.of(game.getHomeTeam(), game.getAwayTeam())
+                .filter(team -> team != null && team.getTeamKey() != null)
+                .map(Team::getTeamKey)
+                .map(key -> key.getTeamId());
+    }
+}

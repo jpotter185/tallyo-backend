@@ -449,12 +449,21 @@ components:
             $ref: '#/components/schemas/PlayerStatLine'
     GameDetails:
       type: object
-      required: [gameId, leaders, scoringPlays, players]
+      required: [gameId, leaders, seasonLeaders, scoringPlays, players]
       properties:
         gameId:
           type: string
         leaders:
           type: array
+          description: This game's stat leaders; empty until it starts
+          items:
+            $ref: '#/components/schemas/StatLeader'
+        seasonLeaders:
+          type: array
+          description: >-
+            Each team's season stat leaders, only for games that haven't started
+            (empty once the game's own leaders take over). Also empty when ESPN
+            lists none for the league, as with baseball.
           items:
             $ref: '#/components/schemas/StatLeader'
         scoringPlays:

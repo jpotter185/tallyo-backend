@@ -72,7 +72,9 @@ curl -s -X POST 'localhost:8080/api/v1/games?league=<id>&shouldFetchStats=true' 
 - Standings group name field is `groupName`, not `name`.
 - `/games/{id}/details` serves only stored data; games ingested by the
   schedule-only refresh have no leaders/scoringPlays until a stats fetch
-  (20s live job or the POST backfill) touches them.
+  (20s live job or the POST backfill) touches them. Games that haven't started
+  return `seasonLeaders` instead, stored per team (`team_season_leaders`) at
+  the end of the schedule refresh.
 - League query param is the lowercase enum name (`world_cup`, not `world-cup`);
   matching is case-insensitive via `valueOf(param.toUpperCase())`.
 

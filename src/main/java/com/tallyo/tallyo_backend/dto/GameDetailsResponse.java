@@ -12,6 +12,7 @@ import java.util.List;
 public class GameDetailsResponse {
     private String gameId;
     private List<StatLeaderResponse> leaders;
+    private List<StatLeaderResponse> seasonLeaders;
     private List<ScoringPlayResponse> scoringPlays;
     private List<PlayerStatGroupResponse> players;
 }

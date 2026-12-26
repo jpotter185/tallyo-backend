@@ -2,6 +2,7 @@ package com.tallyo.tallyo_backend.service;
 
 import com.tallyo.tallyo_backend.config.EspnApiProperties;
 import com.tallyo.tallyo_backend.entity.Game;
+import com.tallyo.tallyo_backend.entity.GameLeader;
 import com.tallyo.tallyo_backend.entity.GameStat;
 import com.tallyo.tallyo_backend.enums.League;
 import com.tallyo.tallyo_backend.mapper.EspnBoxScoreMapper;
@@ -27,6 +28,7 @@ import java.util.stream.Collectors;
 @Service
 public class EspnService {
     private static final Logger logger = LoggerFactory.getLogger(EspnService.class);
+    private static final String PREGAME_STATE = "pre";
 
     private final RestTemplate restTemplate;
 
@@ -84,7 +86,11 @@ public class EspnService {
                 return;
             }
             game.addStats(toGameStats(summary, game.getId()));
-            game.addLeaders(espnSummaryDetailsMapper.toLeaders(summary, game.getId()));
+            // The summary can lag the scoreboard at the start of a game (or be fetched before
+            // it, by a backfill). Its leaders are season leaders then, not this game's.
+            boolean isPregame = PREGAME_STATE.equals(espnSummaryDetailsMapper.toGameState(summary))
+                    && !Boolean.TRUE.equals(game.getFinalGame());
+            game.addLeaders(isPregame ? List.of() : espnSummaryDetailsMapper.toLeaders(summary, game.getId()));
             game.addScoringPlays(espnSummaryDetailsMapper.toScoringPlays(summary, league, game));
             if (league.isSupportsPlayerStats()) {
                 game.addPlayers(espnSummaryDetailsMapper.toPlayers(summary, game.getId()));
@@ -153,6 +159,20 @@ public class EspnService {
                     failedDays.size(), startDate.datesUntil(endDate.plusDays(1)).count(), league, failedDays);
         }
         return new RangeFetchResult(new ArrayList<>(gamesById.values()), failedDays);
+    }
+
+    // Both teams' season leaders, which the summary lists until the game starts (one
+    // request). Empty once it has started, when the summary lists the game's own leaders.
+    public List<GameLeader> fetchSeasonLeaders(Game game, League league) {
+        EspnBoxscoreResponse summary = fetchSummaryForGame(game.getId(), league);
+        if (summary == null) {
+            return List.of();
+        }
+        String state = espnSummaryDetailsMapper.toGameState(summary);
+        if (state != null && !PREGAME_STATE.equals(state)) {
+            return List.of();
+        }
+        return espnSummaryDetailsMapper.toLeaders(summary, game.getId());
     }
 
     public List<GameStat> fetchStatsForGame(int gameId, League league) {

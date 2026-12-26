@@ -35,6 +35,7 @@ public class LeagueConstraintSync {
         refreshConstraint("games", "league", "games_league_check", allowed);
         refreshConstraint("team_injuries", "league", "team_injuries_league_check", allowed);
         refreshConstraint("team_qb_depth_charts", "league", "team_qb_depth_charts_league_check", allowed);
+        refreshConstraint("team_season_leaders", "league", "team_season_leaders_league_check", allowed);
     }
 
     private void refreshConstraint(String table, String column, String constraintName, String allowedValuesSql) {

@@ -40,6 +40,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -65,6 +66,7 @@ public class GameServiceImpl implements GameService {
     private final EspnService espnService;
     private final TransactionTemplate transactionTemplate;
     private final TeamRepository teamRepository;
+    private final SeasonLeaderService seasonLeaderService;
     // Replaced in tests to pin "today" for the schedule window.
     Clock clock = Clock.systemDefaultZone();
     // Scheduled jobs run on a thread pool (spring.task.scheduling.pool.size), and the
@@ -76,9 +78,11 @@ public class GameServiceImpl implements GameService {
     private final ReentrantLock gameWriteLock = new ReentrantLock();
 
     public GameServiceImpl(GameRepository gameRepository, EspnService espnService,
-                           TransactionTemplate transactionTemplate, TeamRepository teamRepository) {
+                           TransactionTemplate transactionTemplate, TeamRepository teamRepository,
+                           SeasonLeaderService seasonLeaderService) {
         this.gameRepository = gameRepository;
         this.teamRepository = teamRepository;
+        this.seasonLeaderService = seasonLeaderService;
         this.espnService = espnService;
         this.transactionTemplate = transactionTemplate;
     }
@@ -131,7 +135,25 @@ public class GameServiceImpl implements GameService {
         Game game = gameRepository.findById((long) gameId)
                 .orElseThrow(() -> new ResourceNotFoundException("Game not found: " + gameId));
 
-        List<StatLeaderResponse> leaders = game.getLeaders() == null
+        // Exactly one of the two leader lists can have entries, so season stats never mix
+        // with the game's own.
+        boolean awaitingPlay = game.getGameStatus() != null
+                && AWAITING_PLAY_STATUSES.contains(game.getGameStatus());
+        List<StatLeaderResponse> seasonLeaders = !awaitingPlay
+                ? List.of()
+                : seasonLeaderService.findForGame(game).stream()
+                .map(leader -> StatLeaderResponse.builder()
+                        .name(leader.getKey().getStatName())
+                        .displayName(leader.getDisplayName())
+                        .value(leader.getStatValue())
+                        .displayValue(leader.getDisplayValue())
+                        .playerName(leader.getPlayerName())
+                        .playerShortName(leader.getPlayerShortName())
+                        .teamId(leader.getKey().getTeamId())
+                        .build())
+                .toList();
+
+        List<StatLeaderResponse> leaders = awaitingPlay || game.getLeaders() == null
                 ? List.of()
                 : game.getLeaders().values().stream()
                 .sorted(Comparator.comparing((GameLeader leader) -> leader.getKey().getStatName(),
@@ -170,6 +192,7 @@ public class GameServiceImpl implements GameService {
         return GameDetailsResponse.builder()
                 .gameId(String.valueOf(gameId))
                 .leaders(leaders)
+                .seasonLeaders(seasonLeaders)
                 .scoringPlays(scoringPlays)
                 .players(toPlayerStatGroups(game))
                 .build();
@@ -303,9 +326,10 @@ public class GameServiceImpl implements GameService {
     }
 
     // Seeds/refreshes the next SCHEDULE_LOOKAHEAD_DAYS of schedule for every league
-    // so the 20s live-update job has upcoming games to trigger on. Schedule-only
-    // (no per-game summary calls), but ESPN takes one date per request, so this
-    // is one request per day per league. Past days are mostly skipped: games
+    // so the 20s live-update job has upcoming games to trigger on. Schedule-only,
+    // but ESPN takes one date per request, so this is one request per day per
+    // league, plus one summary per game that is some team's next one within two
+    // weeks, for the teams' season leaders. Past days are mostly skipped: games
     // that have started aren't saved here anyway; the short lookback only lets
     // pruning catch recently replaced placeholders.
     private void refreshSchedules() {
@@ -314,10 +338,12 @@ public class GameServiceImpl implements GameService {
         LocalDate start = today.minusDays(SCHEDULE_LOOKBACK_DAYS);
         LocalDate end = today.plusDays(SCHEDULE_LOOKAHEAD_DAYS);
         logger.info("Refreshing schedules for all leagues from {} to {}", start, end);
+        Map<League, List<Game>> schedules = new LinkedHashMap<>();
         for (League league : League.active()) {
             try {
                 EspnService.RangeFetchResult fetched = espnService.fetchScheduleForRange(league, start, end);
                 List<Game> games = fetched.games();
+                schedules.put(league, games);
                 // A game missing from a day that failed to fetch isn't stale.
                 boolean canPrune = fetched.failedDays().isEmpty();
                 int[] counts = withGameWriteLock(() -> new int[]{
@@ -340,6 +366,14 @@ public class GameServiceImpl implements GameService {
         } catch (Exception e) {
             logger.error("Unfinished game repair failed: {}", e.getMessage());
         }
+        // Last, and outside the write lock: it only writes team_season_leaders.
+        schedules.forEach((league, games) -> {
+            try {
+                seasonLeaderService.refresh(league, games, clock.instant());
+            } catch (Exception e) {
+                logger.error("Season leader refresh failed for {}: {}", league, e.getMessage());
+            }
+        });
         logger.info("Finished refreshing schedules in {}ms", System.currentTimeMillis() - startTime);
     }
 
