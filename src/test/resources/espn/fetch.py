@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Saves a real ESPN response as a test fixture, cut down to the parts the app reads.
+
+  fetch.py scoreboard football/nfl 20261225 nfl-scoreboard.json 401873141,401873142
+  fetch.py summary football/nfl 401873141 nfl-summary.json
+
+The third argument is a day or a game id, the last one the games to keep. Values are left as ESPN sent them. Long lists
+are shortened: three players per table, and two of the plays that didn't score. A saved live game can't be fetched
+again once it ends, so give a new one its own file.
+"""
+import json
+import pathlib
+import sys
+import urllib.request
+
+BASE = "https://site.api.espn.com/apis/site/v2/sports"
+TEAM = {k: 1 for k in ("id", "displayName", "abbreviation", "location", "logo", "color", "alternateColor")}
+STATUS = {"clock": 1, "displayClock": 1, "period": 1,
+          "type": {k: 1 for k in ("id", "name", "state", "completed", "description", "detail", "shortDetail")}}
+EVENT = {
+    "id": 1, "name": 1, "date": 1, "season": 1, "week": 1, "links": {"href": 1},
+    "competitions": {
+        "id": 1, "startDate": 1, "venue": {"fullName": 1, "address": 1}, "notes": 1, "broadcast": 1, "status": STATUS,
+        "odds": {"details": 1},
+        "situation": {**{k: 1 for k in ("possession", "downDistanceText", "shortDownDistanceText", "possessionText",
+                                        "homeTimeouts", "awayTimeouts", "balls", "strikes", "outs")},
+                      "lastPlay": {"text": 1}},
+        "competitors": {"id": 1, "homeAway": 1, "winner": 1, "score": 1, "records": 1, "curatedRank": 1, "team": TEAM}}}
+ATHLETE = {k: 1 for k in ("id", "firstName", "lastName", "fullName", "displayName", "shortName")}
+PLAY = {"id": 1, "text": 1, "homeScore": 1, "awayScore": 1, "period": 1, "clock": 1, "atBatId": 1, "scoringPlay": 1,
+        "scoringType": 1, "type": 1, "team": {"id": 1, "abbreviation": 1}}
+STAT = {"name": 1, "displayValue": 1, "label": 1}
+SUMMARY = {
+    "header": {"id": 1, "competitions": {"status": STATUS}},
+    "leaders": {"team": {"id": 1, "abbreviation": 1},
+                "leaders": {"name": 1, "displayName": 1,
+                            "leaders": {"displayValue": 1, "value": 1, "athlete": ATHLETE}}},
+    "scoringPlays": PLAY, "plays": PLAY, "keyEvents": PLAY,
+    "boxscore": {
+        "teams": {"homeAway": 1, "team": {"id": 1, "abbreviation": 1}, "statistics": {**STAT, "stats": STAT}},
+        "players": {"team": {"id": 1, "abbreviation": 1},
+                    "statistics": {"name": 1, "type": 1, "labels": 1, "totals": 1,
+                                   "athletes": {"athlete": ATHLETE, "stats": 1, "starter": 1, "batOrder": 1,
+                                                "position": {"abbreviation": 1}}}}}}
+
+
+def keep(value, shape):
+    if isinstance(value, list):
+        return [keep(item, shape) for item in value]
+    if shape == 1 or not isinstance(value, dict):
+        return value
+    return {key: keep(value[key], shape[key]) for key in value if key in shape}
+
+
+def some_plays(plays):
+    scoring = [play for play in plays if play.get("scoringPlay")]
+    others = [play for play in plays if not play.get("scoringPlay")][:2]
+    return others + scoring
+
+
+def main():
+    kind, league, what, name = sys.argv[1:5]
+    query = f"scoreboard?limit=500&dates={what}" if kind == "scoreboard" else f"summary?event={what}"
+    with urllib.request.urlopen(f"{BASE}/{league}/{query}", timeout=30) as response:
+        full = json.load(response)
+    if kind == "scoreboard":
+        ids = sys.argv[5].split(",")
+        result = {"events": [keep(event, EVENT) for event in full["events"] if event["id"] in ids]}
+        for event in result["events"]:
+            event["links"] = event["links"][:1]
+    else:
+        result = keep(full, SUMMARY)
+        for key in ("plays", "keyEvents"):
+            if key in result:
+                result[key] = some_plays(result[key])
+        for team in result.get("boxscore", {}).get("players", []):
+            for table in team["statistics"]:
+                table["athletes"] = table["athletes"][:3]
+    pathlib.Path(__file__).with_name(name).write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n")
+
+
+main()

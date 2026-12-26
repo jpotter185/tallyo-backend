@@ -1,0 +1,168 @@
+{
+ "events": [
+  {
+   "id": "401933535",
+   "date": "2026-11-20T00:30Z",
+   "name": "FC Cincinnati at Orlando City SC",
+   "season": {
+    "year": 2026,
+    "type": 13844,
+    "slug": "eastern-conference-playoffs---wild-card"
+   },
+   "competitions": [
+    {
+     "id": "401933535",
+     "startDate": "2026-11-20T00:30Z",
+     "status": {
+      "clock": 5400.0,
+      "displayClock": "90'+8'",
+      "period": 2,
+      "type": {
+       "id": "28",
+       "name": "STATUS_FULL_TIME",
+       "state": "post",
+       "completed": true,
+       "description": "Full Time",
+       "detail": "FT",
+       "shortDetail": "FT"
+      }
+     },
+     "venue": {
+      "fullName": "Inter&Co Stadium",
+      "address": {
+       "city": "Orlando, Florida",
+       "country": "USA"
+      }
+     },
+     "notes": [],
+     "broadcast": "",
+     "competitors": [
+      {
+       "id": "12011",
+       "homeAway": "home",
+       "winner": false,
+       "score": "1",
+       "team": {
+        "id": "12011",
+        "abbreviation": "ORL",
+        "displayName": "Orlando City SC",
+        "location": "Orlando City SC",
+        "color": "60269e",
+        "alternateColor": "f0d283",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12011.png"
+       }
+      },
+      {
+       "id": "18267",
+       "homeAway": "away",
+       "winner": true,
+       "score": "3",
+       "team": {
+        "id": "18267",
+        "abbreviation": "CIN",
+        "displayName": "FC Cincinnati",
+        "location": "FC Cincinnati",
+        "color": "003087",
+        "alternateColor": "fe5000",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18267.png"
+       }
+      }
+     ],
+     "odds": [
+      null
+     ]
+    }
+   ],
+   "links": [
+    {
+     "href": "https://www.espn.com/soccer/match/_/gameId/401933535/fc-cincinnati-orlando-city-sc"
+    }
+   ]
+  },
+  {
+   "id": "401933555",
+   "date": "2026-11-20T03:00Z",
+   "name": "Real Salt Lake at Seattle Sounders FC",
+   "season": {
+    "year": 2026,
+    "type": 13843,
+    "slug": "western-conference-playoffs---wild-card"
+   },
+   "competitions": [
+    {
+     "id": "401933555",
+     "startDate": "2026-11-20T03:00Z",
+     "status": {
+      "clock": 6120.0,
+      "displayClock": "102'",
+      "period": 5,
+      "type": {
+       "id": "47",
+       "name": "STATUS_FINAL_PEN",
+       "state": "post",
+       "completed": true,
+       "description": "Final Score - After Penalties",
+       "detail": "FT-Pens",
+       "shortDetail": "FT-Pens"
+      }
+     },
+     "venue": {
+      "fullName": "Lumen Field",
+      "address": {
+       "city": "Seattle, Washington",
+       "country": "USA"
+      }
+     },
+     "notes": [
+      {
+       "text": "Real Salt Lake win 4-2 on penalties",
+       "headline": "Real Salt Lake win 4-2 on penalties",
+       "type": "event"
+      }
+     ],
+     "broadcast": "",
+     "competitors": [
+      {
+       "id": "9726",
+       "homeAway": "home",
+       "winner": false,
+       "score": "1",
+       "team": {
+        "id": "9726",
+        "abbreviation": "SEA",
+        "displayName": "Seattle Sounders FC",
+        "location": "Seattle Sounders FC",
+        "color": "2dc84d",
+        "alternateColor": "0033a0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9726.png"
+       }
+      },
+      {
+       "id": "4771",
+       "homeAway": "away",
+       "winner": true,
+       "score": "1",
+       "team": {
+        "id": "4771",
+        "abbreviation": "RSL",
+        "displayName": "Real Salt Lake",
+        "location": "Real Salt Lake",
+        "color": "a32035",
+        "alternateColor": "daa900",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4771.png"
+       }
+      }
+     ],
+     "odds": [
+      null
+     ]
+    }
+   ],
+   "links": [
+    {
+     "href": "https://www.espn.com/soccer/match/_/gameId/401933555/real-salt-lake-seattle-sounders-fc"
+    }
+   ]
+  }
+ ]
+}

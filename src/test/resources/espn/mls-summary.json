@@ -1,0 +1,546 @@
+{
+ "boxscore": {
+  "teams": [
+   {
+    "team": {
+     "id": "9726",
+     "abbreviation": "SEA"
+    },
+    "statistics": [
+     {
+      "name": "foulsCommitted",
+      "displayValue": "14",
+      "label": "Fouls"
+     },
+     {
+      "name": "yellowCards",
+      "displayValue": "2",
+      "label": "Yellow Cards"
+     },
+     {
+      "name": "redCards",
+      "displayValue": "0",
+      "label": "Red Cards"
+     },
+     {
+      "name": "offsides",
+      "displayValue": "1",
+      "label": "Offsides"
+     },
+     {
+      "name": "wonCorners",
+      "displayValue": "7",
+      "label": "Corner Kicks"
+     },
+     {
+      "name": "saves",
+      "displayValue": "1",
+      "label": "Saves"
+     },
+     {
+      "name": "possessionPct",
+      "displayValue": "56.3",
+      "label": "Possession"
+     },
+     {
+      "name": "totalShots",
+      "displayValue": "19",
+      "label": "SHOTS"
+     },
+     {
+      "name": "shotsOnTarget",
+      "displayValue": "6",
+      "label": "ON GOAL"
+     },
+     {
+      "name": "shotPct",
+      "displayValue": "0.3",
+      "label": "On Target %"
+     },
+     {
+      "name": "penaltyKickGoals",
+      "displayValue": "0",
+      "label": "Penalty Goals"
+     },
+     {
+      "name": "penaltyKickShots",
+      "displayValue": "1",
+      "label": "Penalty Kicks Taken"
+     },
+     {
+      "name": "accuratePasses",
+      "displayValue": "477",
+      "label": "Accurate Passes"
+     },
+     {
+      "name": "totalPasses",
+      "displayValue": "566",
+      "label": "Passes"
+     },
+     {
+      "name": "passPct",
+      "displayValue": "0.8",
+      "label": "Pass Completion %"
+     },
+     {
+      "name": "accurateCrosses",
+      "displayValue": "11",
+      "label": "Accurate Crosses"
+     },
+     {
+      "name": "totalCrosses",
+      "displayValue": "30",
+      "label": "Crosses"
+     },
+     {
+      "name": "crossPct",
+      "displayValue": "0.4",
+      "label": "Cross %"
+     },
+     {
+      "name": "totalLongBalls",
+      "displayValue": "50",
+      "label": "Long Balls"
+     },
+     {
+      "name": "accurateLongBalls",
+      "displayValue": "28",
+      "label": "Accurate Long Balls"
+     },
+     {
+      "name": "longballPct",
+      "displayValue": "0.6",
+      "label": "Long Balls %"
+     },
+     {
+      "name": "blockedShots",
+      "displayValue": "5",
+      "label": "Blocked Shots"
+     },
+     {
+      "name": "effectiveTackles",
+      "displayValue": "6",
+      "label": "Effective Tackles"
+     },
+     {
+      "name": "totalTackles",
+      "displayValue": "14",
+      "label": "Tackles"
+     },
+     {
+      "name": "tacklePct",
+      "displayValue": "0.4",
+      "label": "Tackle %"
+     },
+     {
+      "name": "interceptions",
+      "displayValue": "10",
+      "label": "Interceptions"
+     },
+     {
+      "name": "effectiveClearance",
+      "displayValue": "21",
+      "label": "Effective Clearances"
+     },
+     {
+      "name": "totalClearance",
+      "displayValue": "21",
+      "label": "Clearances"
+     }
+    ],
+    "homeAway": "home"
+   },
+   {
+    "team": {
+     "id": "4771",
+     "abbreviation": "RSL"
+    },
+    "statistics": [
+     {
+      "name": "foulsCommitted",
+      "displayValue": "13",
+      "label": "Fouls"
+     },
+     {
+      "name": "yellowCards",
+      "displayValue": "2",
+      "label": "Yellow Cards"
+     },
+     {
+      "name": "redCards",
+      "displayValue": "0",
+      "label": "Red Cards"
+     },
+     {
+      "name": "offsides",
+      "displayValue": "0",
+      "label": "Offsides"
+     },
+     {
+      "name": "wonCorners",
+      "displayValue": "1",
+      "label": "Corner Kicks"
+     },
+     {
+      "name": "saves",
+      "displayValue": "5",
+      "label": "Saves"
+     },
+     {
+      "name": "possessionPct",
+      "displayValue": "43.7",
+      "label": "Possession"
+     },
+     {
+      "name": "totalShots",
+      "displayValue": "11",
+      "label": "SHOTS"
+     },
+     {
+      "name": "shotsOnTarget",
+      "displayValue": "2",
+      "label": "ON GOAL"
+     },
+     {
+      "name": "shotPct",
+      "displayValue": "0.2",
+      "label": "On Target %"
+     },
+     {
+      "name": "penaltyKickGoals",
+      "displayValue": "0",
+      "label": "Penalty Goals"
+     },
+     {
+      "name": "penaltyKickShots",
+      "displayValue": "0",
+      "label": "Penalty Kicks Taken"
+     },
+     {
+      "name": "accuratePasses",
+      "displayValue": "355",
+      "label": "Accurate Passes"
+     },
+     {
+      "name": "totalPasses",
+      "displayValue": "449",
+      "label": "Passes"
+     },
+     {
+      "name": "passPct",
+      "displayValue": "0.8",
+      "label": "Pass Completion %"
+     },
+     {
+      "name": "accurateCrosses",
+      "displayValue": "1",
+      "label": "Accurate Crosses"
+     },
+     {
+      "name": "totalCrosses",
+      "displayValue": "11",
+      "label": "Crosses"
+     },
+     {
+      "name": "crossPct",
+      "displayValue": "0.1",
+      "label": "Cross %"
+     },
+     {
+      "name": "totalLongBalls",
+      "displayValue": "54",
+      "label": "Long Balls"
+     },
+     {
+      "name": "accurateLongBalls",
+      "displayValue": "19",
+      "label": "Accurate Long Balls"
+     },
+     {
+      "name": "longballPct",
+      "displayValue": "0.4",
+      "label": "Long Balls %"
+     },
+     {
+      "name": "blockedShots",
+      "displayValue": "5",
+      "label": "Blocked Shots"
+     },
+     {
+      "name": "effectiveTackles",
+      "displayValue": "9",
+      "label": "Effective Tackles"
+     },
+     {
+      "name": "totalTackles",
+      "displayValue": "13",
+      "label": "Tackles"
+     },
+     {
+      "name": "tacklePct",
+      "displayValue": "0.7",
+      "label": "Tackle %"
+     },
+     {
+      "name": "interceptions",
+      "displayValue": "12",
+      "label": "Interceptions"
+     },
+     {
+      "name": "effectiveClearance",
+      "displayValue": "34",
+      "label": "Effective Clearances"
+     },
+     {
+      "name": "totalClearance",
+      "displayValue": "34",
+      "label": "Clearances"
+     }
+    ],
+    "homeAway": "away"
+   }
+  ]
+ },
+ "leaders": [
+  {
+   "team": {
+    "id": "9726",
+    "abbreviation": "SEA"
+   },
+   "leaders": [
+    {
+     "name": "totalShots",
+     "displayName": "Total Shots",
+     "leaders": [
+      {
+       "displayValue": "6",
+       "athlete": {
+        "id": "171573",
+        "lastName": "Rusnák",
+        "fullName": "Albert Rusnák",
+        "displayName": "Albert Rusnák",
+        "shortName": "A. Rusnák"
+       }
+      }
+     ]
+    },
+    {
+     "name": "accuratePasses",
+     "displayName": "Accurate Passes",
+     "leaders": [
+      {
+       "displayValue": "65",
+       "athlete": {
+        "id": "171573",
+        "lastName": "Rusnák",
+        "fullName": "Albert Rusnák",
+        "displayName": "Albert Rusnák",
+        "shortName": "A. Rusnák"
+       }
+      }
+     ]
+    },
+    {
+     "name": "defensiveInterventions",
+     "displayName": "Defensive Interventions",
+     "leaders": [
+      {
+       "displayValue": "14",
+       "athlete": {
+        "id": "216617",
+        "lastName": "Roldan",
+        "fullName": "Cristian Roldan",
+        "displayName": "Cristian Roldan",
+        "shortName": "C. Roldan"
+       }
+      }
+     ]
+    },
+    {
+     "name": "saves",
+     "displayName": "Saves",
+     "leaders": [
+      {
+       "displayValue": "1",
+       "athlete": {
+        "id": "268173",
+        "lastName": "Thomas",
+        "fullName": "Andy Thomas",
+        "displayName": "Andy Thomas",
+        "shortName": "A. Thomas"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "team": {
+    "id": "4771",
+    "abbreviation": "RSL"
+   },
+   "leaders": [
+    {
+     "name": "totalShots",
+     "displayName": "Total Shots",
+     "leaders": [
+      {
+       "displayValue": "5",
+       "athlete": {
+        "id": "221128",
+        "lastName": "Lobjanidze",
+        "fullName": "Saba Lobjanidze",
+        "displayName": "Saba Lobjanidze",
+        "shortName": "S. Lobjanidze"
+       }
+      }
+     ]
+    },
+    {
+     "name": "accuratePasses",
+     "displayName": "Accurate Passes",
+     "leaders": [
+      {
+       "displayValue": "51",
+       "athlete": {
+        "id": "362114",
+        "lastName": "Caliskan",
+        "fullName": "Noel Caliskan",
+        "displayName": "Noel Caliskan",
+        "shortName": "N. Caliskan"
+       }
+      }
+     ]
+    },
+    {
+     "name": "defensiveInterventions",
+     "displayName": "Defensive Interventions",
+     "leaders": [
+      {
+       "displayValue": "16",
+       "athlete": {
+        "id": "294874",
+        "lastName": "Quinton",
+        "fullName": "Philip Quinton",
+        "displayName": "Philip Quinton",
+        "shortName": "P. Quinton"
+       }
+      }
+     ]
+    },
+    {
+     "name": "saves",
+     "displayName": "Saves",
+     "leaders": [
+      {
+       "displayValue": "5",
+       "athlete": {
+        "id": "134307",
+        "fullName": "Rafael",
+        "displayName": "Rafael",
+        "shortName": "Rafael"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "header": {
+  "id": "401933555",
+  "competitions": [
+   {
+    "status": {
+     "type": {
+      "id": "47",
+      "name": "STATUS_FINAL_PEN",
+      "state": "post",
+      "completed": true,
+      "description": "Final Score - After Penalties",
+      "detail": "FT-Pens",
+      "shortDetail": "FT-Pens"
+     }
+    }
+   }
+  ]
+ },
+ "keyEvents": [
+  {
+   "id": "55403199",
+   "type": {
+    "id": "80",
+    "text": "Kickoff",
+    "type": "kickoff"
+   },
+   "text": "First Half begins.",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 0.0,
+    "displayValue": ""
+   },
+   "scoringPlay": false
+  },
+  {
+   "id": "55403221",
+   "type": {
+    "id": "129",
+    "text": "Start Delay",
+    "type": "start-delay"
+   },
+   "text": "Delay in match because of an injury Hassani Dotson (Seattle Sounders FC).",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 48.0,
+    "displayValue": "1'"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "9726"
+   }
+  },
+  {
+   "id": "55403720",
+   "type": {
+    "id": "70",
+    "text": "Goal",
+    "type": "goal"
+   },
+   "text": "Goal! Seattle Sounders FC 1, Real Salt Lake 0. Albert Rusnák (Seattle Sounders FC) right footed shot from the centre of the box to the bottom left corner. Assisted by Sebastian Gomez.",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 2137.0,
+    "displayValue": "36'"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "9726"
+   }
+  },
+  {
+   "id": "55404301",
+   "type": {
+    "id": "70",
+    "text": "Goal",
+    "type": "goal"
+   },
+   "text": "Goal! Seattle Sounders FC 1, Real Salt Lake 1. Morgan Guilavogui (Real Salt Lake) right footed shot from the centre of the box to the top right corner. Assisted by Sergi Solans.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 3722.0,
+    "displayValue": "63'"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "4771"
+   }
+  }
+ ]
+}
