@@ -6,6 +6,7 @@ import com.tallyo.tallyo_backend.dto.PlayerStatGroupResponse;
 import com.tallyo.tallyo_backend.dto.PlayerStatLineResponse;
 import com.tallyo.tallyo_backend.dto.ScoringPlayResponse;
 import com.tallyo.tallyo_backend.dto.StatLeaderResponse;
+import com.tallyo.tallyo_backend.dto.UnconfirmedFinal;
 import com.tallyo.tallyo_backend.entity.Game;
 import com.tallyo.tallyo_backend.entity.GameLeader;
 import com.tallyo.tallyo_backend.entity.GamePlayer;
@@ -43,6 +44,7 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.function.Supplier;
@@ -60,6 +62,18 @@ public class GameServiceImpl implements GameService {
     private static final int SCHEDULE_LOOKAHEAD_DAYS = 180;
     private static final Duration LIVE_JOB_WINDOW = Duration.ofHours(24);
     private static final Duration UNFINISHED_REPAIR_LOOKBACK = Duration.ofDays(365);
+    // How long the live job keeps refreshing a game after it goes final. ESPN can mark a
+    // game completed before it posts the winner, the last score and the new records.
+    // GameRepository.findLeaguesNeedingUpdate keeps the league polled for as long.
+    private static final Duration FINAL_SETTLE_WINDOW = Duration.ofMinutes(15);
+    // The daily refresh re-reads each finished game once, when it started this long ago.
+    private static final Duration FINAL_CONFIRM_DELAY = Duration.ofHours(6);
+    // Stop the check when ESPN refuses this many requests in a row.
+    private static final int FINAL_CONFIRM_MAX_FAILURES = 10;
+    // From Oct 10, 2026 until finalSince was added, a game was never refreshed after its
+    // first save as final, so its winner, score, records or stats can be wrong. Games
+    // before that were still refreshed for a day after they ended.
+    private static final Instant FINAL_CONFIRM_START = Instant.parse("2026-10-09T00:00:00Z");
     private static final ZoneId ESPN_SCOREBOARD_ZONE = ZoneId.of("America/New_York");
 
     private final GameRepository gameRepository;
@@ -279,31 +293,76 @@ public class GameServiceImpl implements GameService {
 
     // The scoreboard is one request per day; the per-game summary is the
     // expensive part, so only fetch it for games that are playing or just
-    // finished. Games already stored as final with stats are skipped entirely:
-    // saving them without their summary would orphan-delete their stats. A
-    // final game without stats (finished while the app was down, so the
-    // schedule refresh stored it bare) still gets its summary fetched.
+    // finished. A finished game is refreshed for FINAL_SETTLE_WINDOW, since ESPN
+    // can still be posting its result. After that, games stored as final with
+    // stats are skipped entirely: saving them without their summary would
+    // orphan-delete their stats. A final game without stats (finished while the
+    // app was down, so the schedule refresh stored it bare) still gets its
+    // summary fetched.
     private int updateLiveGames(League league, List<Game> games) {
         Map<Integer, Game> stored = gameRepository.findAllById(
                         games.stream().map(game -> (long) game.getId()).toList()).stream()
                 .collect(Collectors.toMap(Game::getId, game -> game));
 
-        List<Game> toSave = games.stream()
+        Instant now = clock.instant();
+        List<Game> toUpdate = games.stream()
                 .filter(game -> {
                     Game existing = stored.get(game.getId());
-                    return existing == null
-                            || !Boolean.TRUE.equals(existing.getFinalGame())
-                            || existing.getStats() == null
-                            || existing.getStats().isEmpty();
+                    return !isFinalWithStats(existing)
+                            || (existing.getFinalSince() != null
+                            && existing.getFinalSince().isAfter(now.minus(FINAL_SETTLE_WINDOW)));
                 })
                 .toList();
-        toSave.stream()
+        toUpdate.stream()
                 .filter(game -> game.getGameStatus() != null
                         && !AWAITING_PLAY_STATUSES.contains(game.getGameStatus()))
                 .forEach(game -> espnService.attachStatsToGame(game, league));
+        // A finished game whose summary failed or came back incomplete keeps what's
+        // stored; the next run tries again.
+        Set<Integer> incomplete = findIncomplete(toUpdate.stream()
+                .filter(game -> isFinalWithStats(stored.get(game.getId())))
+                .toList());
+        List<Game> toSave = toUpdate.stream()
+                .filter(game -> !incomplete.contains(game.getId()))
+                .toList();
+        toSave.stream()
+                .filter(game -> Boolean.TRUE.equals(game.getFinalGame()))
+                .forEach(game -> {
+                    Game existing = stored.get(game.getId());
+                    boolean wasFinal = existing != null && Boolean.TRUE.equals(existing.getFinalGame());
+                    game.setFinalSince(wasFinal && existing.getFinalSince() != null
+                            ? existing.getFinalSince() : now);
+                });
         keepCurrentTeams(toSave);
         gameRepository.saveAll(toSave);
         return toSave.size();
+    }
+
+    private static boolean isFinalWithStats(Game game) {
+        return game != null && Boolean.TRUE.equals(game.getFinalGame()) && !isEmpty(game.getStats());
+    }
+
+    // Ids of the fetched games that would delete stored details if they were saved. In a
+    // transaction, because the stored leaders, scoring plays and players load lazily.
+    private Set<Integer> findIncomplete(List<Game> fetched) {
+        if (fetched.isEmpty()) {
+            return Set.of();
+        }
+        Set<Integer> incomplete = transactionTemplate.execute(status -> {
+            Map<Integer, Game> stored = gameRepository.findAllById(
+                            fetched.stream().map(game -> (long) game.getId()).toList()).stream()
+                    .collect(Collectors.toMap(Game::getId, game -> game));
+            return fetched.stream()
+                    .filter(game -> stored.containsKey(game.getId())
+                            && losesDetails(stored.get(game.getId()), game))
+                    .map(Game::getId)
+                    .collect(Collectors.toSet());
+        });
+        return incomplete == null ? Set.of() : incomplete;
+    }
+
+    private static boolean isEmpty(Map<?, ?> children) {
+        return children == null || children.isEmpty();
     }
 
     private <T> T withGameWriteLock(Supplier<T> work) {
@@ -374,6 +433,11 @@ public class GameServiceImpl implements GameService {
                 logger.error("Season leader refresh failed for {}: {}", league, e.getMessage());
             }
         });
+        try {
+            confirmFinalGames();
+        } catch (Exception e) {
+            logger.error("Checking finished games failed: {}", e.getMessage());
+        }
         logger.info("Finished refreshing schedules in {}ms", System.currentTimeMillis() - startTime);
     }
 
@@ -420,6 +484,118 @@ public class GameServiceImpl implements GameService {
         logger.info("Re-fetched unfinished games: {} of {} now final", repaired, stuck.size());
     }
 
+    // Re-reads each finished game from ESPN once, some hours after it ended, so a result
+    // ESPN posted or corrected after the live job stopped still gets stored. The first run
+    // also repairs the games saved since FINAL_CONFIRM_START. A game that can't be read in
+    // full stays as it is and is tried again on the next refresh. ESPN is read outside the
+    // write lock, so a long first run doesn't hold up live scores.
+    private void confirmFinalGames() {
+        Instant now = clock.instant();
+        Instant oldest = now.minus(UNFINISHED_REPAIR_LOOKBACK);
+        List<UnconfirmedFinal> unconfirmed = gameRepository.findUnconfirmedFinals(
+                        oldest.isAfter(FINAL_CONFIRM_START) ? oldest : FINAL_CONFIRM_START,
+                        now.minus(FINAL_CONFIRM_DELAY), now.minus(FINAL_SETTLE_WINDOW)).stream()
+                .filter(game -> game.league() != null && !game.league().isRetired())
+                .toList();
+        if (unconfirmed.isEmpty()) {
+            return;
+        }
+        logger.info("Checking the results of {} finished games", unconfirmed.size());
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd");
+        Map<League, Map<LocalDate, Set<Integer>>> byLeagueAndDay = unconfirmed.stream()
+                .collect(Collectors.groupingBy(UnconfirmedFinal::league,
+                        Collectors.groupingBy(game -> game.isoDate().atZone(ESPN_SCOREBOARD_ZONE).toLocalDate(),
+                                Collectors.mapping(UnconfirmedFinal::id, Collectors.toSet()))));
+        int confirmed = 0;
+        int failuresInARow = 0;
+        List<Integer> corrected = new ArrayList<>();
+        for (Map.Entry<League, Map<LocalDate, Set<Integer>>> leagueEntry : byLeagueAndDay.entrySet()) {
+            League league = leagueEntry.getKey();
+            for (Map.Entry<LocalDate, Set<Integer>> dayEntry : leagueEntry.getValue().entrySet()) {
+                if (failuresInARow >= FINAL_CONFIRM_MAX_FAILURES) {
+                    break;
+                }
+                String day = dayEntry.getKey().format(formatter);
+                try {
+                    List<Game> refetched = espnService.fetchGames(league, day, day, false).stream()
+                            .filter(game -> dayEntry.getValue().contains(game.getId()))
+                            .filter(game -> Boolean.TRUE.equals(game.getFinalGame()))
+                            .toList();
+                    List<Game> complete = new ArrayList<>();
+                    for (Game game : refetched) {
+                        if (failuresInARow >= FINAL_CONFIRM_MAX_FAILURES) {
+                            break;
+                        }
+                        espnService.attachStatsToGame(game, league);
+                        // Null stats mean the summary request failed.
+                        if (game.getStats() == null) {
+                            failuresInARow++;
+                        } else {
+                            failuresInARow = 0;
+                            complete.add(game);
+                        }
+                    }
+                    if (!complete.isEmpty()) {
+                        confirmed += withGameWriteLock(() -> saveConfirmedGames(complete, corrected));
+                    }
+                } catch (Exception e) {
+                    failuresInARow++;
+                    logger.error("Could not check finished {} games for {}: {}", league, day, e.getMessage());
+                }
+            }
+        }
+        if (failuresInARow >= FINAL_CONFIRM_MAX_FAILURES) {
+            logger.warn("Stopped checking finished games after {} failed requests in a row", failuresInARow);
+        }
+        logger.info("Checked finished games: {} of {} confirmed, {} had a wrong winner, score or record: {}",
+                confirmed, unconfirmed.size(), corrected.size(), corrected);
+    }
+
+    // In one transaction, because the stored leaders, scoring plays and players load lazily.
+    private int saveConfirmedGames(List<Game> games, List<Integer> corrected) {
+        List<Integer> changed = new ArrayList<>();
+        Integer saved = transactionTemplate.execute(status -> {
+            Map<Integer, Game> stored = gameRepository.findAllById(
+                            games.stream().map(game -> (long) game.getId()).toList()).stream()
+                    .collect(Collectors.toMap(Game::getId, game -> game));
+            List<Game> toSave = games.stream()
+                    .filter(game -> stored.containsKey(game.getId())
+                            && !losesDetails(stored.get(game.getId()), game))
+                    .toList();
+            for (Game game : toSave) {
+                Game existing = stored.get(game.getId());
+                if (hasDifferentResult(existing, game)) {
+                    changed.add(game.getId());
+                }
+                game.setFinalSince(existing.getFinalSince());
+                game.setFinalConfirmed(true);
+            }
+            // These games are over, so a team with any later stored game keeps its row.
+            keepCurrentTeams(toSave, clock.instant());
+            gameRepository.saveAll(toSave);
+            return toSave.size();
+        });
+        corrected.addAll(changed);
+        return saved == null ? 0 : saved;
+    }
+
+    // Saving a game deletes any stored child row it doesn't carry, so a summary that lacks a
+    // whole kind of detail the stored game has must not replace it.
+    private static boolean losesDetails(Game existing, Game fetched) {
+        return (isEmpty(fetched.getStats()) && !isEmpty(existing.getStats()))
+                || (isEmpty(fetched.getLeaders()) && !isEmpty(existing.getLeaders()))
+                || (isEmpty(fetched.getScoringPlays()) && !isEmpty(existing.getScoringPlays()))
+                || (isEmpty(fetched.getPlayers()) && !isEmpty(existing.getPlayers()));
+    }
+
+    private static boolean hasDifferentResult(Game existing, Game fetched) {
+        return existing.getWinner() != fetched.getWinner()
+                || !Objects.equals(existing.getHomeScore(), fetched.getHomeScore())
+                || !Objects.equals(existing.getAwayScore(), fetched.getAwayScore())
+                || !Objects.equals(existing.getHomeRecordAtTimeOfGame(), fetched.getHomeRecordAtTimeOfGame())
+                || !Objects.equals(existing.getAwayRecordAtTimeOfGame(), fetched.getAwayRecordAtTimeOfGame());
+    }
+
     // A schedule-only Game carries null stats/leaders/scoringPlays collections;
     // merging one over an ingested game orphan-deletes those children. Only save
     // games that are new or still awaiting play (which have no details to lose) -
@@ -451,6 +627,11 @@ public class GameServiceImpl implements GameService {
     // the current record, so they always write. Per-game score and record live
     // on Game.
     void keepCurrentTeams(List<Game> games) {
+        keepCurrentTeams(games, Instant.now().minus(LIVE_JOB_WINDOW));
+    }
+
+    // Games that started at or after "recent" always write their teams' rows.
+    private void keepCurrentTeams(List<Game> games, Instant recent) {
         Map<TeamKey, Game> newestGame = new HashMap<>();
         Comparator<Game> byStart = Comparator.comparing(Game::getIsoDate,
                 Comparator.nullsFirst(Comparator.naturalOrder()));
@@ -466,7 +647,6 @@ public class GameServiceImpl implements GameService {
             return;
         }
 
-        Instant recent = Instant.now().minus(LIVE_JOB_WINDOW);
         Set<TeamKey> older = newestGame.entrySet().stream()
                 .filter(entry -> entry.getValue().getIsoDate() == null
                         || entry.getValue().getIsoDate().isBefore(recent))

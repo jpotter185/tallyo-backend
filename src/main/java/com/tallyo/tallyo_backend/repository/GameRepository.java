@@ -1,6 +1,7 @@
 package com.tallyo.tallyo_backend.repository;
 
 import com.tallyo.tallyo_backend.dto.CurrentContext;
+import com.tallyo.tallyo_backend.dto.UnconfirmedFinal;
 import com.tallyo.tallyo_backend.entity.Game;
 import com.tallyo.tallyo_backend.enums.League;
 import org.springframework.data.domain.Page;
@@ -119,7 +120,9 @@ public interface GameRepository extends JpaRepository<Game, Long> {
 
     // Leagues (enum names) the live-update job should poll: a game has started
     // and isn't final yet, or its start time has passed but it's still marked
-    // scheduled. "Started and not final" goes by ESPN's completed flag rather
+    // scheduled, or it went final in the last 15 minutes (ESPN can post the winner,
+    // records and last stats after that; keep the interval equal to
+    // GameServiceImpl.FINAL_SETTLE_WINDOW). "Started and not final" goes by ESPN's completed flag rather
     // than a list of live status names, so pauses (STATUS_DELAYED, rain delays,
     // suspensions) keep being polled until the game finishes. The scheduled
     // window is short so a postponed/moved game ESPN never flips to live can't
@@ -133,6 +136,10 @@ public interface GameRepository extends JpaRepository<Game, Long> {
             ") OR (" +
             "  game_status = 'STATUS_SCHEDULED' " +
             "  AND iso_date <= NOW() AND iso_date >= NOW() - INTERVAL '4 hours'" +
+            ") OR (" +
+            "  final_game = TRUE " +
+            "  AND final_since >= NOW() - INTERVAL '15 minutes' " +
+            "  AND iso_date >= NOW() - INTERVAL '24 hours'" +
             ")", nativeQuery = true)
     List<String> findLeaguesNeedingUpdate();
 
@@ -144,6 +151,18 @@ public interface GameRepository extends JpaRepository<Game, Long> {
             "AND g.isoDate >= :after AND g.isoDate < :before")
     List<Game> findUnfinishedStartedGames(@Param("after") Instant after,
                                           @Param("before") Instant before);
+
+    // Finished games that started in [after, before) and haven't been re-read from
+    // ESPN since they ended. Ones the live job is still refreshing are left out.
+    @Query("SELECT new com.tallyo.tallyo_backend.dto.UnconfirmedFinal(g.id, g.league, g.isoDate) " +
+            "FROM Game g WHERE g.finalGame = true " +
+            "AND (g.finalConfirmed IS NULL OR g.finalConfirmed = false) " +
+            "AND g.gameStatus NOT IN ('STATUS_POSTPONED', 'STATUS_CANCELED') " +
+            "AND (g.finalSince IS NULL OR g.finalSince < :settledBefore) " +
+            "AND g.isoDate >= :after AND g.isoDate < :before")
+    List<UnconfirmedFinal> findUnconfirmedFinals(@Param("after") Instant after,
+                                                 @Param("before") Instant before,
+                                                 @Param("settledBefore") Instant settledBefore);
 
     @Query(value = "SELECT DISTINCT iso_date " +
             "FROM games " +

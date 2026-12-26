@@ -14,9 +14,15 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
 
 @Component
 public class EspnGameMapper {
+
+    // Finished with a score that decides the game. Not canceled, forfeited or abandoned
+    // games, whose score says nothing about who won.
+    private static final Set<String> PLAYED_TO_THE_END_STATUSES = Set.of(
+            "STATUS_FINAL", "STATUS_FULL_TIME", "STATUS_FINAL_AET", "STATUS_FINAL_PEN");
 
     public Game toGame(Event event, League league) {
         Competition competition = first(event.getCompetitions());
@@ -185,12 +191,37 @@ public class EspnGameMapper {
         return competition.getCompetitors().stream()
                 .filter(Objects::nonNull)
                 .filter(c -> Boolean.TRUE.equals(c.getWinner()))
-                .map(Competitor::getTeam)
-                .filter(Objects::nonNull)
-                .map(com.tallyo.tallyo_backend.model.espn.scoreboard.Team::getId)
-                .filter(Objects::nonNull)
+                .map(this::teamIdOrZero)
+                .filter(id -> id != 0)
                 .findFirst()
-                .orElse(0);
+                .orElseGet(() -> getWinnerByScore(competition));
+    }
+
+    // ESPN can mark a game completed a little before it flags the winner. Until it does,
+    // the higher score won. A level score stays without a winner: it's a tie or draw, or a
+    // soccer shootout, which only ESPN's flag can settle.
+    private int getWinnerByScore(Competition competition) {
+        StatusType type = competition.getStatus() == null ? null : competition.getStatus().getType();
+        if (type == null || !Boolean.TRUE.equals(type.getCompleted()) || type.getName() == null
+                || !PLAYED_TO_THE_END_STATUSES.contains(type.getName())) {
+            return 0;
+        }
+        List<Competitor> competitors = competition.getCompetitors().stream().filter(Objects::nonNull).toList();
+        if (competitors.size() != 2) {
+            return 0;
+        }
+        try {
+            int first = Integer.parseInt(competitors.get(0).getScore());
+            int second = Integer.parseInt(competitors.get(1).getScore());
+            return first == second ? 0 : teamIdOrZero(competitors.get(first > second ? 0 : 1));
+        } catch (NumberFormatException e) {
+            return 0;
+        }
+    }
+
+    private int teamIdOrZero(Competitor competitor) {
+        return competitor.getTeam() == null || competitor.getTeam().getId() == null
+                ? 0 : competitor.getTeam().getId();
     }
 
     private Team toTeam(Competitor competitor, League league) {
@@ -223,8 +254,8 @@ public class EspnGameMapper {
         return competitors.stream()
                 .filter(Objects::nonNull)
                 .filter(c -> homeAway.equalsIgnoreCase(c.getHomeAway()))
-                .map(Competitor::getScore)
                 .findFirst()
+                .map(Competitor::getScore)
                 .orElse(null);
     }
 
@@ -242,8 +273,8 @@ public class EspnGameMapper {
         }
         return competitor.getRecords().stream()
                 .filter(Objects::nonNull)
-                .map(Record::getSummary)
                 .findFirst()
+                .map(Record::getSummary)
                 .orElse(null);
     }
 
@@ -255,8 +286,8 @@ public class EspnGameMapper {
         return competitor.getRecords().stream()
                 .filter(Objects::nonNull)
                 .filter(r -> type.equalsIgnoreCase(r.getType()))
-                .map(Record::getSummary)
                 .findFirst()
+                .map(Record::getSummary)
                 .orElse(null);
     }
 

@@ -19,7 +19,7 @@ Spring Boot API for the Tallyo sports dashboard. It ingests ESPN data into Postg
 - Controllers return DTOs, never JPA entities.
 - Per-league behavior comes from the flags on the `League` enum, not hardcoded checks. `WORLD_CUP` is retired but kept so stored rows stay valid, so use `League.active()`, not `values()`.
 - Returned date context depends on the caller's `userTimeZone` (default `America/New_York`), so don't hardcode a timezone for it.
-- `GameServiceImpl` skips games already stored as final with stats on purpose: saving a game without its summary orphan-deletes its stats.
+- `GameServiceImpl` skips games already stored as final with stats on purpose: saving a game without its summary orphan-deletes its stats. ESPN can mark a game completed before it posts the winner, last score and records, so a game is still refreshed for 15 minutes after it goes final, and once more by the daily refresh.
 - ESPN's depth chart ignores injuries, so combine it with the injury status. ESPN's game-summary injury list is capped at 5 per team and the league feed at 25, which is why `InjuryServiceImpl` reads each team's roster.
 - `/mcp/**` (Keycloak bearer tokens from `tallyo-auth`) and the rest of the API (`x-api-key`) are separate security chains: a key never opens `/mcp/**` and a token never opens the API routes. CORS is locked to `https://tallyo.us`, so update `SecurityConfig` if the frontend origin changes. `SecurityConfigTest` covers this.
 - New MCP tools go in `mcp/TallyoMcpTools`, with `readOnlyHint = true` when they don't write. The admin backfill is deliberately not exposed.
