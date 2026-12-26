@@ -2,8 +2,10 @@
 # Start, inspect and stop the app for end-to-end verification in CI (used by claude-fix.yml).
 # Expects Postgres on localhost:5432 with user tallyo (the workflow's service container). On a Mac, follow the
 # verify skill instead.
-#   verify-app.sh start   build + boot, wait for /actuator/health UP and the startup schedule refresh, then apply
-#                         db/migrations with Liquibase (prod runs them on deploy; see db/README.md)
+#   verify-app.sh start [DAYS]
+#                         build + boot, wait for /actuator/health UP and the startup schedule refresh, then apply
+#                         db/migrations with Liquibase (prod runs them on deploy; see db/README.md). The refresh covers
+#                         the next DAYS days (default 3; the app's own default is 180)
 #   verify-app.sh get /path?query    GET localhost:8080/path with the verify API key; prints the body, then the status
 #   verify-app.sh post /path?query   same with POST
 #   verify-app.sh logs    last 200 lines of the app log
@@ -32,7 +34,11 @@ migrate() {
 
 case "${1:-}" in
   start)
-    API_KEY=verify-key SPRING_DATASOURCE_USERNAME=tallyo setsid nohup ./mvnw -q spring-boot:run >"$LOG" 2>&1 &
+    days=${2:-3}
+    case "$days" in ''|*[!0-9]*) echo "usage: $0 start [DAYS]"; exit 2 ;; esac
+    # A short startup refresh: the app's default is about 900 ESPN requests, which can outlast the wait below.
+    API_KEY=verify-key SPRING_DATASOURCE_USERNAME=tallyo TALLYO_STARTUP_REFRESH_DAYS="$days" \
+      setsid nohup ./mvnw -q spring-boot:run >"$LOG" 2>&1 &
     echo $! >"$PIDFILE"
     for _ in $(seq 1 150); do  # up to 5 min: build, boot, then the startup ESPN schedule refresh
       if grep -q "Finished refreshing schedules" "$LOG" 2>/dev/null; then
