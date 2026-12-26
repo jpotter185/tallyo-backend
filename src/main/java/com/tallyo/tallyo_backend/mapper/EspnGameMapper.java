@@ -25,7 +25,7 @@ public class EspnGameMapper {
             "STATUS_FINAL", "STATUS_FULL_TIME", "STATUS_FINAL_AET", "STATUS_FINAL_PEN");
 
     // What ESPN sends for a team outside the Top 25.
-    private static final int UNRANKED = 99;
+    public static final int UNRANKED = 99;
 
     public Game toGame(Event event, League league) {
         Competition competition = first(event.getCompetitions());

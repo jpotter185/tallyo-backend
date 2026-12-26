@@ -450,6 +450,8 @@ class GameServiceImplTest {
         // 12:30 AM UTC on Nov 15 is still Nov 14 on ESPN's scoreboard.
         when(gameRepository.findGamesWithoutRankings(League.CFB, NOW)).thenReturn(List.of(
                 new UnreadRanking(7, Instant.parse("2026-11-15T00:30:00Z")),
+                // A placeholder that ESPN has since replaced.
+                new UnreadRanking(9, Instant.parse("2026-11-14T17:00:00Z")),
                 new UnreadRanking(8, Instant.parse("2026-11-07T17:00:00Z"))));
         when(espnService.fetchGames(League.CFB, "20261114", "20261114", false)).thenReturn(List.of(
                 Game.builder().id(7).homeRank(1).awayRank(99).build(),
@@ -460,7 +462,8 @@ class GameServiceImplTest {
         service.refreshSchedulesDaily();
 
         verify(gameRepository).updateRankings(7, 1, 99);
-        verify(gameRepository, org.mockito.Mockito.times(1))
+        verify(gameRepository).updateRankings(9, 99, 99);
+        verify(gameRepository, org.mockito.Mockito.times(2))
                 .updateRankings(org.mockito.ArgumentMatchers.anyInt(), any(), any());
         assertThat(savedGames()).isEmpty();
     }

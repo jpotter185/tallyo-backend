@@ -17,6 +17,7 @@ import com.tallyo.tallyo_backend.entity.TeamKey;
 import com.tallyo.tallyo_backend.enums.League;
 import com.tallyo.tallyo_backend.exception.InvalidRequestException;
 import com.tallyo.tallyo_backend.exception.ResourceNotFoundException;
+import com.tallyo.tallyo_backend.mapper.EspnGameMapper;
 import com.tallyo.tallyo_backend.repository.GameRepository;
 import com.tallyo.tallyo_backend.repository.TeamRepository;
 import org.slf4j.Logger;
@@ -502,7 +503,7 @@ public class GameServiceImpl implements GameService {
                 .stream()
                 .collect(Collectors.groupingBy(
                         game -> game.isoDate().atZone(ESPN_SCOREBOARD_ZONE).toLocalDate(),
-                        LinkedHashMap::new, Collectors.mapping(UnreadRanking::id, Collectors.toSet())));
+                        LinkedHashMap::new, Collectors.mapping(UnreadRanking::id, Collectors.toCollection(HashSet::new))));
         if (idsByDay.isEmpty()) {
             return;
         }
@@ -516,10 +517,17 @@ public class GameServiceImpl implements GameService {
             }
             String day = date.format(formatter);
             try {
-                for (Game game : espnService.fetchGames(league, day, day, false)) {
-                    if (idsByDay.get(date).contains(game.getId())) {
+                Set<Integer> missing = idsByDay.get(date);
+                List<Game> fetched = espnService.fetchGames(league, day, day, false);
+                for (Game game : fetched) {
+                    if (missing.remove(game.getId())) {
                         filled += gameRepository.updateRankings(game.getId(), game.getHomeRank(), game.getAwayRank());
                     }
+                }
+                // ESPN no longer lists these, so don't ask for their day again every time.
+                if (!fetched.isEmpty()) {
+                    missing.forEach(id -> gameRepository.updateRankings(
+                            id, EspnGameMapper.UNRANKED, EspnGameMapper.UNRANKED));
                 }
                 failuresInARow = 0;
             } catch (Exception e) {
