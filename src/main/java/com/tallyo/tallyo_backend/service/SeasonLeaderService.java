@@ -35,7 +35,7 @@ public class SeasonLeaderService {
     private static final Logger logger = LoggerFactory.getLogger(SeasonLeaderService.class);
     // Far enough for the gap between the college regular season and the bowls, without
     // polling leagues between seasons.
-    private static final Duration LOOKAHEAD = Duration.ofDays(35);
+    static final int LOOKAHEAD_DAYS = 35;
 
     private final EspnService espnService;
     private final TeamSeasonLeaderRepository repository;
@@ -56,7 +56,7 @@ public class SeasonLeaderService {
                 .filter(game -> game.getGameState() == GameState.SCHEDULED
                         && game.getIsoDate() != null
                         && game.getIsoDate().isAfter(now)
-                        && game.getIsoDate().isBefore(now.plus(LOOKAHEAD)))
+                        && game.getIsoDate().isBefore(now.plus(Duration.ofDays(LOOKAHEAD_DAYS))))
                 .sorted(Comparator.comparing(Game::getIsoDate))
                 .forEach(game -> teamIds(game).forEach(teamId -> nextGames.putIfAbsent(teamId, game)));
 

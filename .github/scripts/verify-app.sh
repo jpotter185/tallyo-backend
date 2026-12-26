@@ -5,7 +5,7 @@
 #   verify-app.sh start [DAYS]
 #                         build + boot, wait for /actuator/health UP and the startup schedule refresh, then apply
 #                         db/migrations with Liquibase (prod runs them on deploy; see db/README.md). The refresh covers
-#                         the next DAYS days (default 3; the app's own default is 180)
+#                         the next DAYS days (default 3; the app's own default is 35)
 #   verify-app.sh get /path?query    GET localhost:8080/path with the verify API key; prints the body, then the status
 #   verify-app.sh post /path?query   same with POST
 #   verify-app.sh logs    last 200 lines of the app log
