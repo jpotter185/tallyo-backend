@@ -1,8 +1,11 @@
 package com.tallyo.tallyo_backend.service;
 
+import com.tallyo.tallyo_backend.dto.UnconfirmedFinal;
 import com.tallyo.tallyo_backend.entity.Game;
 import com.tallyo.tallyo_backend.entity.GameStat;
 import com.tallyo.tallyo_backend.entity.GameStatKey;
+import com.tallyo.tallyo_backend.entity.ScoringPlay;
+import com.tallyo.tallyo_backend.entity.ScoringPlayKey;
 import com.tallyo.tallyo_backend.enums.League;
 import com.tallyo.tallyo_backend.entity.Team;
 import com.tallyo.tallyo_backend.entity.TeamKey;
@@ -15,6 +18,7 @@ import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.support.TransactionTemplate;
 
 import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
@@ -26,6 +30,7 @@ import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
@@ -315,6 +320,176 @@ class GameServiceImplTest {
         liveJob.join(5000);
         scheduleJob.join(5000);
         assertThat(scheduleSaves.get()).isEqualTo(League.active().size());
+    }
+
+    // ESPN marked GB at CHI completed before it posted the winner and the new records, and
+    // the live job never looked at the game again.
+    @Test
+    void justFinishedGameIsRefreshedUntilItsResultSettles() {
+        Game stored = finishedGame(0, "11-3");
+        stored.setFinalSince(NOW.minus(Duration.ofMinutes(2)));
+        Game settled = finishedGame(3, "12-3");
+        liveJobSees(stored, settled);
+        summariesHaveStats();
+
+        service.updateGamesForToday();
+
+        assertThat(savedGames()).containsExactly(settled);
+        // The window runs from the first time the game was seen as final.
+        assertThat(settled.getFinalSince()).isEqualTo(stored.getFinalSince());
+    }
+
+    @Test
+    void gameGoingFinalStartsTheSettleWindow() {
+        Game nowFinal = finishedGame(0, "11-3");
+        liveJobSees(game(1, "STATUS_IN_PROGRESS", false), nowFinal);
+        summariesHaveStats();
+
+        service.updateGamesForToday();
+
+        assertThat(savedGames()).containsExactly(nowFinal);
+        assertThat(nowFinal.getFinalSince()).isEqualTo(NOW);
+    }
+
+    @Test
+    void settledFinalGameIsLeftAlone() {
+        Game stored = finishedGame(3, "12-3");
+        stored.setFinalSince(NOW.minus(Duration.ofMinutes(16)));
+        liveJobSees(stored, finishedGame(3, "12-3"));
+
+        service.updateGamesForToday();
+
+        verify(espnService, never()).attachStatsToGame(any(), any());
+        assertThat(savedGames()).isEmpty();
+    }
+
+    @Test
+    void failedSummaryNeverReplacesAFinishedGamesStats() {
+        Game stored = finishedGame(0, "11-3");
+        stored.setFinalSince(NOW.minus(Duration.ofMinutes(2)));
+        // attachStatsToGame does nothing here, as when ESPN's summary request fails.
+        liveJobSees(stored, bareFinishedGame(3, "12-3"));
+
+        service.updateGamesForToday();
+
+        assertThat(savedGames()).isEmpty();
+    }
+
+    @Test
+    void incompleteSummaryNeverReplacesAFinishedGamesDetails() {
+        Game stored = finishedGame(0, "11-3");
+        stored.setFinalSince(NOW.minus(Duration.ofMinutes(2)));
+        stored.addScoringPlays(List.of(ScoringPlay.builder().key(new ScoringPlayKey(1, "p1")).build()));
+        // Team stats, but no scoring plays.
+        liveJobSees(stored, finishedGame(3, "12-3"));
+
+        service.updateGamesForToday();
+
+        assertThat(savedGames()).isEmpty();
+    }
+
+    @Test
+    void dailyRefreshStopsAskingWhenEspnKeepsFailing() {
+        List<Game> fetched = java.util.stream.IntStream.rangeClosed(1, 30)
+                .mapToObj(id -> game(id, "STATUS_FINAL", true)).toList();
+        dailyRefreshSees(finishedGame(0, "11-3"), bareFinishedGame(3, "12-3"));
+        when(gameRepository.findUnconfirmedFinals(any(), any(), any())).thenReturn(fetched.stream()
+                .map(game -> new UnconfirmedFinal(game.getId(), League.NFL, KICKOFF)).toList());
+        when(espnService.fetchGames(League.NFL, "20261225", "20261225", false)).thenReturn(fetched);
+
+        service.refreshSchedulesDaily();
+
+        verify(espnService, org.mockito.Mockito.times(10)).attachStatsToGame(any(), any());
+        assertThat(savedGames()).isEmpty();
+    }
+
+    @Test
+    void dailyRefreshRepairsAFinishedGameStoredWithoutItsWinner() {
+        Game stored = finishedGame(0, "11-3");
+        Game fetched = bareFinishedGame(3, "12-3");
+        dailyRefreshSees(stored, fetched);
+        summariesHaveStats();
+
+        service.refreshSchedulesDaily();
+
+        assertThat(savedGames()).containsExactly(fetched);
+        assertThat(fetched.getWinner()).isEqualTo(3);
+        assertThat(fetched.getStats()).isNotEmpty();
+        assertThat(fetched.getFinalConfirmed()).isTrue();
+        // Nothing before Oct 9, 2026 needs the one-time repair.
+        verify(gameRepository).findUnconfirmedFinals(Instant.parse("2026-10-09T00:00:00Z"),
+                NOW.minus(Duration.ofHours(6)), NOW.minus(Duration.ofMinutes(15)));
+    }
+
+    @Test
+    void dailyRefreshLeavesAGameAloneWhenItsSummaryFails() {
+        dailyRefreshSees(finishedGame(0, "11-3"), bareFinishedGame(3, "12-3"));
+
+        service.refreshSchedulesDaily();
+
+        assertThat(savedGames()).isEmpty();
+    }
+
+    @Test
+    void dailyRefreshLeavesAGameAloneWhenItsSummaryLacksStoredDetails() {
+        Game stored = finishedGame(0, "11-3");
+        stored.addScoringPlays(List.of(ScoringPlay.builder().key(new ScoringPlayKey(1, "p1")).build()));
+        dailyRefreshSees(stored, bareFinishedGame(3, "12-3"));
+        summariesHaveStats();
+
+        service.refreshSchedulesDaily();
+
+        assertThat(savedGames()).isEmpty();
+    }
+
+    private static final Instant NOW = Instant.parse("2026-12-26T09:00:00Z");
+    private static final Instant KICKOFF = Instant.parse("2026-12-25T18:00:00Z");
+
+    private void liveJobSees(Game stored, Game fetched) {
+        service.clock = Clock.fixed(NOW, ZoneOffset.UTC);
+        when(gameRepository.findLeaguesNeedingUpdate()).thenReturn(List.of("NFL"));
+        when(espnService.fetchGames(eq(League.NFL), anyString(), anyString(), eq(false))).thenReturn(List.of(fetched));
+        when(gameRepository.findAllById(any())).thenReturn(List.of(stored));
+    }
+
+    private void dailyRefreshSees(Game stored, Game fetched) {
+        service.clock = Clock.fixed(NOW, ZoneOffset.UTC);
+        when(espnService.fetchScheduleForRange(any(League.class), any(), any()))
+                .thenReturn(new EspnService.RangeFetchResult(List.of(), List.of()));
+        when(gameRepository.findUnconfirmedFinals(any(), any(), any()))
+                .thenReturn(List.of(new UnconfirmedFinal(1, League.NFL, KICKOFF)));
+        when(espnService.fetchGames(League.NFL, "20261225", "20261225", false)).thenReturn(List.of(fetched));
+        when(gameRepository.findAllById(any())).thenReturn(List.of(stored));
+    }
+
+    private void summariesHaveStats() {
+        doAnswer(invocation -> {
+            invocation.getArgument(0, Game.class).addStats(List.of(stat()));
+            return null;
+        }).when(espnService).attachStatsToGame(any(), any());
+    }
+
+    // Every game passed to saveAll, over all calls.
+    @SuppressWarnings("unchecked")
+    private List<Game> savedGames() {
+        ArgumentCaptor<List<Game>> saved = ArgumentCaptor.forClass(List.class);
+        verify(gameRepository, org.mockito.Mockito.atLeast(0)).saveAll(saved.capture());
+        return saved.getAllValues().stream().flatMap(List::stream).toList();
+    }
+
+    private Game finishedGame(int winner, String homeRecord) {
+        Game game = bareFinishedGame(winner, homeRecord);
+        game.addStats(List.of(stat()));
+        return game;
+    }
+
+    private Game bareFinishedGame(int winner, String homeRecord) {
+        return Game.builder().id(1).league(League.NFL).gameStatus("STATUS_FINAL").finalGame(true).isoDate(KICKOFF)
+                .homeScore("21").awayScore("19").winner(winner).homeRecordAtTimeOfGame(homeRecord).build();
+    }
+
+    private GameStat stat() {
+        return GameStat.builder().key(new GameStatKey(1, 3, "totalYards")).statValue("310").build();
     }
 
     private Game game(int id, String status, boolean finalGame) {

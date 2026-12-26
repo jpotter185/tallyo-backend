@@ -1,5 +1,6 @@
 package com.tallyo.tallyo_backend.repository;
 
+import com.tallyo.tallyo_backend.dto.UnconfirmedFinal;
 import com.tallyo.tallyo_backend.entity.Game;
 import com.tallyo.tallyo_backend.enums.League;
 import org.junit.jupiter.api.Test;
@@ -18,7 +19,7 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * Runs getGames' ORDER BY against a real Postgres, in its own schema (tables dropped afterwards; each test
+ * Runs getGames' ORDER BY and the scheduled jobs' queries against a real Postgres, in its own schema (tables dropped afterwards; each test
  * rolls back). Skipped when no Postgres at localhost:5432 accepts user "tallyo" (CI verify runs and
  * cloud sessions have one), so `./mvnw test` still needs no database.
  */
@@ -74,5 +75,40 @@ class GameRepositoryOrderTest {
                 .map(Game::getId).getContent();
 
         assertThat(ids).containsExactly(3, 5, 6, 2, 4, 1);
+    }
+
+    @Test
+    void leagueIsPolledUntilItsLastFinalHasSettled() {
+        Instant now = Instant.now();
+        Game settled = game(1, "STATUS_FULL_TIME", true, now.minus(Duration.ofHours(3)));
+        settled.setFinalSince(now.minus(Duration.ofMinutes(20)));
+        gameRepository.saveAndFlush(settled);
+        assertThat(gameRepository.findLeaguesNeedingUpdate()).isEmpty();
+
+        Game justFinal = game(2, "STATUS_FULL_TIME", true, now.minus(Duration.ofHours(2)));
+        justFinal.setFinalSince(now.minus(Duration.ofMinutes(5)));
+        gameRepository.saveAndFlush(justFinal);
+        assertThat(gameRepository.findLeaguesNeedingUpdate()).containsExactly("MLS");
+    }
+
+    @Test
+    void unconfirmedFinalsLeaveOutConfirmedCanceledAndUnsettledGames() {
+        Instant now = Instant.now();
+        Instant start = now.minus(Duration.ofHours(8));
+        Game confirmed = game(2, "STATUS_FULL_TIME", true, start);
+        confirmed.setFinalConfirmed(true);
+        Game justFinal = game(4, "STATUS_FULL_TIME", true, start);
+        justFinal.setFinalSince(now.minus(Duration.ofMinutes(5)));
+        gameRepository.saveAllAndFlush(List.of(
+                game(1, "STATUS_FULL_TIME", true, start),
+                confirmed,
+                game(3, "STATUS_CANCELED", true, start),
+                justFinal,
+                game(5, "STATUS_SECOND_HALF", false, start),
+                game(6, "STATUS_FULL_TIME", true, now.minus(Duration.ofDays(3)))));
+
+        assertThat(gameRepository.findUnconfirmedFinals(now.minus(Duration.ofDays(1)),
+                now.minus(Duration.ofHours(6)), now.minus(Duration.ofMinutes(15))))
+                .extracting(UnconfirmedFinal::id).containsExactly(1);
     }
 }

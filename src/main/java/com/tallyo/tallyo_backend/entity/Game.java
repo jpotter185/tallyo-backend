@@ -92,6 +92,13 @@ public class Game {
     private String homeWinPercentage;
     private String awayWinPercentage;
     private Boolean finalGame;
+    // When the live job first saw the game as final. ESPN can mark a game completed before
+    // it posts the winner, the last score and the new records, so the live job keeps
+    // refreshing the game for a while after this.
+    private Instant finalSince;
+    // True once the daily refresh has re-read the finished game from ESPN. Null on rows
+    // saved before this column existed.
+    private Boolean finalConfirmed;
 
     public void addStats(List<GameStat> newStats) {
         if (this.stats == null) {
