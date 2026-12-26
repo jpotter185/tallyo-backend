@@ -176,10 +176,10 @@ public class EspnService {
     }
 
     // A game's player tables (one request), each with ESPN's team total on its first row.
-    // Empty when the request failed or the summary has no tables.
+    // Null when the request failed, empty when the summary has no tables.
     public List<GamePlayer> fetchPlayers(int gameId, League league) {
         EspnBoxscoreResponse summary = fetchSummaryForGame(gameId, league);
-        return summary != null ? espnSummaryDetailsMapper.toPlayers(summary, gameId) : List.of();
+        return summary != null ? espnSummaryDetailsMapper.toPlayers(summary, gameId) : null;
     }
 
     public List<GameStat> fetchStatsForGame(int gameId, League league) {

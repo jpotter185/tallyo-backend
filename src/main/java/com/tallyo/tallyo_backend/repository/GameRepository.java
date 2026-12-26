@@ -192,12 +192,12 @@ public interface GameRepository extends JpaRepository<Game, Long> {
     List<UnreadStatTotals> findFinalsWithoutStatTotals();
 
     // Only where the stored columns are the ones the totals were read with, so a total
-    // never lands under the wrong label.
+    // never lands under the wrong label, and never over one the live job saved meanwhile.
     @Modifying
     @Transactional
     @Query("UPDATE GamePlayer p SET p.statTotals = :totals " +
             "WHERE p.key.gameId = :gameId AND p.key.teamId = :teamId AND p.key.category = :category " +
-            "AND p.displayOrder = 0 AND p.statLabels = :labels")
+            "AND p.displayOrder = 0 AND p.statLabels = :labels AND p.statTotals IS NULL")
     int updateStatTotals(@Param("gameId") int gameId,
                          @Param("teamId") Integer teamId,
                          @Param("category") String category,

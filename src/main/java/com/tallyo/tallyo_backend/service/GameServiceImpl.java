@@ -571,18 +571,21 @@ public class GameServiceImpl implements GameService {
                 break;
             }
             try {
-                List<GamePlayer> firstRows = espnService.fetchPlayers(game.id(), game.league()).stream()
-                        .filter(player -> player.getDisplayOrder() == 0)
-                        .toList();
-                if (firstRows.isEmpty()) {
+                List<GamePlayer> players = espnService.fetchPlayers(game.id(), game.league());
+                if (players == null) {
                     failuresInARow++;
                     continue;
                 }
-                firstRows.forEach(row -> gameRepository.updateStatTotals(game.id(), row.getKey().getTeamId(),
-                        row.getKey().getCategory(), row.getStatLabels(), row.getStatTotals()));
+                failuresInARow = 0;
+                if (players.isEmpty()) {
+                    continue;
+                }
+                players.stream()
+                        .filter(player -> player.getDisplayOrder() == 0)
+                        .forEach(row -> gameRepository.updateStatTotals(game.id(), row.getKey().getTeamId(),
+                                row.getKey().getCategory(), row.getStatLabels(), row.getStatTotals()));
                 gameRepository.markStatTotalsRead(game.id());
                 filled++;
-                failuresInARow = 0;
             } catch (Exception e) {
                 failuresInARow++;
                 logger.error("Could not fill in the team totals of game {}: {}", game.id(), e.getMessage());

@@ -490,17 +490,20 @@ class GameServiceImplTest {
     void dailyRefreshFillsInTeamTotalsWithoutSavingTheGame() {
         nothingToConfirm();
         when(gameRepository.findFinalsWithoutStatTotals()).thenReturn(List.of(
-                new UnreadStatTotals(7, League.NFL), new UnreadStatTotals(8, League.CFB)));
+                new UnreadStatTotals(7, League.NFL), new UnreadStatTotals(8, League.CFB),
+                new UnreadStatTotals(9, League.MLB)));
         when(espnService.fetchPlayers(7, League.NFL)).thenReturn(List.of(
                 statRow(7, "p1", 0, "264|2-15"), statRow(7, "p2", 1, null)));
-        // This one's request failed.
-        when(espnService.fetchPlayers(8, League.CFB)).thenReturn(List.of());
+        // One request failed, and one summary had no tables: both stay to be tried again.
+        when(espnService.fetchPlayers(8, League.CFB)).thenReturn(null);
+        when(espnService.fetchPlayers(9, League.MLB)).thenReturn(List.of());
 
         service.refreshSchedulesDaily();
 
         verify(gameRepository).updateStatTotals(7, 21, "passing", "YDS|SACKS", "264|2-15");
         verify(gameRepository).markStatTotalsRead(7);
         verify(gameRepository, never()).markStatTotalsRead(8);
+        verify(gameRepository, never()).markStatTotalsRead(9);
         assertThat(savedGames()).isEmpty();
     }
 
@@ -521,7 +524,7 @@ class GameServiceImplTest {
     void fillingInTeamTotalsStopsWhenEspnKeepsFailing() {
         nothingToConfirm();
         when(gameRepository.findFinalsWithoutStatTotals()).thenReturn(unreadTotals(30));
-        when(espnService.fetchPlayers(org.mockito.ArgumentMatchers.anyInt(), any())).thenReturn(List.of());
+        when(espnService.fetchPlayers(org.mockito.ArgumentMatchers.anyInt(), any())).thenReturn(null);
 
         service.refreshSchedulesDaily();
 

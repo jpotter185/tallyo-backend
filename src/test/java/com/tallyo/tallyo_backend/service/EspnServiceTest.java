@@ -131,11 +131,15 @@ class EspnServiceTest {
     }
 
     @Test
-    void failedSummaryGivesNoPlayers() {
+    void failedSummaryIsToldApartFromOneWithoutTables() {
         when(restTemplate.getForObject(endsWith("/football/nfl/summary?event=7"), eq(EspnBoxscoreResponse.class)))
                 .thenThrow(new ResourceAccessException("timeout"));
 
-        assertThat(espnService.fetchPlayers(7, League.NFL)).isEmpty();
+        assertThat(espnService.fetchPlayers(7, League.NFL)).isNull();
+
+        when(restTemplate.getForObject(endsWith("/football/college-football/summary?event=7"),
+                eq(EspnBoxscoreResponse.class))).thenReturn(new EspnBoxscoreResponse());
+        assertThat(espnService.fetchPlayers(7, League.CFB)).isEmpty();
     }
 
     @Test
