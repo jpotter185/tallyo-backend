@@ -42,6 +42,57 @@ class GameServiceImplTest {
             new TransactionTemplate(mock(PlatformTransactionManager.class)), teamRepository);
 
     @Test
+    void backfillOfOlderGameKeepsStoredTeamRow() {
+        Instant oldStart = Instant.parse("2023-10-01T17:00:00Z");
+        // A scheduled game counts: it was fetched with the current record.
+        Instant storedStart = Instant.now().plus(java.time.Duration.ofDays(7));
+        Team storedHome = team(10, "12-2", "3");
+        Game old = Game.builder().id(1).league(League.NFL).isoDate(oldStart)
+                .homeTeam(team(10, "2-2", "17")).awayTeam(team(20, "1-3", "10")).build();
+        when(gameRepository.findLatestHomeGameTimes(eq(League.NFL), any()))
+                .thenReturn(List.<Object[]>of(new Object[]{10, storedStart}));
+        when(teamRepository.findAllById(any())).thenReturn(List.of(storedHome));
+
+        service.keepCurrentTeams(List.of(old));
+
+        assertThat(old.getHomeTeam()).isSameAs(storedHome);
+        assertThat(old.getHomeTeam().getRecord()).isEqualTo("12-2");
+        // No newer stored game for the away team: the mapped team is written.
+        assertThat(old.getAwayTeam().getRecord()).isEqualTo("1-3");
+    }
+
+    @Test
+    void liveGameAlwaysUpdatesTeamRow() {
+        Game live = Game.builder().id(1).league(League.NFL).isoDate(Instant.now().minusSeconds(3600))
+                .homeTeam(team(10, "12-3", "28")).awayTeam(team(20, "7-8", "14")).build();
+        Team mappedHome = live.getHomeTeam();
+
+        service.keepCurrentTeams(List.of(live));
+
+        assertThat(live.getHomeTeam()).isSameAs(mappedHome);
+        verify(gameRepository, never()).findLatestHomeGameTimes(any(), any());
+        verifyNoInteractions(teamRepository);
+    }
+
+    @Test
+    void newestGameInBatchSetsTeamRow() {
+        Game week1 = Game.builder().id(1).league(League.NFL).isoDate(Instant.parse("2026-09-07T17:00:00Z"))
+                .homeTeam(team(10, "1-0", "20")).awayTeam(team(20, "0-1", "10")).build();
+        Game week2 = Game.builder().id(2).league(League.NFL).isoDate(Instant.parse("2026-09-14T17:00:00Z"))
+                .homeTeam(team(30, "0-2", "7")).awayTeam(team(10, "2-0", "24")).build();
+
+        // Saved in reverse order: the last merge would otherwise win.
+        service.keepCurrentTeams(List.of(week2, week1));
+
+        assertThat(week1.getHomeTeam()).isSameAs(week2.getAwayTeam());
+        assertThat(week1.getHomeTeam().getRecord()).isEqualTo("2-0");
+    }
+
+    private Team team(int id, String record, String score) {
+        return Team.builder().teamKey(new TeamKey(id, League.NFL)).record(record).score(score).build();
+    }
+
+    @Test
     void noLiveGamesMakesNoEspnCalls() {
         when(gameRepository.findLeaguesNeedingUpdate()).thenReturn(List.of());
 
@@ -245,57 +296,6 @@ class GameServiceImplTest {
         liveJob.join(5000);
         scheduleJob.join(5000);
         assertThat(scheduleSaves.get()).isEqualTo(League.active().size());
-    }
-
-    @Test
-    void backfillOfOlderGameKeepsStoredTeamRow() {
-        Instant oldStart = Instant.parse("2023-10-01T17:00:00Z");
-        // A scheduled game counts: it was fetched with the current record.
-        Instant storedStart = Instant.now().plus(java.time.Duration.ofDays(7));
-        Team storedHome = team(10, "12-2", "3");
-        Game old = Game.builder().id(1).league(League.NFL).isoDate(oldStart)
-                .homeTeam(team(10, "2-2", "17")).awayTeam(team(20, "1-3", "10")).build();
-        when(gameRepository.findLatestHomeGameTimes(eq(League.NFL), any()))
-                .thenReturn(List.<Object[]>of(new Object[]{10, storedStart}));
-        when(teamRepository.findAllById(any())).thenReturn(List.of(storedHome));
-
-        service.keepCurrentTeams(List.of(old));
-
-        assertThat(old.getHomeTeam()).isSameAs(storedHome);
-        assertThat(old.getHomeTeam().getRecord()).isEqualTo("12-2");
-        // No newer stored game for the away team: the mapped team is written.
-        assertThat(old.getAwayTeam().getRecord()).isEqualTo("1-3");
-    }
-
-    @Test
-    void liveGameAlwaysUpdatesTeamRow() {
-        Game live = Game.builder().id(1).league(League.NFL).isoDate(Instant.now().minusSeconds(3600))
-                .homeTeam(team(10, "12-3", "28")).awayTeam(team(20, "7-8", "14")).build();
-        Team mappedHome = live.getHomeTeam();
-
-        service.keepCurrentTeams(List.of(live));
-
-        assertThat(live.getHomeTeam()).isSameAs(mappedHome);
-        verify(gameRepository, never()).findLatestHomeGameTimes(any(), any());
-        verifyNoInteractions(teamRepository);
-    }
-
-    @Test
-    void newestGameInBatchSetsTeamRow() {
-        Game week1 = Game.builder().id(1).league(League.NFL).isoDate(Instant.parse("2026-09-07T17:00:00Z"))
-                .homeTeam(team(10, "1-0", "20")).awayTeam(team(20, "0-1", "10")).build();
-        Game week2 = Game.builder().id(2).league(League.NFL).isoDate(Instant.parse("2026-09-14T17:00:00Z"))
-                .homeTeam(team(30, "0-2", "7")).awayTeam(team(10, "2-0", "24")).build();
-
-        // Saved in reverse order: the last merge would otherwise win.
-        service.keepCurrentTeams(List.of(week2, week1));
-
-        assertThat(week1.getHomeTeam()).isSameAs(week2.getAwayTeam());
-        assertThat(week1.getHomeTeam().getRecord()).isEqualTo("2-0");
-    }
-
-    private Team team(int id, String record, String score) {
-        return Team.builder().teamKey(new TeamKey(id, League.NFL)).record(record).score(score).build();
     }
 
     private Game game(int id, String status, boolean finalGame) {
