@@ -2,6 +2,7 @@ package com.tallyo.tallyo_backend.service;
 
 import com.tallyo.tallyo_backend.config.EspnApiProperties;
 import com.tallyo.tallyo_backend.entity.Game;
+import com.tallyo.tallyo_backend.entity.GamePlayerKey;
 import com.tallyo.tallyo_backend.enums.League;
 import com.tallyo.tallyo_backend.mapper.EspnGameMapper;
 import com.tallyo.tallyo_backend.model.espn.box_score.EspnBoxscoreResponse;
@@ -82,6 +83,76 @@ class EspnServiceTest {
             espnService.attachStatsToGame(game, League.NFL);
             assertThat(game.getLeaders()).hasSize(1);
         }
+    }
+
+    @Test
+    void collegeFootballSummaryGivesBoxScoreTables() {
+        when(restTemplate.getForObject(endsWith("/football/college-football/summary?event=7"),
+                eq(EspnBoxscoreResponse.class))).thenReturn(boxScoreSummary());
+        Game game = Game.builder().id(7).build();
+
+        espnService.attachStatsToGame(game, League.CFB);
+
+        // The interceptions table has no players, so it leaves no rows.
+        assertThat(game.getPlayers()).containsOnlyKeys(
+                new GamePlayerKey(7, 194, "101", "passing"),
+                new GamePlayerKey(7, 194, "-194", "passing"),
+                new GamePlayerKey(7, 130, "202", "rushing"));
+        assertThat(game.getPlayers().get(new GamePlayerKey(7, 194, "101", "passing"))).satisfies(player -> {
+            assertThat(player.getPlayerShortName()).isEqualTo("T. Passer");
+            assertThat(player.getStatLabels()).isEqualTo("C/ATT|YDS|AVG|TD|INT|QBR");
+            assertThat(player.getStatValues()).isEqualTo("18/22|249|11.3|1|1|71.4");
+            assertThat(player.getDisplayOrder()).isZero();
+            assertThat(player.getStarter()).isNull();
+        });
+        // ESPN's college tables put plays with no player on a "Team" line with a negative id.
+        assertThat(game.getPlayers().get(new GamePlayerKey(7, 194, "-194", "passing")).getPlayerShortName())
+                .isEqualToIgnoringWhitespace("Team");
+    }
+
+    @Test
+    void collegeFootballSummaryWithoutBoxScoreGivesNoTables() {
+        when(restTemplate.getForObject(endsWith("/football/college-football/summary?event=7"),
+                eq(EspnBoxscoreResponse.class))).thenReturn(new EspnBoxscoreResponse());
+        Game game = Game.builder().id(7).build();
+
+        espnService.attachStatsToGame(game, League.CFB);
+
+        assertThat(game.getPlayers()).isEmpty();
+    }
+
+    @Test
+    void leagueWithoutPlayerStatsIgnoresBoxScoreTables() {
+        when(restTemplate.getForObject(endsWith("/hockey/nhl/summary?event=7"),
+                eq(EspnBoxscoreResponse.class))).thenReturn(boxScoreSummary());
+        Game game = Game.builder().id(7).build();
+
+        espnService.attachStatsToGame(game, League.NHL);
+
+        assertThat(game.getPlayers()).isNull();
+    }
+
+    // Two teams' tables, nested and labelled the way ESPN sends them for college football.
+    private static EspnBoxscoreResponse boxScoreSummary() {
+        return new JsonMapper().readValue("""
+                {
+                  "boxscore": {"players": [
+                    {"team": {"id": "194"}, "statistics": [
+                      {"name": "passing", "labels": ["C/ATT", "YDS", "AVG", "TD", "INT", "QBR"], "athletes": [
+                        {"athlete": {"id": "101", "firstName": "Test", "lastName": "Passer",
+                                     "displayName": "Test Passer"},
+                         "stats": ["18/22", "249", "11.3", "1", "1", "71.4"]},
+                        {"athlete": {"id": "-194", "firstName": "", "lastName": "Team", "displayName": " Team"},
+                         "stats": ["0/1", "0", "0.0", "0", "0", "--"]}]},
+                      {"name": "interceptions", "labels": ["INT", "YDS", "TD"], "athletes": []}]},
+                    {"team": {"id": "130"}, "statistics": [
+                      {"name": "rushing", "labels": ["CAR", "YDS", "AVG", "TD", "LONG"], "athletes": [
+                        {"athlete": {"id": "202", "firstName": "Test", "lastName": "Rusher",
+                                     "displayName": "Test Rusher"},
+                         "stats": ["17", "120", "7.1", "0", "41"]}]}]}
+                  ]}
+                }
+                """, EspnBoxscoreResponse.class);
     }
 
     // A summary with one leader, for a game in this ESPN state. Only the fields the
