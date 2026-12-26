@@ -112,6 +112,14 @@ public class Game {
     private Integer homeRank;
     private Integer awayRank;
 
+    public boolean isFinal() {
+        return gameState == GameState.FINAL;
+    }
+
+    public boolean isAwaitingPlay() {
+        return gameState != null && gameState.isAwaitingPlay();
+    }
+
     public void addStats(List<GameStat> newStats) {
         if (this.stats == null) {
             this.stats = new HashMap<>();

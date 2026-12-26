@@ -87,7 +87,7 @@ week 15 of 2026, CFB week 12) unless a newer real game is on. Don't take that fo
 - The nested `team.score`/`team.record` on GameResponse come from the game
   (`homeScore`/`homeRecordAtTimeOfGame`, ...), not the shared `teams` row.
   The `teams` row holds the team's current record; a backfill of an old season
-  must not change it (`GameServiceImpl.keepCurrentTeams`).
+  must not change it (`GameWriter.keepCurrentTeams`).
 - Standings group name field is `groupName`, not `name`.
 - `/games/{id}/details` serves only stored data; games ingested by the
   schedule-only refresh have no leaders/scoringPlays until a stats fetch

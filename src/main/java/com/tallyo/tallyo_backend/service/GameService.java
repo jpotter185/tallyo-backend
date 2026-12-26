@@ -7,8 +7,6 @@ import com.tallyo.tallyo_backend.enums.League;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
-import java.util.List;
-
 public interface GameService {
     Page<Game> getGames(League league, int year, int seasonType, int week, String date, String timezone, Pageable pageable);
 
@@ -21,8 +19,6 @@ public interface GameService {
      */
     Page<Game> searchGames(League league, int year, int seasonType, int week, String date, String timezone,
                            String team, int limit);
-
-    List<Game> updateGames(League league, int year, boolean shouldFetchStats);
 
     GameDetailsResponse getGameDetails(int gameId);
 }

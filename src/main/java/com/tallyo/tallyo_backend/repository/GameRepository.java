@@ -53,7 +53,7 @@ public interface GameRepository extends JpaRepository<Game, Long> {
 
     // Bulk JPQL deletes bypass JPA cascades, so a game's child rows have to be
     // deleted before the game itself or the games FK constraints reject it.
-    // Callers run these in one transaction (see GameServiceImpl.deleteGames).
+    // Callers run these in one transaction (see GameWriter.deleteGames).
     @Modifying
     @Transactional
     @Query("DELETE FROM GameStat s WHERE s.key.gameId IN :ids")
@@ -149,7 +149,7 @@ public interface GameRepository extends JpaRepository<Game, Long> {
     // and isn't final yet, or its start time has passed but it's still marked
     // scheduled, or it went final in the last 15 minutes (ESPN can post the winner,
     // records and last stats after that; keep the interval equal to
-    // GameServiceImpl.FINAL_SETTLE_WINDOW). Pauses count as live, so they keep being
+    // LiveGameService.FINAL_SETTLE_WINDOW). Pauses count as live, so they keep being
     // polled until the game finishes. A game without a state was saved by an older app
     // version; being polled gives it one. The scheduled
     // window is short so a postponed/moved game ESPN never flips to live can't
