@@ -110,10 +110,23 @@ public class EspnService {
     // (see fetchGames(String, String, boolean) above), so a season backfill has
     // to walk day by day too. A single day never comes close to the 1000-event
     // cap that used to require bisecting, so that logic is no longer needed.
+    // A day that fails to fetch is skipped (see fetchScheduleForRange).
     public List<Game> fetchGamesForRange(League league, LocalDate startDate, LocalDate endDate) {
+        return fetchScheduleForRange(league, startDate, endDate).games();
+    }
+
+    // Games fetched for each day of a range, plus the days whose request failed.
+    public record RangeFetchResult(List<Game> games, List<LocalDate> failedDays) {
+    }
+
+    // Like fetchGamesForRange, but one failed day (a transient ESPN error) is
+    // logged and skipped instead of throwing away every other day's games. The
+    // failed days are returned so callers can avoid acting on their absence.
+    public RangeFetchResult fetchScheduleForRange(League league, LocalDate startDate, LocalDate endDate) {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd");
         int limit = espnApiProperties.getScoreboard().getLimit();
         Map<Integer, Game> gamesById = new LinkedHashMap<>();
+        List<LocalDate> failedDays = new ArrayList<>();
         for (LocalDate date = startDate; !date.isAfter(endDate); date = date.plusDays(1)) {
             String gamesUrl = String.format("%s/%s/%s/scoreboard?limit=%d&dates=%s",
                     espnApiProperties.getBaseUrl(),
@@ -121,7 +134,13 @@ public class EspnService {
                     league.getValue(),
                     limit,
                     date.format(formatter));
-            EspnScoreboardResponse espnScoreboardResponse = fetchGamesForUrl(gamesUrl);
+            EspnScoreboardResponse espnScoreboardResponse;
+            try {
+                espnScoreboardResponse = fetchGamesForUrl(gamesUrl);
+            } catch (Exception e) {
+                failedDays.add(date);
+                continue;
+            }
             if (espnScoreboardResponse != null && espnScoreboardResponse.getEvents() != null) {
                 espnScoreboardResponse.getEvents().stream()
                         .map(event -> espnGameMapper.toGame(event, league))
@@ -129,7 +148,11 @@ public class EspnService {
                         .forEach(game -> gamesById.put(game.getId(), game));
             }
         }
-        return new ArrayList<>(gamesById.values());
+        if (!failedDays.isEmpty()) {
+            logger.warn("Skipped {} of {} {} scoreboard days that failed to fetch: {}",
+                    failedDays.size(), startDate.datesUntil(endDate.plusDays(1)).count(), league, failedDays);
+        }
+        return new RangeFetchResult(new ArrayList<>(gamesById.values()), failedDays);
     }
 
     public List<GameStat> fetchStatsForGame(int gameId, League league) {

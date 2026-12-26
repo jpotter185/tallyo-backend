@@ -27,6 +27,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionTemplate;
 
+import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -41,6 +42,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.locks.ReentrantLock;
+import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
 @Service
@@ -50,6 +53,9 @@ public class GameServiceImpl implements GameService {
     private static final Set<String> AWAITING_PLAY_STATUSES =
             Set.of("STATUS_SCHEDULED", "STATUS_POSTPONED");
     private static final int SCHEDULE_LOOKBACK_DAYS = 7;
+    // Rolling, not tied to the calendar year, so late-December refreshes still
+    // seed January games (NFL weeks 17-18 and playoffs, bowls, NHL).
+    private static final int SCHEDULE_LOOKAHEAD_DAYS = 180;
     private static final Duration LIVE_JOB_WINDOW = Duration.ofHours(24);
     private static final Duration UNFINISHED_REPAIR_LOOKBACK = Duration.ofDays(365);
     private static final ZoneId ESPN_SCOREBOARD_ZONE = ZoneId.of("America/New_York");
@@ -58,6 +64,15 @@ public class GameServiceImpl implements GameService {
     private final EspnService espnService;
     private final TransactionTemplate transactionTemplate;
     private final TeamRepository teamRepository;
+    // Replaced in tests to pin "today" for the schedule window.
+    Clock clock = Clock.systemDefaultZone();
+    // Scheduled jobs run on a thread pool (spring.task.scheduling.pool.size), and the
+    // startup refresh runs on the main thread, so the live job and the schedule refresh
+    // can overlap. Both save games: a schedule-only save racing a live save could
+    // overwrite a just-started game with its bare scheduled copy (orphan-deleting its
+    // stats). Only the read-check-save steps are locked, not the ESPN schedule fetches,
+    // so a long schedule refresh doesn't stall live updates.
+    private final ReentrantLock gameWriteLock = new ReentrantLock();
 
     public GameServiceImpl(GameRepository gameRepository, EspnService espnService,
                            TransactionTemplate transactionTemplate, TeamRepository teamRepository) {
@@ -224,7 +239,8 @@ public class GameServiceImpl implements GameService {
         // upstream errors, etc.) can't starve the rest of the leagues of updates.
         for (League league : leagues) {
             try {
-                updatedGameCount += updateLiveGames(league, espnService.fetchGames(league, yesterday, today, false));
+                List<Game> games = espnService.fetchGames(league, yesterday, today, false);
+                updatedGameCount += withGameWriteLock(() -> updateLiveGames(league, games));
             } catch (Exception e) {
                 logger.error("Error updating games for league {}:", league, e);
             }
@@ -262,6 +278,15 @@ public class GameServiceImpl implements GameService {
         return toSave.size();
     }
 
+    private <T> T withGameWriteLock(Supplier<T> work) {
+        gameWriteLock.lock();
+        try {
+            return work.get();
+        } finally {
+            gameWriteLock.unlock();
+        }
+    }
+
     @EventListener(ApplicationReadyEvent.class)
     public void refreshSchedulesOnStartup() {
         refreshSchedules();
@@ -272,7 +297,7 @@ public class GameServiceImpl implements GameService {
         refreshSchedules();
     }
 
-    // Seeds/refreshes the rest of the current year's schedule for every league
+    // Seeds/refreshes the next SCHEDULE_LOOKAHEAD_DAYS of schedule for every league
     // so the 20s live-update job has upcoming games to trigger on. Schedule-only
     // (no per-game summary calls), but ESPN takes one date per request, so this
     // is one request per day per league. Past days are mostly skipped: games
@@ -280,14 +305,25 @@ public class GameServiceImpl implements GameService {
     // pruning catch recently replaced placeholders.
     private void refreshSchedules() {
         long startTime = System.currentTimeMillis();
-        LocalDate start = LocalDate.now().minusDays(SCHEDULE_LOOKBACK_DAYS);
-        LocalDate end = LocalDate.of(LocalDate.now().getYear(), 12, 31);
+        LocalDate today = LocalDate.now(clock);
+        LocalDate start = today.minusDays(SCHEDULE_LOOKBACK_DAYS);
+        LocalDate end = today.plusDays(SCHEDULE_LOOKAHEAD_DAYS);
         logger.info("Refreshing schedules for all leagues from {} to {}", start, end);
         for (League league : League.active()) {
             try {
-                List<Game> games = espnService.fetchGamesForRange(league, start, end);
-                int saved = saveScheduleGames(games);
-                int pruned = pruneStaleScheduledGames(league, games, start, end);
+                EspnService.RangeFetchResult fetched = espnService.fetchScheduleForRange(league, start, end);
+                List<Game> games = fetched.games();
+                // A game missing from a day that failed to fetch isn't stale.
+                boolean canPrune = fetched.failedDays().isEmpty();
+                int[] counts = withGameWriteLock(() -> new int[]{
+                        saveScheduleGames(games),
+                        canPrune ? pruneStaleScheduledGames(league, games, start, end) : 0});
+                int saved = counts[0];
+                int pruned = counts[1];
+                if (!canPrune) {
+                    logger.warn("Skipping pruning for {}: {} days failed to fetch",
+                            league, fetched.failedDays().size());
+                }
                 logger.info("Refreshed schedule for {}: saved {} of {} games, pruned {} stale",
                         league, saved, games.size(), pruned);
             } catch (Exception e) {
@@ -332,7 +368,7 @@ public class GameServiceImpl implements GameService {
                     List<Game> refetched = espnService.fetchGames(league, day, day, false).stream()
                             .filter(game -> dayEntry.getValue().contains(game.getId()))
                             .toList();
-                    updateLiveGames(league, refetched);
+                    withGameWriteLock(() -> updateLiveGames(league, refetched));
                     repaired += (int) refetched.stream()
                             .filter(game -> Boolean.TRUE.equals(game.getFinalGame()))
                             .count();
