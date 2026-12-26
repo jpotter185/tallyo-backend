@@ -37,6 +37,8 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.locks.ReentrantLock;
+import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
 @Service
@@ -58,6 +60,13 @@ public class GameServiceImpl implements GameService {
     private final TransactionTemplate transactionTemplate;
     // Replaced in tests to pin "today" for the schedule window.
     Clock clock = Clock.systemDefaultZone();
+    // Scheduled jobs run on a thread pool (spring.task.scheduling.pool.size), and the
+    // startup refresh runs on the main thread, so the live job and the schedule refresh
+    // can overlap. Both save games: a schedule-only save racing a live save could
+    // overwrite a just-started game with its bare scheduled copy (orphan-deleting its
+    // stats). Only the read-check-save steps are locked, not the ESPN schedule fetches,
+    // so a long schedule refresh doesn't stall live updates.
+    private final ReentrantLock gameWriteLock = new ReentrantLock();
 
     public GameServiceImpl(GameRepository gameRepository, EspnService espnService,
                            TransactionTemplate transactionTemplate) {
@@ -222,7 +231,8 @@ public class GameServiceImpl implements GameService {
         // upstream errors, etc.) can't starve the rest of the leagues of updates.
         for (League league : leagues) {
             try {
-                updatedGameCount += updateLiveGames(league, espnService.fetchGames(league, yesterday, today, false));
+                List<Game> games = espnService.fetchGames(league, yesterday, today, false);
+                updatedGameCount += withGameWriteLock(() -> updateLiveGames(league, games));
             } catch (Exception e) {
                 logger.error("Error updating games for league {}:", league, e);
             }
@@ -259,6 +269,15 @@ public class GameServiceImpl implements GameService {
         return toSave.size();
     }
 
+    private <T> T withGameWriteLock(Supplier<T> work) {
+        gameWriteLock.lock();
+        try {
+            return work.get();
+        } finally {
+            gameWriteLock.unlock();
+        }
+    }
+
     @EventListener(ApplicationReadyEvent.class)
     public void refreshSchedulesOnStartup() {
         refreshSchedules();
@@ -285,12 +304,14 @@ public class GameServiceImpl implements GameService {
             try {
                 EspnService.RangeFetchResult fetched = espnService.fetchScheduleForRange(league, start, end);
                 List<Game> games = fetched.games();
-                int saved = saveScheduleGames(games);
                 // A game missing from a day that failed to fetch isn't stale.
-                int pruned = 0;
-                if (fetched.failedDays().isEmpty()) {
-                    pruned = pruneStaleScheduledGames(league, games, start, end);
-                } else {
+                boolean canPrune = fetched.failedDays().isEmpty();
+                int[] counts = withGameWriteLock(() -> new int[]{
+                        saveScheduleGames(games),
+                        canPrune ? pruneStaleScheduledGames(league, games, start, end) : 0});
+                int saved = counts[0];
+                int pruned = counts[1];
+                if (!canPrune) {
                     logger.warn("Skipping pruning for {}: {} days failed to fetch",
                             league, fetched.failedDays().size());
                 }
@@ -338,7 +359,7 @@ public class GameServiceImpl implements GameService {
                     List<Game> refetched = espnService.fetchGames(league, day, day, false).stream()
                             .filter(game -> dayEntry.getValue().contains(game.getId()))
                             .toList();
-                    updateLiveGames(league, refetched);
+                    withGameWriteLock(() -> updateLiveGames(league, refetched));
                     repaired += (int) refetched.stream()
                             .filter(game -> Boolean.TRUE.equals(game.getFinalGame()))
                             .count();
