@@ -1,5 +1,6 @@
 package com.tallyo.tallyo_backend.service;
 
+import com.tallyo.tallyo_backend.dto.StoredGame;
 import com.tallyo.tallyo_backend.dto.UnconfirmedFinal;
 import com.tallyo.tallyo_backend.dto.UnreadRanking;
 import com.tallyo.tallyo_backend.dto.UnreadStatTotals;
@@ -19,6 +20,7 @@ import com.tallyo.tallyo_backend.repository.TeamRepository;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.mockito.InOrder;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.support.TransactionTemplate;
 
@@ -104,6 +106,14 @@ class GameServiceImplTest {
     }
 
     @Test
+    void searchPassesTheDayInTheCallersZoneAndTheTeamInLowerCase() {
+        service.searchGames(League.NHL, 0, 0, 0, "2026-12-26", "America/New_York", "RedWings", 50);
+
+        verify(gameRepository).searchGames(League.NHL, 0, 0, 0, Instant.parse("2026-12-26T05:00:00Z"),
+                Instant.parse("2026-12-27T05:00:00Z"), "redwings", PageRequest.of(0, 50));
+    }
+
+    @Test
     void noLiveGamesMakesNoEspnCalls() {
         when(gameRepository.findLeaguesNeedingUpdate()).thenReturn(List.of());
 
@@ -157,12 +167,12 @@ class GameServiceImplTest {
         when(gameRepository.findLeaguesNeedingUpdate()).thenReturn(List.of("MLB"));
         when(espnService.fetchGames(eq(League.MLB), anyString(), anyString(), eq(false)))
                 .thenReturn(List.of(live, justFinished, alreadyFinal, scheduled, finalWithoutStats));
-        when(gameRepository.findAllById(any())).thenReturn(List.of(
+        stored(
                 game(1, "STATUS_IN_PROGRESS", false),
                 game(2, "STATUS_IN_PROGRESS", false),
                 storedFinal,
                 game(4, "STATUS_SCHEDULED", false),
-                game(5, "STATUS_FINAL", true)));
+                game(5, "STATUS_FINAL", true));
 
         service.updateGamesForToday();
 
@@ -191,7 +201,6 @@ class GameServiceImplTest {
         order.verify(gameRepository).deleteLeadersByGameIds(List.of(99));
         order.verify(gameRepository).deleteScoringPlaysByGameIds(List.of(99));
         order.verify(gameRepository).deletePlayersByGameIds(List.of(99));
-        order.verify(gameRepository).deleteOddsByGameIds(List.of(99));
         order.verify(gameRepository).deleteGamesByIds(List.of(99));
     }
 
@@ -227,10 +236,10 @@ class GameServiceImplTest {
         finalWithoutState.setGameState(null);
         Game finalWithOldState = game(9, "STATUS_FINAL", true);
         finalWithOldState.setGameState(GameState.SCHEDULED);
-        when(gameRepository.findAllById(any())).thenReturn(List.of(
+        stored(
                 game(1, "STATUS_SCHEDULED", false), game(2, "STATUS_SECOND_HALF", false),
                 game(3, "STATUS_FULL_TIME", true), canceled, postponed, upcomingWithoutState,
-                finalWithoutState, finalWithOldState));
+                finalWithoutState, finalWithOldState);
         when(espnService.fetchScheduleForRange(eq(League.MLS), any(), any()))
                 .thenReturn(new EspnService.RangeFetchResult(java.util.stream.IntStream.rangeClosed(1, 9)
                         .mapToObj(id -> game(id, "STATUS_SCHEDULED", false)).toList(), List.of()));
@@ -316,7 +325,7 @@ class GameServiceImplTest {
         when(gameRepository.findUnfinishedStartedGames(any(), any())).thenReturn(List.of(stuck));
         when(espnService.fetchGames(League.NFL, "20261123", "20261123", false))
                 .thenReturn(List.of(otherGameThatDay, nowFinal));
-        when(gameRepository.findAllById(List.of(7L))).thenReturn(List.of(stuck));
+        stored(stuck);
 
         service.refreshSchedulesDaily();
 
@@ -607,11 +616,19 @@ class GameServiceImplTest {
     private static final Instant NOW = Instant.parse("2026-12-26T09:00:00Z");
     private static final Instant KICKOFF = Instant.parse("2026-12-25T18:00:00Z");
 
+    private void stored(Game... games) {
+        when(gameRepository.findAllById(any())).thenReturn(List.of(games));
+        when(gameRepository.findStoredGames(any())).thenReturn(java.util.Arrays.stream(games)
+                .map(game -> new StoredGame(game.getId(), game.getGameState(), game.getFinalGame(),
+                        game.getFinalSince(), game.getStats() != null && !game.getStats().isEmpty()))
+                .toList());
+    }
+
     private void liveJobSees(Game stored, Game fetched) {
         service.clock = Clock.fixed(NOW, ZoneOffset.UTC);
         when(gameRepository.findLeaguesNeedingUpdate()).thenReturn(List.of("NFL"));
         when(espnService.fetchGames(eq(League.NFL), anyString(), anyString(), eq(false))).thenReturn(List.of(fetched));
-        when(gameRepository.findAllById(any())).thenReturn(List.of(stored));
+        stored(stored);
     }
 
     private void dailyRefreshSees(Game stored, Game fetched) {
@@ -621,7 +638,7 @@ class GameServiceImplTest {
         when(gameRepository.findUnconfirmedFinals(any(), any(), any()))
                 .thenReturn(List.of(new UnconfirmedFinal(1, League.NFL, KICKOFF)));
         when(espnService.fetchGames(League.NFL, "20261225", "20261225", false)).thenReturn(List.of(fetched));
-        when(gameRepository.findAllById(any())).thenReturn(List.of(stored));
+        stored(stored);
     }
 
     private void summariesHaveStats() {

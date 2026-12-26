@@ -6,6 +6,7 @@ import com.tallyo.tallyo_backend.dto.PlayerStatGroupResponse;
 import com.tallyo.tallyo_backend.dto.PlayerStatLineResponse;
 import com.tallyo.tallyo_backend.dto.ScoringPlayResponse;
 import com.tallyo.tallyo_backend.dto.StatLeaderResponse;
+import com.tallyo.tallyo_backend.dto.StoredGame;
 import com.tallyo.tallyo_backend.dto.UnconfirmedFinal;
 import com.tallyo.tallyo_backend.dto.UnreadRanking;
 import com.tallyo.tallyo_backend.dto.UnreadStatTotals;
@@ -22,12 +23,14 @@ import com.tallyo.tallyo_backend.exception.ResourceNotFoundException;
 import com.tallyo.tallyo_backend.mapper.EspnGameMapper;
 import com.tallyo.tallyo_backend.repository.GameRepository;
 import com.tallyo.tallyo_backend.repository.TeamRepository;
+import org.hibernate.Hibernate;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
@@ -40,7 +43,6 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.ZoneOffset;
-import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -48,6 +50,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
@@ -117,23 +120,32 @@ public class GameServiceImpl implements GameService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public Page<Game> getGames(League league, int year, int seasonType, int week, String date, String timezone, Pageable pageable) {
-
-        LocalDate localDate = null;
-        Instant utcStart = null;
-        Instant utcEnd = null;
-        if (!date.isEmpty() && !timezone.isEmpty()) {
-            localDate = LocalDate.parse(date);
-            ZoneId userZone = ZoneId.of(timezone);
-            ZonedDateTime startOfDay = localDate.atStartOfDay(userZone);
-            ZonedDateTime endOfDay = localDate.plusDays(1).atStartOfDay(userZone);
-            utcStart = startOfDay.toInstant();
-            utcEnd = endOfDay.toInstant();
-        }
-        return gameRepository.getGames(league, year, seasonType, week, utcStart, utcEnd, pageable);
+        Page<Game> games = gameRepository.getGames(league, year, seasonType, week,
+                startOfDay(date, timezone, 0), startOfDay(date, timezone, 1), pageable);
+        // The response carries the stats, and is made after the transaction. Loading one
+        // game's loads a batch (hibernate.default_batch_fetch_size).
+        games.forEach(game -> Hibernate.initialize(game.getStats()));
+        return games;
     }
 
     @Override
+    public Page<Game> searchGames(League league, int year, int seasonType, int week, String date, String timezone,
+                                  String team, int limit) {
+        return gameRepository.searchGames(league, year, seasonType, week,
+                startOfDay(date, timezone, 0), startOfDay(date, timezone, 1),
+                team.toLowerCase(Locale.ROOT), PageRequest.of(0, limit));
+    }
+
+    // Null when no date was asked for.
+    private static Instant startOfDay(String date, String timezone, int daysLater) {
+        return date.isEmpty() || timezone.isEmpty() ? null
+                : LocalDate.parse(date).plusDays(daysLater).atStartOfDay(ZoneId.of(timezone)).toInstant();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public Page<Game> getCurrentGames(League league, CurrentContext context, String timezone, Pageable pageable) {
         String dateFilter = "date".equals(league.getContextMode()) ? context.getDate() : "";
         return getGames(
@@ -154,7 +166,7 @@ public class GameServiceImpl implements GameService {
         }
         List<Game> games = espnService.fetchGames(league, year, shouldFetchStats);
         keepCurrentTeams(games);
-        gameRepository.saveAll(games);
+        saveGames(games);
         return games;
     }
 
@@ -317,17 +329,17 @@ public class GameServiceImpl implements GameService {
     // app was down, so the schedule refresh stored it bare) still gets its
     // summary fetched.
     private int updateLiveGames(League league, List<Game> games) {
-        Map<Integer, Game> stored = gameRepository.findAllById(
-                        games.stream().map(game -> (long) game.getId()).toList()).stream()
-                .collect(Collectors.toMap(Game::getId, game -> game));
+        Map<Integer, StoredGame> stored = gameRepository.findStoredGames(
+                        games.stream().map(Game::getId).toList()).stream()
+                .collect(Collectors.toMap(StoredGame::id, game -> game));
 
         Instant now = clock.instant();
         List<Game> toUpdate = games.stream()
                 .filter(game -> {
-                    Game existing = stored.get(game.getId());
+                    StoredGame existing = stored.get(game.getId());
                     return !isFinalWithStats(existing)
-                            || (existing.getFinalSince() != null
-                            && existing.getFinalSince().isAfter(now.minus(FINAL_SETTLE_WINDOW)));
+                            || (existing.finalSince() != null
+                            && existing.finalSince().isAfter(now.minus(FINAL_SETTLE_WINDOW)));
                 })
                 .toList();
         toUpdate.stream()
@@ -344,14 +356,33 @@ public class GameServiceImpl implements GameService {
         toSave.stream()
                 .filter(GameServiceImpl::isFinal)
                 .forEach(game -> {
-                    Game existing = stored.get(game.getId());
-                    boolean wasFinal = existing != null && isFinal(existing);
-                    game.setFinalSince(wasFinal && existing.getFinalSince() != null
-                            ? existing.getFinalSince() : now);
+                    StoredGame existing = stored.get(game.getId());
+                    boolean wasFinal = existing != null && existing.gameState() == GameState.FINAL;
+                    game.setFinalSince(wasFinal && existing.finalSince() != null
+                            ? existing.finalSince() : now);
                 });
         keepCurrentTeams(toSave);
-        gameRepository.saveAll(toSave);
+        saveGames(toSave);
         return toSave.size();
+    }
+
+    // Saving compares each game and its details with the stored ones. Loading those first, in
+    // the same transaction, takes a few queries for up to 100 games. Without it, each game
+    // takes several and each detail of the first game one.
+    private void saveGames(List<Game> games) {
+        transactionTemplate.executeWithoutResult(status -> {
+            loadDetails(gameRepository.findAllById(games.stream().map(game -> (long) game.getId()).toList()));
+            gameRepository.saveAll(games);
+        });
+    }
+
+    private static void loadDetails(List<Game> stored) {
+        stored.forEach(game -> {
+            Hibernate.initialize(game.getStats());
+            Hibernate.initialize(game.getLeaders());
+            Hibernate.initialize(game.getScoringPlays());
+            Hibernate.initialize(game.getPlayers());
+        });
     }
 
     private static boolean isFinal(Game game) {
@@ -362,12 +393,12 @@ public class GameServiceImpl implements GameService {
         return game.getGameState() != null && game.getGameState().isAwaitingPlay();
     }
 
-    private static boolean isFinalWithStats(Game game) {
-        return game != null && isFinal(game) && !isEmpty(game.getStats());
+    private static boolean isFinalWithStats(StoredGame game) {
+        return game != null && game.gameState() == GameState.FINAL && game.hasStats();
     }
 
     // Ids of the fetched games that would delete stored details if they were saved. In a
-    // transaction, because the stored leaders, scoring plays and players load lazily.
+    // transaction, because the stored details load lazily.
     private Set<Integer> findIncomplete(List<Game> fetched) {
         if (fetched.isEmpty()) {
             return Set.of();
@@ -671,13 +702,14 @@ public class GameServiceImpl implements GameService {
                 confirmed, unconfirmed.size(), corrected.size(), corrected);
     }
 
-    // In one transaction, because the stored leaders, scoring plays and players load lazily.
+    // In one transaction, because the stored details load lazily.
     private int saveConfirmedGames(List<Game> games, List<Integer> corrected) {
         List<Integer> changed = new ArrayList<>();
         Integer saved = transactionTemplate.execute(status -> {
             Map<Integer, Game> stored = gameRepository.findAllById(
                             games.stream().map(game -> (long) game.getId()).toList()).stream()
                     .collect(Collectors.toMap(Game::getId, game -> game));
+            loadDetails(List.copyOf(stored.values()));
             List<Game> toSave = games.stream()
                     .filter(game -> stored.containsKey(game.getId())
                             && !losesDetails(stored.get(game.getId()), game))
@@ -721,20 +753,20 @@ public class GameServiceImpl implements GameService {
     // games that are new or still awaiting play (which have no details to lose) -
     // live games are owned by the 20s job and finished games don't change.
     private int saveScheduleGames(List<Game> games) {
-        List<Long> ids = games.stream().map(game -> (long) game.getId()).toList();
+        List<Integer> ids = games.stream().map(Game::getId).toList();
         // The final flag counts too, because an older app version leaves the state out of date
         // on a game it finishes. A game without a state gets one here.
-        Set<Integer> started = gameRepository.findAllById(ids).stream()
-                .filter(game -> Boolean.TRUE.equals(game.getFinalGame())
-                        || (game.getGameState() != null && !isAwaitingPlay(game)))
-                .map(Game::getId)
+        Set<Integer> started = gameRepository.findStoredGames(ids).stream()
+                .filter(game -> Boolean.TRUE.equals(game.finalGame())
+                        || (game.gameState() != null && !game.gameState().isAwaitingPlay()))
+                .map(StoredGame::id)
                 .collect(Collectors.toSet());
 
         List<Game> toSave = games.stream()
                 .filter(game -> !started.contains(game.getId()))
                 .toList();
         keepCurrentTeams(toSave);
-        gameRepository.saveAll(toSave);
+        saveGames(toSave);
         return toSave.size();
     }
 
@@ -827,8 +859,8 @@ public class GameServiceImpl implements GameService {
     // preseason placeholders), leaving the old id in our DB as a duplicate.
     // Delete scheduled games in the refreshed window that ESPN no longer lists.
     // An empty fetch skips pruning so a bad ESPN response can't wipe a schedule.
-    // A stale game can still have child rows (odds, or stats from a game that
-    // went live and was reset to scheduled), which are deleted along with it.
+    // A stale game can still have child rows (stats from a game that went live
+    // and was reset to scheduled), which are deleted along with it.
     // The window starts a day after the first fetched date: ESPN's scoreboard
     // days aren't UTC days, so a game near that edge may not have been fetched.
     private int pruneStaleScheduledGames(League league, List<Game> fetchedGames,
@@ -855,7 +887,6 @@ public class GameServiceImpl implements GameService {
             gameRepository.deleteLeadersByGameIds(ids);
             gameRepository.deleteScoringPlaysByGameIds(ids);
             gameRepository.deletePlayersByGameIds(ids);
-            gameRepository.deleteOddsByGameIds(ids);
             return gameRepository.deleteGamesByIds(ids);
         });
         return deleted == null ? 0 : deleted;

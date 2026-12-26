@@ -1,11 +1,10 @@
 package com.tallyo.tallyo_backend.mcp;
 
-import com.tallyo.tallyo_backend.dto.GameResponse;
-import com.tallyo.tallyo_backend.dto.TeamResponse;
+import com.tallyo.tallyo_backend.entity.Game;
 
 /**
- * A game trimmed to what's useful in a chat: the full {@link GameResponse} carries logos,
- * colors and live play-by-play fields that would flood a model's context.
+ * A game trimmed to what's useful in a chat: the full {@link com.tallyo.tallyo_backend.dto.GameResponse}
+ * carries logos, colors and live play-by-play fields that would flood a model's context.
  *
  * @param id     ESPN game id; pass to get_game_details
  * @param status ESPN status, e.g. STATUS_SCHEDULED, STATUS_IN_PROGRESS, STATUS_FINAL
@@ -29,36 +28,35 @@ public record GameSummary(
     public record Team(String abbreviation, String name, String score, String record) {
     }
 
-    static GameSummary from(GameResponse g) {
+    static GameSummary from(Game g) {
         return new GameSummary(
-                g.getId(),
-                g.getLeague(),
-                g.getIsoDate(),
+                String.valueOf(g.getId()),
+                g.getLeague() == null ? null : g.getLeague().getId(),
+                g.getIsoDate() == null ? null : g.getIsoDate().toString(),
                 g.getGameStatus(),
                 g.getShortPeriod(),
                 g.getStadiumName(),
                 team(g.getAwayTeam(), g.getAwayScore(), g.getAwayRecordAtTimeOfGame()),
                 team(g.getHomeTeam(), g.getHomeScore(), g.getHomeRecordAtTimeOfGame()),
                 winnerAbbreviation(g),
-                g.getGameOdd() == null ? null : g.getGameOdd().getSpreadText()
+                g.getSpreadText()
         );
     }
 
-    private static Team team(TeamResponse t, String score, String record) {
+    private static Team team(com.tallyo.tallyo_backend.entity.Team t, String score, String record) {
         return t == null ? null : new Team(t.getAbbreviation(), t.getName(), score, record);
     }
 
-    /** GameResponse.winner holds the winning team's id; report its abbreviation instead. */
-    private static String winnerAbbreviation(GameResponse g) {
-        String winner = g.getWinner();
-        if (winner == null || winner.isBlank()) {
+    /** Game.winner holds the winning team's id, or 0; report its abbreviation instead. */
+    private static String winnerAbbreviation(Game g) {
+        if (g.getWinner() == 0) {
             return null;
         }
-        for (TeamResponse t : new TeamResponse[]{g.getHomeTeam(), g.getAwayTeam()}) {
-            if (t != null && (winner.equals(t.getId()) || winner.equalsIgnoreCase(t.getAbbreviation()))) {
+        for (var t : new com.tallyo.tallyo_backend.entity.Team[]{g.getHomeTeam(), g.getAwayTeam()}) {
+            if (t != null && t.getTeamKey() != null && t.getTeamKey().getTeamId() == g.getWinner()) {
                 return t.getAbbreviation();
             }
         }
-        return winner;
+        return String.valueOf(g.getWinner());
     }
 }

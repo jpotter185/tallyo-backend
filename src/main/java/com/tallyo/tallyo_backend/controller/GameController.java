@@ -14,7 +14,6 @@ import com.tallyo.tallyo_backend.service.GameServiceImpl;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -22,6 +21,9 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/games")
 public class GameController {
+
+    // What the frontend asks for: room for a whole college week.
+    static final int MAX_PAGE_SIZE = 300;
 
     private final GameServiceImpl gameServiceImpl;
     private final CalendarService calendarService;
@@ -41,6 +43,14 @@ public class GameController {
         } catch (IllegalArgumentException e) {
             throw new InvalidRequestException("Invalid league");
         }
+    }
+
+    // A larger size gets the largest page there is, so an unbounded one can't load a whole league.
+    private static Pageable pageable(int page, int size) {
+        if (page < 0 || size < 1) {
+            throw new InvalidRequestException("page must be 0 or more and size 1 or more");
+        }
+        return PageRequest.of(page, Math.min(size, MAX_PAGE_SIZE));
     }
 
     @GetMapping("/nhl-dates")
@@ -75,11 +85,10 @@ public class GameController {
             @RequestParam(defaultValue = "100") Integer size,
             @RequestParam(defaultValue = "0") Integer page,
             @RequestParam(defaultValue = "") String date,
-            @RequestParam(defaultValue = "id") String sortBy,
             @RequestParam(defaultValue = "America/New_York") String userTimeZone
     ) {
         League leagueEnum = getLeagueEnumFromString(league);
-        Pageable pageable = PageRequest.of(page, size, Sort.by(sortBy));
+        Pageable pageable = pageable(page, size);
         Page<Game> pages = gameServiceImpl.getGames(leagueEnum, year, seasonType, week, date, userTimeZone, pageable);
         return new PageResponse<>(pages.map(gameResponseMapper::toResponse));
 
@@ -93,12 +102,11 @@ public class GameController {
             @RequestParam(required = false) Integer week,
             @RequestParam(defaultValue = "America/New_York") String userTimeZone,
             @RequestParam(defaultValue = "100") Integer size,
-            @RequestParam(defaultValue = "0") Integer page,
-            @RequestParam(defaultValue = "id") String sortBy
+            @RequestParam(defaultValue = "0") Integer page
     ) {
 
         League leagueEnum = getLeagueEnumFromString(league);
-        Pageable pageable = PageRequest.of(page, size, Sort.by(sortBy));
+        Pageable pageable = pageable(page, size);
 
         CurrentContext context = calendarService.getCurrentContext(leagueEnum, userTimeZone);
         Page<Game> pages = gameServiceImpl.getCurrentGames(leagueEnum, context, userTimeZone, pageable);

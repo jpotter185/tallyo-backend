@@ -682,16 +682,14 @@ paths:
           schema:
             type: integer
             default: 100
+            minimum: 1
+          description: Games per page. Anything over 300 gets 300
         - in: query
           name: page
           schema:
             type: integer
             default: 0
-        - in: query
-          name: sortBy
-          schema:
-            type: string
-            default: id
+            minimum: 0
       responses:
         '200':
           description: Paged list of games
@@ -873,16 +871,14 @@ paths:
           schema:
             type: integer
             default: 100
+            minimum: 1
+          description: Games per page. Anything over 300 gets 300
         - in: query
           name: page
           schema:
             type: integer
             default: 0
-        - in: query
-          name: sortBy
-          schema:
-            type: string
-            default: id
+            minimum: 0
       responses:
         '200':
           description: Current games context list

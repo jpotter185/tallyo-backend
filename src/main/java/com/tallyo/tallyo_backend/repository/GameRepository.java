@@ -1,6 +1,7 @@
 package com.tallyo.tallyo_backend.repository;
 
 import com.tallyo.tallyo_backend.dto.CurrentContext;
+import com.tallyo.tallyo_backend.dto.StoredGame;
 import com.tallyo.tallyo_backend.dto.UnconfirmedFinal;
 import com.tallyo.tallyo_backend.dto.UnreadRanking;
 import com.tallyo.tallyo_backend.dto.UnreadStatTotals;
@@ -21,6 +22,14 @@ import java.util.List;
 
 @Repository
 public interface GameRepository extends JpaRepository<Game, Long> {
+    // The filters of getGames and searchGames. A 0 or null leaves that filter out.
+    String MATCHES_FILTERS = "g.league = :league " +
+            "AND (:year = 0 OR g.year = :year) " +
+            "AND (:seasonType = 0 OR g.seasonType = :seasonType) " +
+            "AND (:week = 0 OR g.week = :week) " +
+            "AND (CAST(:startDate AS timestamp) IS NULL OR g.isoDate >= :startDate) " +
+            "AND (CAST(:endDate AS timestamp) IS NULL OR g.isoDate < :endDate) ";
+
     List<Game> findByLeague(League league);
 
     // Stale scheduled games that ESPN no longer lists for the fetched window
@@ -60,27 +69,17 @@ public interface GameRepository extends JpaRepository<Game, Long> {
 
     @Modifying
     @Transactional
-    @Query("DELETE FROM GameOdd o WHERE o.id IN :ids")
-    int deleteOddsByGameIds(@Param("ids") Collection<Integer> ids);
-
-    @Modifying
-    @Transactional
     @Query("DELETE FROM Game g WHERE g.id IN :ids")
     int deleteGamesByIds(@Param("ids") Collection<Integer> ids);
 
-    @Query("SELECT g FROM Game g WHERE g.league = :league " +
-            "AND (:year = 0 OR g.year = :year) " +
-            "AND (:seasonType = 0 OR g.seasonType = :seasonType) " +
-            "AND (:week = 0 OR g.week = :week) " +
-            "AND (CAST(:startDate AS timestamp) IS NULL OR g.isoDate >= :startDate) " +
-            "AND (CAST(:endDate AS timestamp) IS NULL OR g.isoDate < :endDate) " +
+    @Query("SELECT g FROM Game g WHERE " + MATCHES_FILTERS +
             // Live, then awaiting play (and called off), then final. A held-up game that
             // moved to a later day isn't live yet.
             "ORDER BY CASE " +
             "  WHEN g.gameState = FINAL THEN 3 " +
             "  WHEN g.gameState = LIVE AND g.isoDate <= CURRENT_TIMESTAMP THEN 1 " +
             "  ELSE 2 " +
-            "END, g.isoDate")
+            "END, g.isoDate, g.id")
     Page<Game> getGames(@Param("league") League league,
                         @Param("year") int year,
                         @Param("seasonType") int seasonType,
@@ -89,6 +88,25 @@ public interface GameRepository extends JpaRepository<Game, Long> {
                         @Param("endDate") Instant endDate,
                         Pageable pageable);
 
+    // In kickoff order. "team" is lower case: a whole abbreviation, or part of a name.
+    @Query("SELECT g FROM Game g LEFT JOIN g.homeTeam home LEFT JOIN g.awayTeam away WHERE " + MATCHES_FILTERS +
+            "AND (:team = '' " +
+            "  OR LOWER(home.abbreviation) = :team OR LOCATE(:team, LOWER(home.name)) > 0 " +
+            "  OR LOWER(away.abbreviation) = :team OR LOCATE(:team, LOWER(away.name)) > 0) " +
+            "ORDER BY g.isoDate, g.id")
+    Page<Game> searchGames(@Param("league") League league,
+                           @Param("year") int year,
+                           @Param("seasonType") int seasonType,
+                           @Param("week") int week,
+                           @Param("startDate") Instant startDate,
+                           @Param("endDate") Instant endDate,
+                           @Param("team") String team,
+                           Pageable pageable);
+
+    @Query("SELECT new com.tallyo.tallyo_backend.dto.StoredGame(g.id, g.gameState, g.finalGame, g.finalSince, " +
+            "CASE WHEN EXISTS (SELECT s.statValue FROM GameStat s WHERE s.key.gameId = g.id) THEN true ELSE false END) " +
+            "FROM Game g WHERE g.id IN :ids")
+    List<StoredGame> findStoredGames(@Param("ids") Collection<Integer> ids);
 
     // The live game, else the next one, else the last one played. A game still marked live a
     // day after it started is stuck (see findUnfinishedStartedGames) and doesn't count.
@@ -140,7 +158,7 @@ public interface GameRepository extends JpaRepository<Game, Long> {
             ") OR (" +
             "  game_state = 'FINAL' " +
             "  AND final_since >= NOW() - INTERVAL '15 minutes' " +
-            "  AND iso_date >= NOW() - INTERVAL '24 hours'" +
+            "  AND iso_date <= NOW() AND iso_date >= NOW() - INTERVAL '24 hours'" +
             ")", nativeQuery = true)
     List<String> findLeaguesNeedingUpdate();
 

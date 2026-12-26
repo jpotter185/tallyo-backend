@@ -15,6 +15,13 @@ public interface GameService {
     /** Games for the league's current week (season leagues) or day (date leagues). */
     Page<Game> getCurrentGames(League league, CurrentContext context, String timezone, Pageable pageable);
 
+    /**
+     * Games in kickoff order, at most {@code limit} of them, with the total found. {@code team} is an
+     * abbreviation or part of a name, or empty. Their stats aren't loaded.
+     */
+    Page<Game> searchGames(League league, int year, int seasonType, int week, String date, String timezone,
+                           String team, int limit);
+
     List<Game> updateGames(League league, int year, boolean shouldFetchStats);
 
     GameDetailsResponse getGameDetails(int gameId);

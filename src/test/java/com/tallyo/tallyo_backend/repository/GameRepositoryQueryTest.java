@@ -2,7 +2,6 @@ package com.tallyo.tallyo_backend.repository;
 
 import com.tallyo.tallyo_backend.entity.Game;
 import com.tallyo.tallyo_backend.entity.GameLeader;
-import com.tallyo.tallyo_backend.entity.GameOdd;
 import com.tallyo.tallyo_backend.entity.GamePlayer;
 import com.tallyo.tallyo_backend.entity.GameStat;
 import com.tallyo.tallyo_backend.entity.ScoringPlay;
@@ -32,7 +31,7 @@ class GameRepositoryQueryTest {
                 .setProperty("hibernate.dialect", "org.hibernate.dialect.PostgreSQLDialect")
                 .setProperty("hibernate.boot.allow_jdbc_metadata_access", "false");
         for (Class<?> entity : List.of(Game.class, GameStat.class, GameLeader.class, ScoringPlay.class,
-                GamePlayer.class, GameOdd.class, Team.class)) {
+                GamePlayer.class, Team.class)) {
             configuration.addAnnotatedClass(entity);
         }
         List<Method> methods = Arrays.stream(GameRepository.class.getDeclaredMethods())

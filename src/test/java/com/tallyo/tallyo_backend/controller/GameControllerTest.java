@@ -1,0 +1,54 @@
+package com.tallyo.tallyo_backend.controller;
+
+import com.tallyo.tallyo_backend.enums.League;
+import com.tallyo.tallyo_backend.exception.GlobalExceptionHandler;
+import com.tallyo.tallyo_backend.mapper.GameResponseMapper;
+import com.tallyo.tallyo_backend.service.CalendarService;
+import com.tallyo.tallyo_backend.service.GameServiceImpl;
+import org.junit.jupiter.api.Test;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+class GameControllerTest {
+
+    private final GameServiceImpl gameService = mock(GameServiceImpl.class);
+    private final MockMvc mvc = MockMvcBuilders
+            .standaloneSetup(new GameController(gameService, mock(CalendarService.class), new GameResponseMapper()))
+            .setControllerAdvice(new GlobalExceptionHandler())
+            .build();
+
+    @Test
+    void pageSizeIsCappedAndAnOldSortByIsIgnored() throws Exception {
+        when(gameService.getGames(any(), anyInt(), anyInt(), anyInt(), anyString(), anyString(), any()))
+                .thenReturn(Page.empty());
+
+        mvc.perform(get("/api/v1/games?league=nfl&size=100000&page=2&sortBy=nope")).andExpect(status().isOk());
+
+        verify(gameService).getGames(League.NFL, 0, 0, 0, "", "America/New_York", PageRequest.of(2, 300));
+    }
+
+    @Test
+    void impossiblePagesAreBadRequests() throws Exception {
+        for (String query : new String[]{"size=0", "size=-5", "page=-1"}) {
+            for (String path : new String[]{"/api/v1/games", "/api/v1/games/current"}) {
+                mvc.perform(get(path + "?league=nfl&" + query))
+                        .andExpect(status().isBadRequest())
+                        .andExpect(jsonPath("$.code").value("BAD_REQUEST"));
+            }
+        }
+        verifyNoInteractions(gameService);
+    }
+}

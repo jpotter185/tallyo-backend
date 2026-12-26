@@ -39,9 +39,9 @@ public class Game {
             @JoinColumn(name = "away_team_league", referencedColumnName = "league")
     })
     private Team awayTeam;
-    @OneToOne(mappedBy = "game", cascade = CascadeType.ALL, orphanRemoval = true)
-    private GameOdd gameOdd;
-    @OneToMany(mappedBy = "game", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
+    // The betting line as ESPN words it, like "BUF -6.5". Null once ESPN drops it.
+    private String spreadText;
+    @OneToMany(mappedBy = "game", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     @MapKey(name = "key")
     @JsonIgnore
     private Map<GameStatKey, GameStat> stats;
