@@ -10,8 +10,8 @@ import com.tallyo.tallyo_backend.entity.TeamKey;
 import com.tallyo.tallyo_backend.enums.GameState;
 import com.tallyo.tallyo_backend.enums.League;
 import com.tallyo.tallyo_backend.service.EspnService;
-import com.tallyo.tallyo_backend.service.GameServiceImpl;
-import com.tallyo.tallyo_backend.service.SeasonLeaderService;
+import com.tallyo.tallyo_backend.service.GameWriter;
+import com.tallyo.tallyo_backend.service.LiveGameService;
 import jakarta.persistence.EntityManager;
 import org.hibernate.Hibernate;
 import org.hibernate.SessionFactory;
@@ -26,6 +26,7 @@ import org.springframework.transaction.support.TransactionTemplate;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
@@ -141,8 +142,9 @@ class GameRepositoryOrderTest {
         var statistics = entityManager.getEntityManagerFactory().unwrap(SessionFactory.class).getStatistics();
         statistics.clear();
 
-        new GameServiceImpl(gameRepository, espn, new TransactionTemplate(joinsTestTransaction),
-                mock(TeamRepository.class), mock(SeasonLeaderService.class)).updateGamesForToday();
+        GameWriter writer = new GameWriter(gameRepository, mock(TeamRepository.class),
+                new TransactionTemplate(joinsTestTransaction));
+        new LiveGameService(gameRepository, espn, writer, Clock.systemDefaultZone()).updateGamesForToday();
         entityManager.flush();
 
         // The leagues to poll, the stored state, the game and its four kinds of details.

@@ -1,4 +1,4 @@
-package com.tallyo.tallyo_backend.service;
+package com.tallyo.tallyo_backend.mapper;
 
 import java.util.Comparator;
 import java.util.List;
@@ -9,7 +9,7 @@ import java.util.List;
  * order they come back in hash order, which differs from game to game. Names
  * listed here come first, in this order; any other name follows, alphabetically.
  */
-final class StatDisplayOrder {
+public final class StatDisplayOrder {
 
     // ESPN summary leader categories: football, then hockey, then soccer.
     private static final List<String> LEADERS = List.of(
@@ -23,8 +23,8 @@ final class StatDisplayOrder {
             "kickReturns", "puntReturns", "kicking", "punting",
             "batting", "pitching");
 
-    static final Comparator<String> LEADER_ORDER = byRankThenName(LEADERS);
-    static final Comparator<String> PLAYER_CATEGORY_ORDER = byRankThenName(PLAYER_CATEGORIES);
+    public static final Comparator<String> LEADER_ORDER = byRankThenName(LEADERS);
+    public static final Comparator<String> PLAYER_CATEGORY_ORDER = byRankThenName(PLAYER_CATEGORIES);
 
     private StatDisplayOrder() {
     }

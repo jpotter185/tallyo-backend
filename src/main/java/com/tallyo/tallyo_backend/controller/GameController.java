@@ -10,7 +10,8 @@ import com.tallyo.tallyo_backend.enums.League;
 import com.tallyo.tallyo_backend.exception.InvalidRequestException;
 import com.tallyo.tallyo_backend.mapper.GameResponseMapper;
 import com.tallyo.tallyo_backend.service.CalendarService;
-import com.tallyo.tallyo_backend.service.GameServiceImpl;
+import com.tallyo.tallyo_backend.service.GameService;
+import com.tallyo.tallyo_backend.service.ScheduleRefreshService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -25,14 +26,17 @@ public class GameController {
     // What the frontend asks for: room for a whole college week.
     static final int MAX_PAGE_SIZE = 300;
 
-    private final GameServiceImpl gameServiceImpl;
+    private final GameService gameService;
+    private final ScheduleRefreshService scheduleRefreshService;
     private final CalendarService calendarService;
     private final GameResponseMapper gameResponseMapper;
 
-    public GameController(GameServiceImpl gameServiceImpl,
+    public GameController(GameService gameService,
+                          ScheduleRefreshService scheduleRefreshService,
                           CalendarService calendarService,
                           GameResponseMapper gameResponseMapper) {
-        this.gameServiceImpl = gameServiceImpl;
+        this.gameService = gameService;
+        this.scheduleRefreshService = scheduleRefreshService;
         this.calendarService = calendarService;
         this.gameResponseMapper = gameResponseMapper;
     }
@@ -89,7 +93,7 @@ public class GameController {
     ) {
         League leagueEnum = getLeagueEnumFromString(league);
         Pageable pageable = pageable(page, size);
-        Page<Game> pages = gameServiceImpl.getGames(leagueEnum, year, seasonType, week, date, userTimeZone, pageable);
+        Page<Game> pages = gameService.getGames(leagueEnum, year, seasonType, week, date, userTimeZone, pageable);
         return new PageResponse<>(pages.map(gameResponseMapper::toResponse));
 
     }
@@ -109,13 +113,13 @@ public class GameController {
         Pageable pageable = pageable(page, size);
 
         CurrentContext context = calendarService.getCurrentContext(leagueEnum, userTimeZone);
-        Page<Game> pages = gameServiceImpl.getCurrentGames(leagueEnum, context, userTimeZone, pageable);
+        Page<Game> pages = gameService.getCurrentGames(leagueEnum, context, userTimeZone, pageable);
         return new PageResponse<>(pages.map(gameResponseMapper::toResponse));
     }
 
     @GetMapping("/{gameId}/details")
     public GameDetailsResponse getGameDetails(@PathVariable int gameId) {
-        return gameServiceImpl.getGameDetails(gameId);
+        return gameService.getGameDetails(gameId);
     }
 
     @PostMapping
@@ -125,7 +129,7 @@ public class GameController {
 
         long startTime = System.currentTimeMillis();
         League leagueEnum = getLeagueEnumFromString(league);
-        List<Game> games = gameServiceImpl.updateGames(leagueEnum, year, shouldFetchStats);
+        List<Game> games = scheduleRefreshService.updateGames(leagueEnum, year, shouldFetchStats);
 
         long endTime = System.currentTimeMillis();
         long duration = endTime - startTime;
