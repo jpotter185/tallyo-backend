@@ -3,12 +3,12 @@ name: Auto-fix protected paths
 # Fails a PR from the auto-fix (claude-fix.yml) that changes a file listed in .github/auto-fix/protected-paths.txt, again on
 # every push to it. Other PRs skip the job, which counts as passing, so this can be a required check on main.
 #
-# pull_request_target runs this file, the script and the list from main, so a PR can't edit its own check. That is safe
-# only because nothing from the PR is checked out or run here: its commits are fetched and compared, and the token can
-# only read. Keep it that way.
+# The script and the list come from main, not from the PR, and nothing from the PR is run: its commits are fetched and
+# compared. This file itself is read from the PR (pull_request_target would read main's, but GitHub blocks that event in
+# public repos). A fix that edits it is still caught by the `protected-paths` job in claude-fix.yml, which always runs
+# main's version and covers .github/.
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened]
+  pull_request:
 
 permissions:
   contents: read
