@@ -1,0 +1,130 @@
+{
+ "events": [
+  {
+   "id": "401892994",
+   "date": "2026-12-26T23:00Z",
+   "name": "Tampa Bay Lightning at Florida Panthers",
+   "season": {
+    "year": 2027,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "competitions": [
+    {
+     "id": "401892994",
+     "venue": {
+      "fullName": "Amerant Bank Arena",
+      "address": {
+       "city": "Sunrise",
+       "state": "FL",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "26",
+       "homeAway": "home",
+       "team": {
+        "id": "26",
+        "location": "Florida",
+        "abbreviation": "FLA",
+        "displayName": "Florida Panthers",
+        "color": "e51937",
+        "alternateColor": "002d62",
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/fla.png"
+       },
+       "score": "1",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "TOTAL",
+         "type": "total",
+         "summary": "21-11-5"
+        },
+        {
+         "name": "Home",
+         "abbreviation": "HOME",
+         "type": "home",
+         "summary": "10-5-0"
+        },
+        {
+         "name": "Road",
+         "abbreviation": "AWAY",
+         "type": "road",
+         "summary": "11-6-5"
+        }
+       ]
+      },
+      {
+       "id": "20",
+       "homeAway": "away",
+       "team": {
+        "id": "20",
+        "location": "Tampa Bay",
+        "abbreviation": "TB",
+        "displayName": "Tampa Bay Lightning",
+        "color": "003e7e",
+        "alternateColor": "ffffff",
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/tb.png"
+       },
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "TOTAL",
+         "type": "total",
+         "summary": "20-12-5"
+        },
+        {
+         "name": "Home",
+         "abbreviation": "HOME",
+         "type": "home",
+         "summary": "11-5-3"
+        },
+        {
+         "name": "Road",
+         "abbreviation": "AWAY",
+         "type": "road",
+         "summary": "9-7-2"
+        }
+       ]
+      }
+     ],
+     "notes": [],
+     "situation": {
+      "lastPlay": {
+       "text": "End of 1st Period"
+      }
+     },
+     "status": {
+      "clock": 0.0,
+      "displayClock": "0:00",
+      "period": 1,
+      "type": {
+       "id": "22",
+       "name": "STATUS_END_PERIOD",
+       "state": "in",
+       "completed": false,
+       "description": "End of Period",
+       "detail": "End of 1st Period",
+       "shortDetail": "End of 1st"
+      }
+     },
+     "startDate": "2026-12-26T23:00Z",
+     "broadcast": "ESPN+"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://www.espn.com/nhl/game/_/gameId/401892994"
+    }
+   ]
+  }
+ ]
+}

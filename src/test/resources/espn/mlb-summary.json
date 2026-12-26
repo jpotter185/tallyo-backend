@@ -1,0 +1,2107 @@
+{
+ "boxscore": {
+  "teams": [
+   {
+    "team": {
+     "id": "9",
+     "abbreviation": "MIN"
+    },
+    "statistics": [
+     {
+      "name": "batting",
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "displayValue": "1"
+       },
+       {
+        "name": "teamGamesPlayed",
+        "displayValue": "1"
+       },
+       {
+        "name": "hitByPitch",
+        "displayValue": "1"
+       },
+       {
+        "name": "groundBalls",
+        "displayValue": "6"
+       },
+       {
+        "name": "strikeouts",
+        "displayValue": "12"
+       },
+       {
+        "name": "RBIs",
+        "displayValue": "4"
+       },
+       {
+        "name": "sacHits",
+        "displayValue": "0"
+       },
+       {
+        "name": "hits",
+        "displayValue": "8"
+       },
+       {
+        "name": "stolenBases",
+        "displayValue": "2"
+       },
+       {
+        "name": "walks",
+        "displayValue": "3"
+       },
+       {
+        "name": "catcherInterference",
+        "displayValue": "0"
+       },
+       {
+        "name": "runs",
+        "displayValue": "5"
+       },
+       {
+        "name": "GIDPs",
+        "displayValue": "1"
+       },
+       {
+        "name": "sacFlies",
+        "displayValue": "1"
+       },
+       {
+        "name": "atBats",
+        "displayValue": "31"
+       },
+       {
+        "name": "homeRuns",
+        "displayValue": "3"
+       },
+       {
+        "name": "grandSlamHomeRuns",
+        "displayValue": "0"
+       },
+       {
+        "name": "runnersLeftOnBase",
+        "displayValue": "11"
+       },
+       {
+        "name": "triples",
+        "displayValue": "0"
+       },
+       {
+        "name": "gameWinningRBIs",
+        "displayValue": "0"
+       },
+       {
+        "name": "intentionalWalks",
+        "displayValue": "1"
+       },
+       {
+        "name": "doubles",
+        "displayValue": "1"
+       },
+       {
+        "name": "flyBalls",
+        "displayValue": "14"
+       },
+       {
+        "name": "caughtStealing",
+        "displayValue": "1"
+       },
+       {
+        "name": "pitches",
+        "displayValue": "162"
+       },
+       {
+        "name": "gamesStarted",
+        "displayValue": "0"
+       },
+       {
+        "name": "pinchAtBats",
+        "displayValue": "0"
+       },
+       {
+        "name": "pinchHits",
+        "displayValue": "0"
+       },
+       {
+        "name": "playerRating",
+        "displayValue": "0.0"
+       },
+       {
+        "name": "isQualified",
+        "displayValue": "1"
+       },
+       {
+        "name": "isQualifiedSteals",
+        "displayValue": "1"
+       },
+       {
+        "name": "totalBases",
+        "displayValue": "18"
+       },
+       {
+        "name": "plateAppearances",
+        "displayValue": "36"
+       },
+       {
+        "name": "projectedHomeRuns",
+        "displayValue": "486.0"
+       },
+       {
+        "name": "extraBaseHits",
+        "displayValue": "4"
+       },
+       {
+        "name": "runsCreated",
+        "displayValue": "5.8"
+       },
+       {
+        "name": "avg",
+        "displayValue": ".258"
+       },
+       {
+        "name": "pinchAvg",
+        "displayValue": ".000"
+       },
+       {
+        "name": "slugAvg",
+        "displayValue": ".581"
+       },
+       {
+        "name": "secondaryAvg",
+        "displayValue": ".452"
+       },
+       {
+        "name": "onBasePct",
+        "displayValue": ".333"
+       },
+       {
+        "name": "OPS",
+        "displayValue": ".914"
+       },
+       {
+        "name": "groundToFlyRatio",
+        "displayValue": "0.4"
+       },
+       {
+        "name": "runsCreatedPer27Outs",
+        "displayValue": "6.1"
+       },
+       {
+        "name": "batterRating",
+        "displayValue": "39.0"
+       },
+       {
+        "name": "atBatsPerHomeRun",
+        "displayValue": "10.3"
+       },
+       {
+        "name": "stolenBasePct",
+        "displayValue": "0.67"
+       },
+       {
+        "name": "pitchesPerPlateAppearance",
+        "displayValue": "4.50"
+       },
+       {
+        "name": "isolatedPower",
+        "displayValue": ".323"
+       },
+       {
+        "name": "walkToStrikeoutRatio",
+        "displayValue": "0.25"
+       },
+       {
+        "name": "walksPerPlateAppearance",
+        "displayValue": ".083"
+       },
+       {
+        "name": "secondaryAvgMinusBA",
+        "displayValue": ".194"
+       },
+       {
+        "name": "runsProduced",
+        "displayValue": "9.0"
+       },
+       {
+        "name": "runsRatio",
+        "displayValue": "0.8"
+       },
+       {
+        "name": "patienceRatio",
+        "displayValue": "0.7"
+       },
+       {
+        "name": "BIPA",
+        "displayValue": "0.3"
+       },
+       {
+        "name": "MLBRating",
+        "displayValue": "86.8"
+       },
+       {
+        "name": "offWARBR",
+        "displayValue": "0.0"
+       },
+       {
+        "name": "WARBR",
+        "displayValue": "0.0"
+       }
+      ]
+     },
+     {
+      "name": "pitching",
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "displayValue": "1"
+       },
+       {
+        "name": "teamGamesPlayed",
+        "displayValue": "1"
+       },
+       {
+        "name": "saves",
+        "displayValue": "0"
+       },
+       {
+        "name": "groundBalls",
+        "displayValue": "11"
+       },
+       {
+        "name": "strikeouts",
+        "displayValue": "6"
+       },
+       {
+        "name": "sacFlies",
+        "displayValue": "1"
+       },
+       {
+        "name": "losses",
+        "displayValue": "0"
+       },
+       {
+        "name": "hits",
+        "displayValue": "7"
+       },
+       {
+        "name": "earnedRuns",
+        "displayValue": "1"
+       },
+       {
+        "name": "battersHit",
+        "displayValue": "0"
+       },
+       {
+        "name": "walks",
+        "displayValue": "2"
+       },
+       {
+        "name": "runs",
+        "displayValue": "1"
+       },
+       {
+        "name": "stolenBases",
+        "displayValue": "1"
+       },
+       {
+        "name": "caughtStealing",
+        "displayValue": "0"
+       },
+       {
+        "name": "sacBunts",
+        "displayValue": "0"
+       },
+       {
+        "name": "saveOpportunities",
+        "displayValue": "0"
+       },
+       {
+        "name": "homeRuns",
+        "displayValue": "0"
+       },
+       {
+        "name": "triples",
+        "displayValue": "0"
+       },
+       {
+        "name": "finishes",
+        "displayValue": "1"
+       },
+       {
+        "name": "balks",
+        "displayValue": "0"
+       },
+       {
+        "name": "intentionalWalks",
+        "displayValue": "0"
+       },
+       {
+        "name": "flyBalls",
+        "displayValue": "17"
+       },
+       {
+        "name": "battersFaced",
+        "displayValue": "36"
+       },
+       {
+        "name": "holds",
+        "displayValue": "3"
+       },
+       {
+        "name": "doubles",
+        "displayValue": "0"
+       },
+       {
+        "name": "wins",
+        "displayValue": "1"
+       },
+       {
+        "name": "completeGames",
+        "displayValue": "0"
+       },
+       {
+        "name": "perfectGames",
+        "displayValue": "0"
+       },
+       {
+        "name": "wildPitches",
+        "displayValue": "0"
+       },
+       {
+        "name": "RBIs",
+        "displayValue": "1"
+       },
+       {
+        "name": "thirdInnings",
+        "displayValue": "27"
+       },
+       {
+        "name": "teamEarnedRuns",
+        "displayValue": "1"
+       },
+       {
+        "name": "shutouts",
+        "displayValue": "0"
+       },
+       {
+        "name": "pickoffAttempts",
+        "displayValue": "0"
+       },
+       {
+        "name": "pitches",
+        "displayValue": "143"
+       },
+       {
+        "name": "runSupport",
+        "displayValue": "5.0"
+       },
+       {
+        "name": "catcherInterference",
+        "displayValue": "0"
+       },
+       {
+        "name": "pitchesAsStarter",
+        "displayValue": "100"
+       },
+       {
+        "name": "gamesStarted",
+        "displayValue": "1"
+       },
+       {
+        "name": "avgGameScore",
+        "displayValue": "0.0"
+       },
+       {
+        "name": "qualityStarts",
+        "displayValue": "1"
+       },
+       {
+        "name": "inheritedRunners",
+        "displayValue": "1"
+       },
+       {
+        "name": "inheritedRunnersScored",
+        "displayValue": "0"
+       },
+       {
+        "name": "playerRating",
+        "displayValue": "0.0"
+       },
+       {
+        "name": "atBats",
+        "displayValue": "33"
+       },
+       {
+        "name": "opponentTotalBases",
+        "displayValue": "7"
+       },
+       {
+        "name": "isQualified",
+        "displayValue": "1"
+       },
+       {
+        "name": "isQualifiedSaves",
+        "displayValue": "0"
+       },
+       {
+        "name": "fullInnings",
+        "displayValue": "9"
+       },
+       {
+        "name": "partInnings",
+        "displayValue": "0"
+       },
+       {
+        "name": "blownSaves",
+        "displayValue": "0"
+       },
+       {
+        "name": "innings",
+        "displayValue": "9.0"
+       },
+       {
+        "name": "ERA",
+        "displayValue": "1.00"
+       },
+       {
+        "name": "WHIP",
+        "displayValue": "1.00"
+       },
+       {
+        "name": "winPct",
+        "displayValue": "1.000"
+       },
+       {
+        "name": "caughtStealingPct",
+        "displayValue": "0.0"
+       },
+       {
+        "name": "groundToFlyRatio",
+        "displayValue": "0.6"
+       },
+       {
+        "name": "pitchesPerStart",
+        "displayValue": "100.0"
+       },
+       {
+        "name": "pitchesPerInning",
+        "displayValue": "15.9"
+       },
+       {
+        "name": "pitchesPerPlateAppearance",
+        "displayValue": "4.0"
+       },
+       {
+        "name": "runSupportAvg",
+        "displayValue": "5.0"
+       },
+       {
+        "name": "opponentAvg",
+        "displayValue": ".212"
+       },
+       {
+        "name": "opponentSlugAvg",
+        "displayValue": ".212"
+       },
+       {
+        "name": "opponentOnBasePct",
+        "displayValue": ".250"
+       },
+       {
+        "name": "opponentOPS",
+        "displayValue": ".462"
+       },
+       {
+        "name": "savePct",
+        "displayValue": "0.0"
+       },
+       {
+        "name": "strikeoutsPerNineInnings",
+        "displayValue": "6.0"
+       },
+       {
+        "name": "strikeoutToWalkRatio",
+        "displayValue": "3.0"
+       },
+       {
+        "name": "toughLosses",
+        "displayValue": "0"
+       },
+       {
+        "name": "cheapWins",
+        "displayValue": "0"
+       },
+       {
+        "name": "saveOpportunitiesPerWin",
+        "displayValue": "0.0"
+       },
+       {
+        "name": "BIPA",
+        "displayValue": "0.250"
+       },
+       {
+        "name": "totalBases",
+        "displayValue": "7.000"
+       },
+       {
+        "name": "pitchCount",
+        "displayValue": "143"
+       },
+       {
+        "name": "strikes",
+        "displayValue": "95"
+       },
+       {
+        "name": "strikePitchRatio",
+        "displayValue": "0.7"
+       },
+       {
+        "name": "WARBR",
+        "displayValue": "0.0"
+       }
+      ]
+     },
+     {
+      "name": "fielding",
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "displayValue": "1"
+       },
+       {
+        "name": "teamGamesPlayed",
+        "displayValue": "1"
+       },
+       {
+        "name": "doublePlays",
+        "displayValue": "3"
+       },
+       {
+        "name": "opportunities",
+        "displayValue": "0"
+       },
+       {
+        "name": "errors",
+        "displayValue": "1"
+       },
+       {
+        "name": "passedBalls",
+        "displayValue": "0"
+       },
+       {
+        "name": "assists",
+        "displayValue": "6"
+       },
+       {
+        "name": "outfieldAssists",
+        "displayValue": "0"
+       },
+       {
+        "name": "pickoffs",
+        "displayValue": "0"
+       },
+       {
+        "name": "putouts",
+        "displayValue": "27"
+       },
+       {
+        "name": "outsOnField",
+        "displayValue": "27"
+       },
+       {
+        "name": "triplePlays",
+        "displayValue": "0"
+       },
+       {
+        "name": "ballsInZone",
+        "displayValue": "0"
+       },
+       {
+        "name": "extraBases",
+        "displayValue": "0"
+       },
+       {
+        "name": "outsMade",
+        "displayValue": "0"
+       },
+       {
+        "name": "hits",
+        "displayValue": "0"
+       },
+       {
+        "name": "totalBases",
+        "displayValue": "0"
+       },
+       {
+        "name": "gamesStarted",
+        "displayValue": "0"
+       },
+       {
+        "name": "catcherThirdInningsPlayed",
+        "displayValue": "27.0"
+       },
+       {
+        "name": "catcherCaughtStealing",
+        "displayValue": "0"
+       },
+       {
+        "name": "catcherStolenBasesAllowed",
+        "displayValue": "1"
+       },
+       {
+        "name": "catcherEarnedRuns",
+        "displayValue": "0"
+       },
+       {
+        "name": "isQualified",
+        "displayValue": "1"
+       },
+       {
+        "name": "isQualifiedCatcher",
+        "displayValue": "1"
+       },
+       {
+        "name": "isQualifiedPitcher",
+        "displayValue": "1"
+       },
+       {
+        "name": "successfulChances",
+        "displayValue": "0"
+       },
+       {
+        "name": "totalChances",
+        "displayValue": "0"
+       },
+       {
+        "name": "fullInningsPlayed",
+        "displayValue": "0"
+       },
+       {
+        "name": "partInningsPlayed",
+        "displayValue": "0"
+       },
+       {
+        "name": "fieldingPct",
+        "displayValue": "0.000"
+       },
+       {
+        "name": "rangeFactor",
+        "displayValue": "0.0"
+       },
+       {
+        "name": "zoneRating",
+        "displayValue": "0.0"
+       },
+       {
+        "name": "catcherCaughtStealingPct",
+        "displayValue": "0.000"
+       },
+       {
+        "name": "catcherERA",
+        "displayValue": "0.0"
+       },
+       {
+        "name": "defWARBR",
+        "displayValue": "0.0"
+       }
+      ]
+     },
+     {
+      "name": "records",
+      "stats": []
+     }
+    ],
+    "homeAway": "away"
+   },
+   {
+    "team": {
+     "id": "7",
+     "abbreviation": "KC"
+    },
+    "statistics": [
+     {
+      "name": "batting",
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "displayValue": "1"
+       },
+       {
+        "name": "teamGamesPlayed",
+        "displayValue": "1"
+       },
+       {
+        "name": "hitByPitch",
+        "displayValue": "0"
+       },
+       {
+        "name": "groundBalls",
+        "displayValue": "11"
+       },
+       {
+        "name": "strikeouts",
+        "displayValue": "6"
+       },
+       {
+        "name": "RBIs",
+        "displayValue": "1"
+       },
+       {
+        "name": "sacHits",
+        "displayValue": "0"
+       },
+       {
+        "name": "hits",
+        "displayValue": "7"
+       },
+       {
+        "name": "stolenBases",
+        "displayValue": "1"
+       },
+       {
+        "name": "walks",
+        "displayValue": "2"
+       },
+       {
+        "name": "catcherInterference",
+        "displayValue": "0"
+       },
+       {
+        "name": "runs",
+        "displayValue": "1"
+       },
+       {
+        "name": "GIDPs",
+        "displayValue": "1"
+       },
+       {
+        "name": "sacFlies",
+        "displayValue": "1"
+       },
+       {
+        "name": "atBats",
+        "displayValue": "33"
+       },
+       {
+        "name": "homeRuns",
+        "displayValue": "0"
+       },
+       {
+        "name": "grandSlamHomeRuns",
+        "displayValue": "0"
+       },
+       {
+        "name": "runnersLeftOnBase",
+        "displayValue": "15"
+       },
+       {
+        "name": "triples",
+        "displayValue": "0"
+       },
+       {
+        "name": "gameWinningRBIs",
+        "displayValue": "0"
+       },
+       {
+        "name": "intentionalWalks",
+        "displayValue": "0"
+       },
+       {
+        "name": "doubles",
+        "displayValue": "0"
+       },
+       {
+        "name": "flyBalls",
+        "displayValue": "17"
+       },
+       {
+        "name": "caughtStealing",
+        "displayValue": "0"
+       },
+       {
+        "name": "pitches",
+        "displayValue": "143"
+       },
+       {
+        "name": "gamesStarted",
+        "displayValue": "0"
+       },
+       {
+        "name": "pinchAtBats",
+        "displayValue": "0"
+       },
+       {
+        "name": "pinchHits",
+        "displayValue": "0"
+       },
+       {
+        "name": "playerRating",
+        "displayValue": "0.0"
+       },
+       {
+        "name": "isQualified",
+        "displayValue": "1"
+       },
+       {
+        "name": "isQualifiedSteals",
+        "displayValue": "1"
+       },
+       {
+        "name": "totalBases",
+        "displayValue": "7"
+       },
+       {
+        "name": "plateAppearances",
+        "displayValue": "36"
+       },
+       {
+        "name": "projectedHomeRuns",
+        "displayValue": "0.0"
+       },
+       {
+        "name": "extraBaseHits",
+        "displayValue": "0"
+       },
+       {
+        "name": "runsCreated",
+        "displayValue": "1.5"
+       },
+       {
+        "name": "avg",
+        "displayValue": ".212"
+       },
+       {
+        "name": "pinchAvg",
+        "displayValue": ".000"
+       },
+       {
+        "name": "slugAvg",
+        "displayValue": ".212"
+       },
+       {
+        "name": "secondaryAvg",
+        "displayValue": ".091"
+       },
+       {
+        "name": "onBasePct",
+        "displayValue": ".250"
+       },
+       {
+        "name": "OPS",
+        "displayValue": ".462"
+       },
+       {
+        "name": "groundToFlyRatio",
+        "displayValue": "0.6"
+       },
+       {
+        "name": "runsCreatedPer27Outs",
+        "displayValue": "1.5"
+       },
+       {
+        "name": "batterRating",
+        "displayValue": "12.0"
+       },
+       {
+        "name": "atBatsPerHomeRun",
+        "displayValue": "0.0"
+       },
+       {
+        "name": "stolenBasePct",
+        "displayValue": "1.00"
+       },
+       {
+        "name": "pitchesPerPlateAppearance",
+        "displayValue": "3.97"
+       },
+       {
+        "name": "isolatedPower",
+        "displayValue": ".000"
+       },
+       {
+        "name": "walkToStrikeoutRatio",
+        "displayValue": "0.33"
+       },
+       {
+        "name": "walksPerPlateAppearance",
+        "displayValue": ".056"
+       },
+       {
+        "name": "secondaryAvgMinusBA",
+        "displayValue": "-.121"
+       },
+       {
+        "name": "runsProduced",
+        "displayValue": "2.0"
+       },
+       {
+        "name": "runsRatio",
+        "displayValue": "1.0"
+       },
+       {
+        "name": "patienceRatio",
+        "displayValue": "0.3"
+       },
+       {
+        "name": "BIPA",
+        "displayValue": "0.3"
+       },
+       {
+        "name": "MLBRating",
+        "displayValue": "68.0"
+       },
+       {
+        "name": "offWARBR",
+        "displayValue": "0.0"
+       },
+       {
+        "name": "WARBR",
+        "displayValue": "0.0"
+       }
+      ]
+     },
+     {
+      "name": "pitching",
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "displayValue": "1"
+       },
+       {
+        "name": "teamGamesPlayed",
+        "displayValue": "1"
+       },
+       {
+        "name": "saves",
+        "displayValue": "0"
+       },
+       {
+        "name": "groundBalls",
+        "displayValue": "6"
+       },
+       {
+        "name": "strikeouts",
+        "displayValue": "12"
+       },
+       {
+        "name": "sacFlies",
+        "displayValue": "1"
+       },
+       {
+        "name": "losses",
+        "displayValue": "1"
+       },
+       {
+        "name": "hits",
+        "displayValue": "8"
+       },
+       {
+        "name": "earnedRuns",
+        "displayValue": "4"
+       },
+       {
+        "name": "battersHit",
+        "displayValue": "1"
+       },
+       {
+        "name": "walks",
+        "displayValue": "3"
+       },
+       {
+        "name": "runs",
+        "displayValue": "5"
+       },
+       {
+        "name": "stolenBases",
+        "displayValue": "2"
+       },
+       {
+        "name": "caughtStealing",
+        "displayValue": "1"
+       },
+       {
+        "name": "sacBunts",
+        "displayValue": "0"
+       },
+       {
+        "name": "saveOpportunities",
+        "displayValue": "0"
+       },
+       {
+        "name": "homeRuns",
+        "displayValue": "3"
+       },
+       {
+        "name": "triples",
+        "displayValue": "0"
+       },
+       {
+        "name": "finishes",
+        "displayValue": "1"
+       },
+       {
+        "name": "balks",
+        "displayValue": "0"
+       },
+       {
+        "name": "intentionalWalks",
+        "displayValue": "1"
+       },
+       {
+        "name": "flyBalls",
+        "displayValue": "14"
+       },
+       {
+        "name": "battersFaced",
+        "displayValue": "36"
+       },
+       {
+        "name": "holds",
+        "displayValue": "0"
+       },
+       {
+        "name": "doubles",
+        "displayValue": "1"
+       },
+       {
+        "name": "wins",
+        "displayValue": "0"
+       },
+       {
+        "name": "completeGames",
+        "displayValue": "0"
+       },
+       {
+        "name": "perfectGames",
+        "displayValue": "0"
+       },
+       {
+        "name": "wildPitches",
+        "displayValue": "0"
+       },
+       {
+        "name": "RBIs",
+        "displayValue": "4"
+       },
+       {
+        "name": "thirdInnings",
+        "displayValue": "27"
+       },
+       {
+        "name": "teamEarnedRuns",
+        "displayValue": "4"
+       },
+       {
+        "name": "shutouts",
+        "displayValue": "0"
+       },
+       {
+        "name": "pickoffAttempts",
+        "displayValue": "0"
+       },
+       {
+        "name": "pitches",
+        "displayValue": "162"
+       },
+       {
+        "name": "runSupport",
+        "displayValue": "1.0"
+       },
+       {
+        "name": "catcherInterference",
+        "displayValue": "0"
+       },
+       {
+        "name": "pitchesAsStarter",
+        "displayValue": "89"
+       },
+       {
+        "name": "gamesStarted",
+        "displayValue": "1"
+       },
+       {
+        "name": "avgGameScore",
+        "displayValue": "0.0"
+       },
+       {
+        "name": "qualityStarts",
+        "displayValue": "1"
+       },
+       {
+        "name": "inheritedRunners",
+        "displayValue": "0"
+       },
+       {
+        "name": "inheritedRunnersScored",
+        "displayValue": "0"
+       },
+       {
+        "name": "playerRating",
+        "displayValue": "0.0"
+       },
+       {
+        "name": "atBats",
+        "displayValue": "31"
+       },
+       {
+        "name": "opponentTotalBases",
+        "displayValue": "18"
+       },
+       {
+        "name": "isQualified",
+        "displayValue": "1"
+       },
+       {
+        "name": "isQualifiedSaves",
+        "displayValue": "0"
+       },
+       {
+        "name": "fullInnings",
+        "displayValue": "9"
+       },
+       {
+        "name": "partInnings",
+        "displayValue": "0"
+       },
+       {
+        "name": "blownSaves",
+        "displayValue": "0"
+       },
+       {
+        "name": "innings",
+        "displayValue": "9.0"
+       },
+       {
+        "name": "ERA",
+        "displayValue": "4.00"
+       },
+       {
+        "name": "WHIP",
+        "displayValue": "1.22"
+       },
+       {
+        "name": "winPct",
+        "displayValue": ".000"
+       },
+       {
+        "name": "caughtStealingPct",
+        "displayValue": "0.3"
+       },
+       {
+        "name": "groundToFlyRatio",
+        "displayValue": "0.4"
+       },
+       {
+        "name": "pitchesPerStart",
+        "displayValue": "89.0"
+       },
+       {
+        "name": "pitchesPerInning",
+        "displayValue": "18.0"
+       },
+       {
+        "name": "pitchesPerPlateAppearance",
+        "displayValue": "4.5"
+       },
+       {
+        "name": "runSupportAvg",
+        "displayValue": "1.0"
+       },
+       {
+        "name": "opponentAvg",
+        "displayValue": ".258"
+       },
+       {
+        "name": "opponentSlugAvg",
+        "displayValue": ".581"
+       },
+       {
+        "name": "opponentOnBasePct",
+        "displayValue": ".333"
+       },
+       {
+        "name": "opponentOPS",
+        "displayValue": ".914"
+       },
+       {
+        "name": "savePct",
+        "displayValue": "0.0"
+       },
+       {
+        "name": "strikeoutsPerNineInnings",
+        "displayValue": "12.0"
+       },
+       {
+        "name": "strikeoutToWalkRatio",
+        "displayValue": "4.0"
+       },
+       {
+        "name": "toughLosses",
+        "displayValue": "0"
+       },
+       {
+        "name": "cheapWins",
+        "displayValue": "0"
+       },
+       {
+        "name": "saveOpportunitiesPerWin",
+        "displayValue": "0.0"
+       },
+       {
+        "name": "BIPA",
+        "displayValue": "0.250"
+       },
+       {
+        "name": "totalBases",
+        "displayValue": "18.000"
+       },
+       {
+        "name": "pitchCount",
+        "displayValue": "162"
+       },
+       {
+        "name": "strikes",
+        "displayValue": "101"
+       },
+       {
+        "name": "strikePitchRatio",
+        "displayValue": "0.6"
+       },
+       {
+        "name": "WARBR",
+        "displayValue": "0.0"
+       }
+      ]
+     },
+     {
+      "name": "fielding",
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "displayValue": "1"
+       },
+       {
+        "name": "teamGamesPlayed",
+        "displayValue": "1"
+       },
+       {
+        "name": "doublePlays",
+        "displayValue": "3"
+       },
+       {
+        "name": "opportunities",
+        "displayValue": "0"
+       },
+       {
+        "name": "errors",
+        "displayValue": "1"
+       },
+       {
+        "name": "passedBalls",
+        "displayValue": "0"
+       },
+       {
+        "name": "assists",
+        "displayValue": "7"
+       },
+       {
+        "name": "outfieldAssists",
+        "displayValue": "1"
+       },
+       {
+        "name": "pickoffs",
+        "displayValue": "0"
+       },
+       {
+        "name": "putouts",
+        "displayValue": "27"
+       },
+       {
+        "name": "outsOnField",
+        "displayValue": "27"
+       },
+       {
+        "name": "triplePlays",
+        "displayValue": "0"
+       },
+       {
+        "name": "ballsInZone",
+        "displayValue": "0"
+       },
+       {
+        "name": "extraBases",
+        "displayValue": "0"
+       },
+       {
+        "name": "outsMade",
+        "displayValue": "0"
+       },
+       {
+        "name": "hits",
+        "displayValue": "0"
+       },
+       {
+        "name": "totalBases",
+        "displayValue": "0"
+       },
+       {
+        "name": "gamesStarted",
+        "displayValue": "0"
+       },
+       {
+        "name": "catcherThirdInningsPlayed",
+        "displayValue": "27.0"
+       },
+       {
+        "name": "catcherCaughtStealing",
+        "displayValue": "1"
+       },
+       {
+        "name": "catcherStolenBasesAllowed",
+        "displayValue": "2"
+       },
+       {
+        "name": "catcherEarnedRuns",
+        "displayValue": "0"
+       },
+       {
+        "name": "isQualified",
+        "displayValue": "1"
+       },
+       {
+        "name": "isQualifiedCatcher",
+        "displayValue": "1"
+       },
+       {
+        "name": "isQualifiedPitcher",
+        "displayValue": "1"
+       },
+       {
+        "name": "successfulChances",
+        "displayValue": "0"
+       },
+       {
+        "name": "totalChances",
+        "displayValue": "0"
+       },
+       {
+        "name": "fullInningsPlayed",
+        "displayValue": "0"
+       },
+       {
+        "name": "partInningsPlayed",
+        "displayValue": "0"
+       },
+       {
+        "name": "fieldingPct",
+        "displayValue": "0.000"
+       },
+       {
+        "name": "rangeFactor",
+        "displayValue": "0.0"
+       },
+       {
+        "name": "zoneRating",
+        "displayValue": "0.0"
+       },
+       {
+        "name": "catcherCaughtStealingPct",
+        "displayValue": "0.000"
+       },
+       {
+        "name": "catcherERA",
+        "displayValue": "0.0"
+       },
+       {
+        "name": "defWARBR",
+        "displayValue": "0.0"
+       }
+      ]
+     },
+     {
+      "name": "records",
+      "stats": []
+     }
+    ],
+    "homeAway": "home"
+   }
+  ],
+  "players": [
+   {
+    "team": {
+     "id": "9",
+     "abbreviation": "MIN"
+    },
+    "statistics": [
+     {
+      "type": "batting",
+      "labels": [
+       "H-AB",
+       "AB",
+       "R",
+       "H",
+       "RBI",
+       "HR",
+       "BB",
+       "K",
+       "#P",
+       "AVG",
+       "OBP",
+       "SLG"
+      ],
+      "totals": [
+       "8-31",
+       "31",
+       "5",
+       "8",
+       "4",
+       "3",
+       "3",
+       "12",
+       "162",
+       "",
+       "",
+       ""
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "4297998",
+         "displayName": "Austin Martin",
+         "shortName": "A. Martin"
+        },
+        "starter": true,
+        "batOrder": 1,
+        "position": {
+         "abbreviation": "LF"
+        },
+        "stats": [
+         "0-3",
+         "3",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "2",
+         "18",
+         ".273",
+         ".500",
+         ".273"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "41205",
+         "displayName": "Trevor Larnach",
+         "shortName": "T. Larnach"
+        },
+        "starter": false,
+        "batOrder": 1,
+        "position": {
+         "abbreviation": "PH"
+        },
+        "stats": [
+         "0-0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "1",
+         "0",
+         "2",
+         ".333",
+         ".500",
+         ".500"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "41802",
+         "displayName": "James Outman",
+         "shortName": "J. Outman"
+        },
+        "starter": false,
+        "batOrder": 1,
+        "position": {
+         "abbreviation": "LF"
+        },
+        "stats": [
+         "0-0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         ".000",
+         ".200",
+         ".000"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "pitching",
+      "labels": [
+       "IP",
+       "H",
+       "R",
+       "ER",
+       "BB",
+       "K",
+       "HR",
+       "PC-ST",
+       "ERA",
+       "PC"
+      ],
+      "totals": [
+       "9.0",
+       "7",
+       "1",
+       "1",
+       "2",
+       "6",
+       "0",
+       "143-95",
+       "",
+       "143"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "42480",
+         "displayName": "Taj Bradley",
+         "shortName": "T. Bradley"
+        },
+        "starter": true,
+        "batOrder": 0,
+        "position": {
+         "abbreviation": "P"
+        },
+        "stats": [
+         "6.0",
+         "5",
+         "0",
+         "0",
+         "1",
+         "3",
+         "0",
+         "100-65",
+         "0.87",
+         "100"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4348166",
+         "displayName": "Kody Funderburk",
+         "shortName": "K. Funderburk"
+        },
+        "starter": false,
+        "batOrder": 0,
+        "position": {
+         "abbreviation": "P"
+        },
+        "stats": [
+         "1.0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "1",
+         "0",
+         "15-10",
+         "4.91",
+         "15"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "3983841",
+         "displayName": "Cole Sands",
+         "shortName": "C. Sands"
+        },
+        "starter": false,
+        "batOrder": 0,
+        "position": {
+         "abbreviation": "P"
+        },
+        "stats": [
+         "0.2",
+         "2",
+         "1",
+         "1",
+         "0",
+         "0",
+         "0",
+         "11-9",
+         "5.40",
+         "11"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "team": {
+     "id": "7",
+     "abbreviation": "KC"
+    },
+    "statistics": [
+     {
+      "type": "batting",
+      "labels": [
+       "H-AB",
+       "AB",
+       "R",
+       "H",
+       "RBI",
+       "HR",
+       "BB",
+       "K",
+       "#P",
+       "AVG",
+       "OBP",
+       "SLG"
+      ],
+      "totals": [
+       "7-33",
+       "33",
+       "1",
+       "7",
+       "1",
+       "0",
+       "2",
+       "6",
+       "143",
+       "",
+       "",
+       ""
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "4905884",
+         "displayName": "Maikel Garcia",
+         "shortName": "M. Garcia"
+        },
+        "starter": true,
+        "batOrder": 1,
+        "position": {
+         "abbreviation": "3B"
+        },
+        "stats": [
+         "1-3",
+         "3",
+         "1",
+         "1",
+         "0",
+         "0",
+         "1",
+         "0",
+         "20",
+         ".316",
+         ".440",
+         ".368"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "42403",
+         "displayName": "Bobby Witt Jr.",
+         "shortName": "B. Witt Jr."
+        },
+        "starter": true,
+        "batOrder": 2,
+        "position": {
+         "abbreviation": "SS"
+        },
+        "stats": [
+         "1-4",
+         "4",
+         "0",
+         "1",
+         "0",
+         "0",
+         "0",
+         "2",
+         "20",
+         ".273",
+         ".292",
+         ".273"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4109109",
+         "displayName": "Vinnie Pasquantino",
+         "shortName": "V. Pasquantino"
+        },
+        "starter": true,
+        "batOrder": 3,
+        "position": {
+         "abbreviation": "1B"
+        },
+        "stats": [
+         "1-3",
+         "3",
+         "0",
+         "1",
+         "1",
+         "0",
+         "0",
+         "0",
+         "15",
+         ".200",
+         ".320",
+         ".250"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "pitching",
+      "labels": [
+       "IP",
+       "H",
+       "R",
+       "ER",
+       "BB",
+       "K",
+       "HR",
+       "PC-ST",
+       "ERA",
+       "PC"
+      ],
+      "totals": [
+       "9.0",
+       "8",
+       "5",
+       "4",
+       "3",
+       "12",
+       "3",
+       "162-101",
+       "",
+       "162"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "41054",
+         "displayName": "Cole Ragans",
+         "shortName": "C. Ragans"
+        },
+        "starter": true,
+        "batOrder": 0,
+        "position": {
+         "abbreviation": "P"
+        },
+        "stats": [
+         "6.0",
+         "4",
+         "1",
+         "0",
+         "1",
+         "8",
+         "0",
+         "89-59",
+         "3.60",
+         "89"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "34862",
+         "displayName": "Matt Strahm",
+         "shortName": "M. Strahm"
+        },
+        "starter": false,
+        "batOrder": 0,
+        "position": {
+         "abbreviation": "P"
+        },
+        "stats": [
+         "1.0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "2",
+         "0",
+         "19-12",
+         "0.00",
+         "19"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "39949",
+         "displayName": "John Schreiber",
+         "shortName": "J. Schreiber"
+        },
+        "starter": false,
+        "batOrder": 0,
+        "position": {
+         "abbreviation": "P"
+        },
+        "stats": [
+         "1.0",
+         "1",
+         "1",
+         "1",
+         "2",
+         "1",
+         "0",
+         "27-13",
+         "6.00",
+         "27"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "header": {
+  "id": "401814779",
+  "competitions": [
+   {
+    "status": {
+     "type": {
+      "id": "3",
+      "name": "STATUS_FINAL",
+      "state": "post",
+      "completed": true,
+      "description": "Final",
+      "detail": "Final",
+      "shortDetail": "Final"
+     }
+    }
+   }
+  ]
+ },
+ "plays": [
+  {
+   "id": "4018147790000000059",
+   "type": {
+    "id": "59",
+    "text": "Start Inning",
+    "type": "start-inning"
+   },
+   "text": "Top of the 1st inning",
+   "awayScore": 0,
+   "homeScore": 0,
+   "period": {
+    "type": "Top",
+    "number": 1,
+    "displayValue": "1st Inning"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "9"
+   },
+   "atBatId": "4018147790001"
+  },
+  {
+   "id": "4018147790001010001",
+   "type": {
+    "id": "1",
+    "text": "Start Batter/Pitcher",
+    "alternativeText": "Now at bat",
+    "type": "start-batterpitcher"
+   },
+   "text": "Cole Ragans pitches to Austin Martin",
+   "awayScore": 0,
+   "homeScore": 0,
+   "period": {
+    "type": "Top",
+    "number": 1,
+    "displayValue": "1st Inning"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "9"
+   },
+   "atBatId": "4018147790001"
+  },
+  {
+   "id": "4018147790204040252",
+   "type": {
+    "id": "52",
+    "text": "Stolen Base",
+    "abbreviation": "SB",
+    "alternativeText": "Stolen Base",
+    "type": "stolen-base"
+   },
+   "text": "Clemens scored on pickoff error by catcher Perez.",
+   "awayScore": 1,
+   "homeScore": 0,
+   "period": {
+    "type": "Top",
+    "number": 2,
+    "displayValue": "2nd Inning"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "9"
+   },
+   "atBatId": "4018147790204"
+  },
+  {
+   "id": "4018147790204040349",
+   "type": {
+    "id": "49",
+    "text": "Pick Off",
+    "abbreviation": "PO",
+    "alternativeText": "Pick Off, Runner Out",
+    "type": "pick-off"
+   },
+   "text": "Clemens scored on pickoff error by catcher Perez.",
+   "awayScore": 1,
+   "homeScore": 0,
+   "period": {
+    "type": "Top",
+    "number": 2,
+    "displayValue": "2nd Inning"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "9"
+   },
+   "atBatId": "4018147790204"
+  },
+  {
+   "id": "4018147790204040398",
+   "type": {
+    "id": "57",
+    "text": "Play Result",
+    "type": "play-result"
+   },
+   "text": "Kody Clemens steals (2) 3rd base. Clemens scored on throwing error by catcher Perez.",
+   "awayScore": 1,
+   "homeScore": 0,
+   "period": {
+    "type": "Top",
+    "number": 2,
+    "displayValue": "2nd Inning"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "9"
+   },
+   "atBatId": "4018147790204"
+  },
+  {
+   "id": "4018147791405990057",
+   "type": {
+    "id": "57",
+    "text": "Play Result",
+    "type": "play-result"
+   },
+   "text": "Buxton hit sacrifice fly to center, Bell scored, Lewis to third.",
+   "awayScore": 2,
+   "homeScore": 0,
+   "period": {
+    "type": "Top",
+    "number": 8,
+    "displayValue": "8th Inning"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "9"
+   },
+   "atBatId": "4018147791405"
+  },
+  {
+   "id": "4018147791503990057",
+   "type": {
+    "id": "57",
+    "text": "Play Result",
+    "type": "play-result"
+   },
+   "text": "Pasquantino hit sacrifice fly to right, Garcia scored.",
+   "awayScore": 2,
+   "homeScore": 1,
+   "period": {
+    "type": "Bottom",
+    "number": 8,
+    "displayValue": "8th Inning"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "7"
+   },
+   "atBatId": "4018147791503"
+  },
+  {
+   "id": "4018147791601990057",
+   "type": {
+    "id": "57",
+    "text": "Play Result",
+    "type": "play-result"
+   },
+   "text": "Wallner homered to left center (405 feet).",
+   "awayScore": 3,
+   "homeScore": 1,
+   "period": {
+    "type": "Top",
+    "number": 9,
+    "displayValue": "9th Inning"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "9"
+   },
+   "atBatId": "4018147791601"
+  },
+  {
+   "id": "4018147791603990057",
+   "type": {
+    "id": "57",
+    "text": "Play Result",
+    "type": "play-result"
+   },
+   "text": "Clemens homered to left (391 feet).",
+   "awayScore": 4,
+   "homeScore": 1,
+   "period": {
+    "type": "Top",
+    "number": 9,
+    "displayValue": "9th Inning"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "9"
+   },
+   "atBatId": "4018147791603"
+  },
+  {
+   "id": "4018147791604990057",
+   "type": {
+    "id": "57",
+    "text": "Play Result",
+    "type": "play-result"
+   },
+   "text": "Bell homered to right (393 feet).",
+   "awayScore": 5,
+   "homeScore": 1,
+   "period": {
+    "type": "Top",
+    "number": 9,
+    "displayValue": "9th Inning"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "9"
+   },
+   "atBatId": "4018147791604"
+  }
+ ]
+}

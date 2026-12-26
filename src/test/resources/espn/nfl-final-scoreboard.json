@@ -1,0 +1,126 @@
+{
+ "events": [
+  {
+   "id": "401873141",
+   "date": "2026-12-25T18:00Z",
+   "name": "Green Bay Packers at Chicago Bears",
+   "season": {
+    "year": 2026,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "week": {
+    "number": 16
+   },
+   "competitions": [
+    {
+     "id": "401873141",
+     "venue": {
+      "fullName": "Soldier Field",
+      "address": {
+       "city": "Chicago",
+       "state": "IL",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "3",
+       "homeAway": "home",
+       "winner": true,
+       "team": {
+        "id": "3",
+        "location": "Chicago",
+        "abbreviation": "CHI",
+        "displayName": "Chicago Bears",
+        "color": "0b1c3a",
+        "alternateColor": "e64100",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/chi.png"
+       },
+       "score": "21",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "12-3"
+        },
+        {
+         "name": "Home",
+         "type": "home",
+         "summary": "7-1"
+        },
+        {
+         "name": "Road",
+         "type": "road",
+         "summary": "5-2"
+        }
+       ]
+      },
+      {
+       "id": "9",
+       "homeAway": "away",
+       "winner": false,
+       "team": {
+        "id": "9",
+        "location": "Green Bay",
+        "abbreviation": "GB",
+        "displayName": "Green Bay Packers",
+        "color": "204e32",
+        "alternateColor": "ffb612",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/gb.png"
+       },
+       "score": "19",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "8-7"
+        },
+        {
+         "name": "Home",
+         "type": "home",
+         "summary": "4-3"
+        },
+        {
+         "name": "Road",
+         "type": "road",
+         "summary": "4-4"
+        }
+       ]
+      }
+     ],
+     "notes": [],
+     "status": {
+      "clock": 0.0,
+      "displayClock": "0:00",
+      "period": 4,
+      "type": {
+       "id": "3",
+       "name": "STATUS_FINAL",
+       "state": "post",
+       "completed": true,
+       "description": "Final",
+       "detail": "Final",
+       "shortDetail": "Final"
+      }
+     },
+     "startDate": "2026-12-25T18:00Z",
+     "broadcast": "Netflix"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://www.espn.com/nfl/game/_/gameId/401873141/packers-bears"
+    }
+   ]
+  }
+ ]
+}
