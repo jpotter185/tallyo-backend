@@ -7,6 +7,7 @@ import com.tallyo.tallyo_backend.dto.PlayerStatLineResponse;
 import com.tallyo.tallyo_backend.dto.ScoringPlayResponse;
 import com.tallyo.tallyo_backend.dto.StatLeaderResponse;
 import com.tallyo.tallyo_backend.entity.Game;
+import com.tallyo.tallyo_backend.entity.GameLeader;
 import com.tallyo.tallyo_backend.entity.GamePlayer;
 import com.tallyo.tallyo_backend.entity.ScoringPlay;
 import com.tallyo.tallyo_backend.enums.League;
@@ -116,6 +117,10 @@ public class GameServiceImpl implements GameService {
         List<StatLeaderResponse> leaders = game.getLeaders() == null
                 ? List.of()
                 : game.getLeaders().values().stream()
+                .sorted(Comparator.comparing((GameLeader leader) -> leader.getKey().getStatName(),
+                                StatDisplayOrder.LEADER_ORDER)
+                        .thenComparing(leader -> leader.getKey().getTeamId(),
+                                Comparator.nullsLast(Comparator.naturalOrder())))
                 .map(leader -> StatLeaderResponse.builder()
                         .name(leader.getKey().getStatName())
                         .displayName(leader.getDisplayName())
@@ -186,8 +191,8 @@ public class GameServiceImpl implements GameService {
                             .toList())
                     .build());
         }));
-        // Deterministic order: batting before pitching, then by team id.
-        result.sort(Comparator.comparing(PlayerStatGroupResponse::getCategory)
+        // Passing, rushing and receiving first (batting before pitching), then by team id.
+        result.sort(Comparator.comparing(PlayerStatGroupResponse::getCategory, StatDisplayOrder.PLAYER_CATEGORY_ORDER)
                 .thenComparing(PlayerStatGroupResponse::getTeamId));
         return result;
     }
