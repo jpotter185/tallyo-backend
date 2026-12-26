@@ -24,6 +24,9 @@ public class EspnGameMapper {
     private static final Set<String> PLAYED_TO_THE_END_STATUSES = Set.of(
             "STATUS_FINAL", "STATUS_FULL_TIME", "STATUS_FINAL_AET", "STATUS_FINAL_PEN");
 
+    // What ESPN sends for a team outside the Top 25.
+    public static final int UNRANKED = 99;
+
     public Game toGame(Event event, League league) {
         Competition competition = first(event.getCompetitions());
         if (competition == null) {
@@ -66,6 +69,8 @@ public class EspnGameMapper {
                 .homeRecordAtTimeOfGame(homeTeam.getRecord())
                 .awayTeam(awayTeam)
                 .awayRecordAtTimeOfGame(awayTeam.getRecord())
+                .homeRank(getRank("home", competitors, league))
+                .awayRank(getRank("away", competitors, league))
                 .week(Optional.ofNullable(event.getWeek())
                         .map(Week::getNumber)
                         .orElse(0))
@@ -257,6 +262,20 @@ public class EspnGameMapper {
                 .findFirst()
                 .map(Competitor::getScore)
                 .orElse(null);
+    }
+
+    // Never null in a league with rankings, so null means the game was saved before they were read.
+    private Integer getRank(String homeAway, List<Competitor> competitors, League league) {
+        if (!league.hasRankings()) {
+            return null;
+        }
+        return competitors.stream()
+                .filter(Objects::nonNull)
+                .filter(c -> homeAway.equalsIgnoreCase(c.getHomeAway()))
+                .findFirst()
+                .map(Competitor::getCuratedRank)
+                .map(CuratedRank::getCurrent)
+                .orElse(UNRANKED);
     }
 
     private String getOverallRecord(Competitor competitor) {

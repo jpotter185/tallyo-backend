@@ -15,8 +15,10 @@ public class GameResponseMapper {
         return GameResponse.builder()
                 .id(String.valueOf(game.getId()))
                 .league(game.getLeague() != null ? game.getLeague().name().toLowerCase() : null)
-                .homeTeam(toTeamResponse(game.getHomeTeam(), game.getHomeScore(), game.getHomeRecordAtTimeOfGame()))
-                .awayTeam(toTeamResponse(game.getAwayTeam(), game.getAwayScore(), game.getAwayRecordAtTimeOfGame()))
+                .homeTeam(toTeamResponse(game.getHomeTeam(), game.getHomeScore(), game.getHomeRecordAtTimeOfGame(),
+                        game.getHomeRank()))
+                .awayTeam(toTeamResponse(game.getAwayTeam(), game.getAwayScore(), game.getAwayRecordAtTimeOfGame(),
+                        game.getAwayRank()))
                 .stadiumName(game.getStadiumName())
                 .location(game.getLocation())
                 .isoDate(game.getIsoDate() != null ? game.getIsoDate().toString() : null)
@@ -53,9 +55,9 @@ public class GameResponseMapper {
                 .build();
     }
 
-    // The Team row is shared by every game the team plays, so its score and
-    // record are whichever game was saved last. Take them from the game.
-    private TeamResponse toTeamResponse(Team team, String score, String record) {
+    // The Team row is shared by every game the team plays, so its score, record
+    // and ranking can't be from each one. Take them from the game.
+    private TeamResponse toTeamResponse(Team team, String score, String record, Integer rank) {
         if (team == null) {
             return null;
         }
@@ -76,7 +78,7 @@ public class GameResponseMapper {
                 .location(team.getLocation())
                 .record(record)
                 .seed(team.getSeed())
-                .ranking(team.getRanking())
+                .ranking(isTop25(rank) ? String.valueOf(rank) : null)
                 .wins(team.getWins())
                 .losses(team.getLosses())
                 .ties(team.getTies())
@@ -93,5 +95,9 @@ public class GameResponseMapper {
                 .winPercent(team.getWinPercent())
                 .score(score)
                 .build();
+    }
+
+    private static boolean isTop25(Integer rank) {
+        return rank != null && rank >= 1 && rank <= 25;
     }
 }

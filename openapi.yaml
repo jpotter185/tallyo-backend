@@ -83,6 +83,7 @@ components:
           type: string
         ranking:
           type: string
+          description: Place in the Top 25 in the week of the game (CFB only). Missing when unranked
         wins:
           type: string
         losses:

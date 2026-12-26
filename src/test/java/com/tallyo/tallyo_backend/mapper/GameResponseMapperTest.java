@@ -14,6 +14,21 @@ class GameResponseMapperTest {
     private final GameResponseMapper mapper = new GameResponseMapper();
 
     @Test
+    void onlyTop25TeamsHaveARanking() {
+        Team home = Team.builder().teamKey(new TeamKey(194, League.CFB)).build();
+        Team away = Team.builder().teamKey(new TeamKey(130, League.CFB)).build();
+
+        GameResponse ranked = mapper.toResponse(Game.builder().id(1).league(League.CFB)
+                .homeTeam(home).awayTeam(away).homeRank(25).awayRank(99).build());
+        GameResponse unread = mapper.toResponse(Game.builder().id(2).league(League.CFB)
+                .homeTeam(home).awayTeam(away).build());
+
+        assertThat(ranked.getHomeTeam().getRanking()).isEqualTo("25");
+        assertThat(ranked.getAwayTeam().getRanking()).isNull();
+        assertThat(unread.getHomeTeam().getRanking()).isNull();
+    }
+
+    @Test
     void teamScoreAndRecordComeFromEachGame() {
         // One shared team row, holding whichever game was saved last.
         Team shared = Team.builder().teamKey(new TeamKey(10, League.NFL))

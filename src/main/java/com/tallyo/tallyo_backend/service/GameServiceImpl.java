@@ -7,6 +7,7 @@ import com.tallyo.tallyo_backend.dto.PlayerStatLineResponse;
 import com.tallyo.tallyo_backend.dto.ScoringPlayResponse;
 import com.tallyo.tallyo_backend.dto.StatLeaderResponse;
 import com.tallyo.tallyo_backend.dto.UnconfirmedFinal;
+import com.tallyo.tallyo_backend.dto.UnreadRanking;
 import com.tallyo.tallyo_backend.entity.Game;
 import com.tallyo.tallyo_backend.entity.GameLeader;
 import com.tallyo.tallyo_backend.entity.GamePlayer;
@@ -16,6 +17,7 @@ import com.tallyo.tallyo_backend.entity.TeamKey;
 import com.tallyo.tallyo_backend.enums.League;
 import com.tallyo.tallyo_backend.exception.InvalidRequestException;
 import com.tallyo.tallyo_backend.exception.ResourceNotFoundException;
+import com.tallyo.tallyo_backend.mapper.EspnGameMapper;
 import com.tallyo.tallyo_backend.repository.GameRepository;
 import com.tallyo.tallyo_backend.repository.TeamRepository;
 import org.slf4j.Logger;
@@ -74,6 +76,9 @@ public class GameServiceImpl implements GameService {
     // first save as final, so its winner, score, records or stats can be wrong. Games
     // before that were still refreshed for a day after they ended.
     private static final Instant FINAL_CONFIRM_START = Instant.parse("2026-10-09T00:00:00Z");
+    // One request each. A college season is about 75 game days.
+    private static final int RANKING_FILL_MAX_DAYS = 100;
+    private static final int RANKING_FILL_MAX_FAILURES = 5;
     private static final ZoneId ESPN_SCOREBOARD_ZONE = ZoneId.of("America/New_York");
 
     private final GameRepository gameRepository;
@@ -434,6 +439,11 @@ public class GameServiceImpl implements GameService {
             }
         });
         try {
+            League.active().stream().filter(League::hasRankings).forEach(this::fillMissingRankings);
+        } catch (Exception e) {
+            logger.error("Filling in rankings failed: {}", e.getMessage());
+        }
+        try {
             confirmFinalGames();
         } catch (Exception e) {
             logger.error("Checking finished games failed: {}", e.getMessage());
@@ -482,6 +492,51 @@ public class GameServiceImpl implements GameService {
             }
         }
         logger.info("Re-fetched unfinished games: {} of {} now final", repaired, stuck.size());
+    }
+
+    // Reads the rankings of games that were saved before rankings were, newest first and at
+    // most RANKING_FILL_MAX_DAYS days per refresh, so older seasons fill in over several days.
+    // ESPN's scoreboard keeps the ranking each team had that week. Only the two rank columns
+    // are written: saving the game itself without its summary would delete its stats.
+    private void fillMissingRankings(League league) {
+        Map<LocalDate, Set<Integer>> idsByDay = gameRepository.findGamesWithoutRankings(league, clock.instant())
+                .stream()
+                .collect(Collectors.groupingBy(
+                        game -> game.isoDate().atZone(ESPN_SCOREBOARD_ZONE).toLocalDate(),
+                        LinkedHashMap::new, Collectors.mapping(UnreadRanking::id, Collectors.toCollection(HashSet::new))));
+        if (idsByDay.isEmpty()) {
+            return;
+        }
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd");
+        int filled = 0;
+        int failuresInARow = 0;
+        for (LocalDate date : idsByDay.keySet().stream().limit(RANKING_FILL_MAX_DAYS).toList()) {
+            if (failuresInARow >= RANKING_FILL_MAX_FAILURES) {
+                logger.warn("Stopped filling in rankings after {} failed days in a row", failuresInARow);
+                break;
+            }
+            String day = date.format(formatter);
+            try {
+                Set<Integer> missing = idsByDay.get(date);
+                List<Game> fetched = espnService.fetchGames(league, day, day, false);
+                for (Game game : fetched) {
+                    if (missing.remove(game.getId())) {
+                        filled += gameRepository.updateRankings(game.getId(), game.getHomeRank(), game.getAwayRank());
+                    }
+                }
+                // ESPN no longer lists these, so don't ask for their day again every time.
+                if (!fetched.isEmpty()) {
+                    missing.forEach(id -> gameRepository.updateRankings(
+                            id, EspnGameMapper.UNRANKED, EspnGameMapper.UNRANKED));
+                }
+                failuresInARow = 0;
+            } catch (Exception e) {
+                failuresInARow++;
+                logger.error("Could not fill in {} rankings for {}: {}", league, day, e.getMessage());
+            }
+        }
+        logger.info("Filled in rankings for {} {} games; {} days had games without them",
+                filled, league, idsByDay.size());
     }
 
     // Re-reads each finished game from ESPN once, some hours after it ended, so a result
