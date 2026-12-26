@@ -6,7 +6,13 @@ Spring Boot API for the Tallyo sports dashboard. It ingests ESPN data into Postg
 - Compile: `./mvnw -q -DskipTests compile`
 - Test: `./mvnw test` (needs no database or network)
 - Run locally: `./mvnw spring-boot:run` with `API_KEY` and `SPRING_DATASOURCE_USERNAME` set; the URL defaults to a local Postgres on 5432. Every API request needs an `x-api-key` header.
-- To check a change end to end against a throwaway Postgres, use the `verify` skill. New features and changes follow the `feature` skill, and ideas live as GitHub issues labeled `feature`.
+- New features and changes follow the `feature` skill, and ideas live as GitHub issues labeled `feature`.
+
+## Before calling it done
+- Run `bash scripts/check.sh` before calling work done, and show the command and its output rather than only saying it passed. It runs every check that has to pass before a PR and ends with a list of what failed. It's the same openapi parse, compile and tests as `openapi-check.yml`.
+- For behavior changes, also use the `verify` skill to run the app against a throwaway Postgres and show the endpoint output.
+- Before opening a PR, have a fresh subagent review the diff against `REVIEW.md` (for example with `/code-review`). Fix the findings that hold up, list the rest in the PR with the reason, and stop after one round.
+- Cloud sessions also run the script through a Stop hook (`.claude/hooks/on-stop.sh`), and deny rules keep the script, hooks and settings from being edited. Project threads don't load `.claude/settings.json`, so run the script yourself there.
 
 ## Rules that need judgment
 - `openapi.yaml` is written by hand and the frontend's types are generated from it, so any change to an endpoint's params or response shape updates `openapi.yaml` in the same change. CI only checks that it parses; nothing diffs it against the code.
