@@ -3,6 +3,7 @@ package com.tallyo.tallyo_backend.repository;
 import com.tallyo.tallyo_backend.dto.CurrentContext;
 import com.tallyo.tallyo_backend.dto.UnconfirmedFinal;
 import com.tallyo.tallyo_backend.dto.UnreadRanking;
+import com.tallyo.tallyo_backend.dto.UnreadStatTotals;
 import com.tallyo.tallyo_backend.entity.Game;
 import com.tallyo.tallyo_backend.enums.League;
 import org.springframework.data.domain.Page;
@@ -181,6 +182,35 @@ public interface GameRepository extends JpaRepository<Game, Long> {
     int updateRankings(@Param("id") int id,
                        @Param("homeRank") Integer homeRank,
                        @Param("awayRank") Integer awayRank);
+
+    // Finished games with a player table whose team total was never read, newest first.
+    @Query("SELECT new com.tallyo.tallyo_backend.dto.UnreadStatTotals(g.id, g.league) " +
+            "FROM Game g WHERE g.finalGame = true " +
+            "AND EXISTS (SELECT p.key.playerId FROM GamePlayer p WHERE p.key.gameId = g.id " +
+            "AND p.displayOrder = 0 AND p.statTotals IS NULL) " +
+            "ORDER BY g.isoDate DESC")
+    List<UnreadStatTotals> findFinalsWithoutStatTotals();
+
+    // Only where the stored columns are the ones the totals were read with, so a total
+    // never lands under the wrong label, and never over one the live job saved meanwhile.
+    @Modifying
+    @Transactional
+    @Query("UPDATE GamePlayer p SET p.statTotals = :totals " +
+            "WHERE p.key.gameId = :gameId AND p.key.teamId = :teamId AND p.key.category = :category " +
+            "AND p.displayOrder = 0 AND p.statLabels = :labels AND p.statTotals IS NULL")
+    int updateStatTotals(@Param("gameId") int gameId,
+                         @Param("teamId") Integer teamId,
+                         @Param("category") String category,
+                         @Param("labels") String labels,
+                         @Param("totals") String totals);
+
+    // Marks the tables of a game that ESPN gave no usable total for, so they aren't asked
+    // for again.
+    @Modifying
+    @Transactional
+    @Query("UPDATE GamePlayer p SET p.statTotals = '' " +
+            "WHERE p.key.gameId = :gameId AND p.displayOrder = 0 AND p.statTotals IS NULL")
+    int markStatTotalsRead(@Param("gameId") int gameId);
 
     @Query(value = "SELECT DISTINCT iso_date " +
             "FROM games " +

@@ -36,4 +36,10 @@ public class GamePlayer {
     private String statLabels;
     @Column(columnDefinition = "text")
     private String statValues;
+    // ESPN's own total for the team, joined like the values. Only on the table's first row
+    // (displayOrder 0), so a live game doesn't rewrite every row whenever a total moves.
+    // Empty when ESPN sends none. Null there means the row was saved before this column
+    // existed, and the daily refresh fills it in.
+    @Column(columnDefinition = "text")
+    private String statTotals;
 }

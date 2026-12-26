@@ -102,12 +102,44 @@ class EspnServiceTest {
             assertThat(player.getPlayerShortName()).isEqualTo("T. Passer");
             assertThat(player.getStatLabels()).isEqualTo("C/ATT|YDS|AVG|TD|INT|QBR");
             assertThat(player.getStatValues()).isEqualTo("18/22|249|11.3|1|1|71.4");
+            assertThat(player.getStatTotals()).isEqualTo("18/23|249|10.8|1|1|--");
             assertThat(player.getDisplayOrder()).isZero();
             assertThat(player.getStarter()).isNull();
         });
+        // The totals are on a table's first row only.
+        assertThat(game.getPlayers().get(new GamePlayerKey(7, 194, "-194", "passing")).getStatTotals()).isNull();
+        // ESPN sent this table without totals.
+        assertThat(game.getPlayers().get(new GamePlayerKey(7, 130, "202", "rushing")).getStatTotals()).isEmpty();
         // ESPN's college tables put plays with no player on a "Team" line with a negative id.
         assertThat(game.getPlayers().get(new GamePlayerKey(7, 194, "-194", "passing")).getPlayerShortName())
                 .isEqualToIgnoringWhitespace("Team");
+    }
+
+    @Test
+    void totalsThatDoNotLineUpWithTheLabelsAreLeftOut() {
+        for (String totals : List.of("[]", "[\"17\"]", "[\"\", \"\"]")) {
+            when(restTemplate.getForObject(endsWith("/football/nfl/summary?event=7"), eq(EspnBoxscoreResponse.class)))
+                    .thenReturn(new JsonMapper().readValue("""
+                            {"boxscore": {"players": [{"team": {"id": "21"}, "statistics": [
+                              {"name": "rushing", "labels": ["CAR", "YDS"], "totals": %s, "athletes": [
+                                {"athlete": {"id": "202", "displayName": "Test Rusher"}, "stats": ["17", "120"]}]}]}]}}
+                            """.formatted(totals), EspnBoxscoreResponse.class));
+
+            assertThat(espnService.fetchPlayers(7, League.NFL)).singleElement()
+                    .satisfies(player -> assertThat(player.getStatTotals()).as(totals).isEmpty());
+        }
+    }
+
+    @Test
+    void failedSummaryIsToldApartFromOneWithoutTables() {
+        when(restTemplate.getForObject(endsWith("/football/nfl/summary?event=7"), eq(EspnBoxscoreResponse.class)))
+                .thenThrow(new ResourceAccessException("timeout"));
+
+        assertThat(espnService.fetchPlayers(7, League.NFL)).isNull();
+
+        when(restTemplate.getForObject(endsWith("/football/college-football/summary?event=7"),
+                eq(EspnBoxscoreResponse.class))).thenReturn(new EspnBoxscoreResponse());
+        assertThat(espnService.fetchPlayers(7, League.CFB)).isEmpty();
     }
 
     @Test
@@ -143,8 +175,9 @@ class EspnServiceTest {
                                      "displayName": "Test Passer"},
                          "stats": ["18/22", "249", "11.3", "1", "1", "71.4"]},
                         {"athlete": {"id": "-194", "firstName": "", "lastName": "Team", "displayName": " Team"},
-                         "stats": ["0/1", "0", "0.0", "0", "0", "--"]}]},
-                      {"name": "interceptions", "labels": ["INT", "YDS", "TD"], "athletes": []}]},
+                         "stats": ["0/1", "0", "0.0", "0", "0", "--"]}],
+                       "totals": ["18/23", "249", "10.8", "1", "1", "--"]},
+                      {"name": "interceptions", "labels": ["INT", "YDS", "TD"], "athletes": [], "totals": []}]},
                     {"team": {"id": "130"}, "statistics": [
                       {"name": "rushing", "labels": ["CAR", "YDS", "AVG", "TD", "LONG"], "athletes": [
                         {"athlete": {"id": "202", "firstName": "Test", "lastName": "Rusher",

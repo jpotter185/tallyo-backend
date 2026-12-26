@@ -3,6 +3,7 @@ package com.tallyo.tallyo_backend.service;
 import com.tallyo.tallyo_backend.config.EspnApiProperties;
 import com.tallyo.tallyo_backend.entity.Game;
 import com.tallyo.tallyo_backend.entity.GameLeader;
+import com.tallyo.tallyo_backend.entity.GamePlayer;
 import com.tallyo.tallyo_backend.entity.GameStat;
 import com.tallyo.tallyo_backend.enums.League;
 import com.tallyo.tallyo_backend.mapper.EspnBoxScoreMapper;
@@ -172,6 +173,13 @@ public class EspnService {
             return List.of();
         }
         return espnSummaryDetailsMapper.toLeaders(summary, game.getId());
+    }
+
+    // A game's player tables (one request), each with ESPN's team total on its first row.
+    // Null when the request failed, empty when the summary has no tables.
+    public List<GamePlayer> fetchPlayers(int gameId, League league) {
+        EspnBoxscoreResponse summary = fetchSummaryForGame(gameId, league);
+        return summary != null ? espnSummaryDetailsMapper.toPlayers(summary, gameId) : null;
     }
 
     public List<GameStat> fetchStatsForGame(int gameId, League league) {

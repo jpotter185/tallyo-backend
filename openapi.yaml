@@ -448,6 +448,14 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/PlayerStatLine'
+        totals:
+          type: array
+          description: >-
+            ESPN's own total for the team, one value per label (a column with no total
+            is an empty string or "--"). Left out when ESPN gives none, before a game
+            starts, and on older games until their totals have been read.
+          items:
+            type: string
     GameDetails:
       type: object
       required: [gameId, leaders, seasonLeaders, scoringPlays, players]

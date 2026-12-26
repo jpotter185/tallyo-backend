@@ -94,6 +94,7 @@ public class EspnSummaryDetailsMapper {
                 if (category == null || labels == null) {
                     continue;
                 }
+                String totals = teamTotals(statGroup);
                 int displayOrder = 0;
                 for (JsonNode athleteEntry : statGroup.path("athletes")) {
                     String playerId = textOrNull(athleteEntry.path("athlete").path("id"));
@@ -111,6 +112,7 @@ public class EspnSummaryDetailsMapper {
                             // Football athletes carry no starter flag; null (not false) keeps
                             // the frontend from rendering every row as a bench player.
                             .starter(athleteEntry.has("starter") ? athleteEntry.path("starter").asBoolean() : null)
+                            .statTotals(displayOrder == 0 ? totals : null)
                             .displayOrder(displayOrder++)
                             .statLabels(labels)
                             .statValues(stats)
@@ -119,6 +121,19 @@ public class EspnSummaryDetailsMapper {
             }
         }
         return result;
+    }
+
+    // ESPN's total for the team, kept as sent because how it adds up differs by league (NFL
+    // passing yards are net of sacks, college's aren't). Empty when there is none, or when it
+    // doesn't line up with the labels.
+    private String teamTotals(JsonNode statGroup) {
+        JsonNode totals = statGroup.path("totals");
+        String joined = joinValues(totals);
+        if (joined == null || joined.replace("|", "").isBlank()
+                || totals.size() != statGroup.path("labels").size()) {
+            return "";
+        }
+        return joined;
     }
 
     // Baseball/hockey athletes carry fullName/shortName; football only has

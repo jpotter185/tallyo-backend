@@ -21,6 +21,7 @@ import java.util.List;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.tuple;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -111,6 +112,30 @@ class GameDetailsOrderTest {
     }
 
     @Test
+    void tablesCarryEspnsTeamTotal() {
+        Game game = game("STATUS_FINAL");
+        game.addPlayers(List.of(
+                row("passing", "p1", 0, "264|2-15|--|"), row("passing", "p2", 1, null),
+                // ESPN had none, and saved before totals were.
+                row("fumbles", "p1", 0, ""), row("kicking", "p1", 0, null)));
+
+        assertThat(service.getGameDetails(GAME_ID).getPlayers())
+                .extracting(PlayerStatGroupResponse::getCategory, PlayerStatGroupResponse::getTotals)
+                .containsExactlyInAnyOrder(
+                        tuple("passing", List.of("264", "2-15", "--", "")),
+                        tuple("fumbles", null),
+                        tuple("kicking", null));
+    }
+
+    @Test
+    void lineupBeforeAGameHasNoTeamTotal() {
+        game("STATUS_SCHEDULED").addPlayers(List.of(row("batting", "p1", 0, ".250|12")));
+
+        assertThat(service.getGameDetails(GAME_ID).getPlayers()).singleElement()
+                .satisfies(group -> assertThat(group.getTotals()).isNull());
+    }
+
+    @Test
     void battingStillComesBeforePitching() {
         Game game = new Game();
         game.setId(GAME_ID);
@@ -123,6 +148,16 @@ class GameDetailsOrderTest {
 
     private static GameLeader leader(int teamId, String statName) {
         return GameLeader.builder().key(new GameLeaderKey(GAME_ID, teamId, statName)).build();
+    }
+
+    private static GamePlayer row(String category, String playerId, int displayOrder, String totals) {
+        return GamePlayer.builder()
+                .key(new GamePlayerKey(GAME_ID, 21, playerId, category))
+                .displayOrder(displayOrder)
+                .statLabels("A")
+                .statValues("1")
+                .statTotals(totals)
+                .build();
     }
 
     private static GamePlayer player(int teamId, String category) {

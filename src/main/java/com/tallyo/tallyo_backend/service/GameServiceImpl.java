@@ -8,6 +8,7 @@ import com.tallyo.tallyo_backend.dto.ScoringPlayResponse;
 import com.tallyo.tallyo_backend.dto.StatLeaderResponse;
 import com.tallyo.tallyo_backend.dto.UnconfirmedFinal;
 import com.tallyo.tallyo_backend.dto.UnreadRanking;
+import com.tallyo.tallyo_backend.dto.UnreadStatTotals;
 import com.tallyo.tallyo_backend.entity.Game;
 import com.tallyo.tallyo_backend.entity.GameLeader;
 import com.tallyo.tallyo_backend.entity.GamePlayer;
@@ -79,6 +80,9 @@ public class GameServiceImpl implements GameService {
     // One request each. A college season is about 75 game days.
     private static final int RANKING_FILL_MAX_DAYS = 100;
     private static final int RANKING_FILL_MAX_FAILURES = 5;
+    // One request each, about four minutes a refresh.
+    private static final int TOTALS_FILL_MAX_GAMES = 500;
+    private static final int TOTALS_FILL_MAX_FAILURES = 10;
     private static final ZoneId ESPN_SCOREBOARD_ZONE = ZoneId.of("America/New_York");
 
     private final GameRepository gameRepository;
@@ -213,13 +217,14 @@ public class GameServiceImpl implements GameService {
                 .leaders(leaders)
                 .seasonLeaders(seasonLeaders)
                 .scoringPlays(scoringPlays)
-                .players(toPlayerStatGroups(game))
+                .players(toPlayerStatGroups(game, awaitingPlay))
                 .build();
     }
 
     // Regroups flat GamePlayer rows into one table per team+category, restoring
-    // ESPN's lineup order and hoisting the (per-group identical) labels.
-    private List<PlayerStatGroupResponse> toPlayerStatGroups(Game game) {
+    // ESPN's lineup order and hoisting the (per-group identical) labels. Before a game starts
+    // a table holds the lineup's season stats, which have no team total.
+    private List<PlayerStatGroupResponse> toPlayerStatGroups(Game game, boolean awaitingPlay) {
         if (game.getPlayers() == null || game.getPlayers().isEmpty()) {
             return List.of();
         }
@@ -233,6 +238,7 @@ public class GameServiceImpl implements GameService {
                     .sorted(Comparator.comparing(GamePlayer::getDisplayOrder,
                             Comparator.nullsLast(Comparator.naturalOrder())))
                     .toList();
+            String totals = awaitingPlay ? null : ordered.get(0).getStatTotals();
             result.add(PlayerStatGroupResponse.builder()
                     .teamId(teamId)
                     .category(category)
@@ -248,6 +254,7 @@ public class GameServiceImpl implements GameService {
                                     .stats(splitPipes(player.getStatValues()))
                                     .build())
                             .toList())
+                    .totals(totals == null || totals.isEmpty() ? null : splitPipes(totals))
                     .build());
         }));
         // Passing, rushing and receiving first (batting before pitching), then by team id.
@@ -448,6 +455,12 @@ public class GameServiceImpl implements GameService {
         } catch (Exception e) {
             logger.error("Checking finished games failed: {}", e.getMessage());
         }
+        // After the check above, which saves the totals of the games it re-reads.
+        try {
+            fillMissingStatTotals();
+        } catch (Exception e) {
+            logger.error("Filling in team totals failed: {}", e.getMessage());
+        }
         logger.info("Finished refreshing schedules in {}ms", System.currentTimeMillis() - startTime);
     }
 
@@ -537,6 +550,48 @@ public class GameServiceImpl implements GameService {
         }
         logger.info("Filled in rankings for {} {} games; {} days had games without them",
                 filled, league, idsByDay.size());
+    }
+
+    // Reads ESPN's team totals for the games that were saved before totals were, newest first
+    // and at most TOTALS_FILL_MAX_GAMES per refresh, so older seasons fill in over several
+    // days. Only the totals column is written, so nothing stored can be lost. A game whose
+    // summary fails or has no player tables is tried again on the next refresh.
+    private void fillMissingStatTotals() {
+        List<UnreadStatTotals> unread = gameRepository.findFinalsWithoutStatTotals().stream()
+                .filter(game -> game.league() != null && !game.league().isRetired())
+                .toList();
+        if (unread.isEmpty()) {
+            return;
+        }
+        int filled = 0;
+        int failuresInARow = 0;
+        for (UnreadStatTotals game : unread.stream().limit(TOTALS_FILL_MAX_GAMES).toList()) {
+            if (failuresInARow >= TOTALS_FILL_MAX_FAILURES) {
+                logger.warn("Stopped filling in team totals after {} failed games in a row", failuresInARow);
+                break;
+            }
+            try {
+                List<GamePlayer> players = espnService.fetchPlayers(game.id(), game.league());
+                if (players == null) {
+                    failuresInARow++;
+                    continue;
+                }
+                failuresInARow = 0;
+                if (players.isEmpty()) {
+                    continue;
+                }
+                players.stream()
+                        .filter(player -> player.getDisplayOrder() == 0)
+                        .forEach(row -> gameRepository.updateStatTotals(game.id(), row.getKey().getTeamId(),
+                                row.getKey().getCategory(), row.getStatLabels(), row.getStatTotals()));
+                gameRepository.markStatTotalsRead(game.id());
+                filled++;
+            } catch (Exception e) {
+                failuresInARow++;
+                logger.error("Could not fill in the team totals of game {}: {}", game.id(), e.getMessage());
+            }
+        }
+        logger.info("Filled in team totals for {} of {} games without them", filled, unread.size());
     }
 
     // Re-reads each finished game from ESPN once, some hours after it ended, so a result
