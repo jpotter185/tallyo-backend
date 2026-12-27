@@ -4,7 +4,8 @@ import com.tallyo.tallyo_backend.enums.League;
 import com.tallyo.tallyo_backend.exception.GlobalExceptionHandler;
 import com.tallyo.tallyo_backend.mapper.GameResponseMapper;
 import com.tallyo.tallyo_backend.service.CalendarService;
-import com.tallyo.tallyo_backend.service.GameServiceImpl;
+import com.tallyo.tallyo_backend.service.GameService;
+import com.tallyo.tallyo_backend.service.ScheduleRefreshService;
 import org.junit.jupiter.api.Test;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -24,9 +25,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 class GameControllerTest {
 
-    private final GameServiceImpl gameService = mock(GameServiceImpl.class);
+    private final GameService gameService = mock(GameService.class);
     private final MockMvc mvc = MockMvcBuilders
-            .standaloneSetup(new GameController(gameService, mock(CalendarService.class), new GameResponseMapper()))
+            .standaloneSetup(new GameController(gameService, mock(ScheduleRefreshService.class),
+                    mock(CalendarService.class), new GameResponseMapper()))
             .setControllerAdvice(new GlobalExceptionHandler())
             .build();
 

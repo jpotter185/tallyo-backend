@@ -12,11 +12,9 @@ import com.tallyo.tallyo_backend.entity.TeamSeasonLeader;
 import com.tallyo.tallyo_backend.entity.TeamSeasonLeaderKey;
 import com.tallyo.tallyo_backend.enums.GameState;
 import com.tallyo.tallyo_backend.enums.League;
+import com.tallyo.tallyo_backend.mapper.GameDetailsMapper;
 import com.tallyo.tallyo_backend.repository.GameRepository;
-import com.tallyo.tallyo_backend.repository.TeamRepository;
 import org.junit.jupiter.api.Test;
-import org.springframework.transaction.PlatformTransactionManager;
-import org.springframework.transaction.support.TransactionTemplate;
 
 import java.util.List;
 import java.util.Optional;
@@ -32,9 +30,8 @@ class GameDetailsOrderTest {
 
     private final GameRepository gameRepository = mock(GameRepository.class);
     private final SeasonLeaderService seasonLeaderService = mock(SeasonLeaderService.class);
-    private final GameServiceImpl service = new GameServiceImpl(gameRepository, mock(EspnService.class),
-            new TransactionTemplate(mock(PlatformTransactionManager.class)), mock(TeamRepository.class),
-            seasonLeaderService);
+    private final GameServiceImpl service = new GameServiceImpl(gameRepository, seasonLeaderService,
+            new GameDetailsMapper());
 
     @Test
     void leadersComeBackInStatOrderWhateverTheStoredOrder() {
