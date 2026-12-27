@@ -17,6 +17,7 @@ Spring Boot API for the Tallyo sports dashboard. It ingests ESPN data into Postg
 ## Rules that need judgment
 - `openapi.yaml` is written by hand and the frontend's types are generated from it, so any change to an endpoint's params or response shape updates `openapi.yaml` in the same change. `OpenApiContractTest` compares the two, but only names: field types and which fields are required are still yours to check.
 - Controllers return DTOs, never JPA entities.
+- Every error has the shape of `ApiError`, which the frontend shows. Throw `InvalidRequestException` for a bad request and `ResourceNotFoundException` for a missing one; `GlobalExceptionHandler` turns them into it.
 - Per-league behavior comes from the flags on the `League` enum, not hardcoded checks. `WORLD_CUP` is retired but kept so stored rows stay valid, so use `League.active()`, not `values()`.
 - Whether a game is scheduled, live, final, postponed or canceled comes from `Game.gameState`, not from ESPN's status names, which differ by sport. `GameState.from` reads those names (so does `EspnGameMapper`, to tell a game that was played out from a forfeit). `gameStatus` is there for the frontend and MCP clients.
 - Returned date context depends on the caller's `userTimeZone` (default `America/New_York`), so don't hardcode a timezone for it.

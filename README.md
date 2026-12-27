@@ -155,12 +155,19 @@ Supported leagues are defined in `League.java`.
 
 Current supported league IDs:
 
-- `world_cup`
 - `mls`
 - `nfl`
 - `cfb`
 - `nhl`
 - `mlb`
+
+To add a league:
+
+1. Add it to `League.java` with its sport, ESPN name and features, and to the league lists in `openapi.yaml`, `TallyoMcpTools` and the MCP instructions in `application.yml`.
+2. Check that its scoreboard and summary map correctly. Save a real response of each in `src/test/resources/espn` for `EspnResponsesTest`.
+3. Set its standings source in `application.yml`, if it has standings.
+4. Run the app and check `/games/context`, `/games/dates` and `/games/current` for it.
+5. Regenerate the frontend's types and add its settings there.
 
 ## Common Requests
 
@@ -241,7 +248,7 @@ When API behavior changes:
 1. Update backend code.
 2. Update `openapi.yaml`.
 3. Regenerate frontend API types in the Tallyo frontend repo.
-4. Deploy backend before relying on new frontend behavior.
+4. Deploy an addition to the backend first, and a removal to the frontend first.
 
 ## CORS
 
@@ -257,5 +264,4 @@ If the frontend deployment URL changes, update `SecurityConfig`.
 
 - Hibernate is configured with `ddl-auto: update`, which is convenient for the current deployment but should be handled carefully as the schema matures.
 - ESPN response models are local Java models under `model/espn`.
-- OpenAPI is maintained manually.
-- There are currently no committed tests under `src/test`.
+- OpenAPI is maintained manually. `OpenApiContractTest` checks its fields, endpoints and params against the code.
