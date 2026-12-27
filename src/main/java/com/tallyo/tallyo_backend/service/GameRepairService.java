@@ -18,7 +18,6 @@ import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -103,7 +102,6 @@ public class GameRepairService {
         }
         logger.info("Re-fetching {} started but unfinished games: {}",
                 stuck.size(), stuck.stream().map(Game::getId).toList());
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd");
         Map<League, Map<LocalDate, Set<Integer>>> byLeagueAndDay = stuck.stream()
                 .filter(game -> game.getLeague() != null && !game.getLeague().isRetired())
                 .collect(Collectors.groupingBy(Game::getLeague,
@@ -113,9 +111,9 @@ public class GameRepairService {
         for (Map.Entry<League, Map<LocalDate, Set<Integer>>> leagueEntry : byLeagueAndDay.entrySet()) {
             League league = leagueEntry.getKey();
             for (Map.Entry<LocalDate, Set<Integer>> dayEntry : leagueEntry.getValue().entrySet()) {
-                String day = dayEntry.getKey().format(formatter);
+                LocalDate day = dayEntry.getKey();
                 try {
-                    List<Game> refetched = espnService.fetchGames(league, day, day, false).stream()
+                    List<Game> refetched = espnService.fetchGames(league, day, day).stream()
                             .filter(game -> dayEntry.getValue().contains(game.getId()))
                             .toList();
                     gameWriter.withLock(() -> liveGameService.updateLiveGames(league, refetched));
@@ -142,18 +140,16 @@ public class GameRepairService {
         if (idsByDay.isEmpty()) {
             return;
         }
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd");
         int filled = 0;
         int failuresInARow = 0;
-        for (LocalDate date : idsByDay.keySet().stream().limit(RANKING_FILL_MAX_DAYS).toList()) {
+        for (LocalDate day : idsByDay.keySet().stream().limit(RANKING_FILL_MAX_DAYS).toList()) {
             if (failuresInARow >= RANKING_FILL_MAX_FAILURES) {
                 logger.warn("Stopped filling in rankings after {} failed days in a row", failuresInARow);
                 break;
             }
-            String day = date.format(formatter);
             try {
-                Set<Integer> missing = idsByDay.get(date);
-                List<Game> fetched = espnService.fetchGames(league, day, day, false);
+                Set<Integer> missing = idsByDay.get(day);
+                List<Game> fetched = espnService.fetchGames(league, day, day);
                 for (Game game : fetched) {
                     if (missing.remove(game.getId())) {
                         filled += gameRepository.updateRankings(game.getId(), game.getHomeRank(), game.getAwayRank());
@@ -233,7 +229,6 @@ public class GameRepairService {
             return;
         }
         logger.info("Checking the results of {} finished games", unconfirmed.size());
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd");
         Map<League, Map<LocalDate, Set<Integer>>> byLeagueAndDay = unconfirmed.stream()
                 .collect(Collectors.groupingBy(UnconfirmedFinal::league,
                         Collectors.groupingBy(game -> game.isoDate().atZone(ESPN_SCOREBOARD_ZONE).toLocalDate(),
@@ -247,9 +242,9 @@ public class GameRepairService {
                 if (failuresInARow >= FINAL_CONFIRM_MAX_FAILURES) {
                     break;
                 }
-                String day = dayEntry.getKey().format(formatter);
+                LocalDate day = dayEntry.getKey();
                 try {
-                    List<Game> refetched = espnService.fetchGames(league, day, day, false).stream()
+                    List<Game> refetched = espnService.fetchGames(league, day, day).stream()
                             .filter(game -> dayEntry.getValue().contains(game.getId()))
                             .filter(Game::isFinal)
                             .toList();
