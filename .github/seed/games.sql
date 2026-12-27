@@ -32,7 +32,7 @@ END $$;
 CREATE TEMP TABLE seed_teams (LIKE teams) ON COMMIT DROP;
 CREATE TEMP TABLE seed_games (LIKE games) ON COMMIT DROP;
 ALTER TABLE seed_games ADD starts interval NOT NULL, ADD ended interval;
-CREATE TEMP TABLE seed_game_odds (LIKE game_odds) ON COMMIT DROP;
+CREATE TEMP TABLE seed_spreads (game_id integer, spread_text text) ON COMMIT DROP;
 CREATE TEMP TABLE seed_game_stats (LIKE game_stats) ON COMMIT DROP;
 CREATE TEMP TABLE seed_game_leaders (LIKE game_leaders) ON COMMIT DROP;
 CREATE TEMP TABLE seed_scoring_plays (LIKE scoring_plays) ON COMMIT DROP;
@@ -241,7 +241,7 @@ COPY seed_games (id, league, starts, ended, game_state, game_status, final_game,
 1401907986	MLB	11745 minutes	\N	SCHEDULED	STATUS_SCHEDULED	f	\N	30	10	0	0	0	0	\N	2026	3	0	98-64	93-68	\N	\N	0	0					\N	\N	\N		ALDS - Game 2	TBS/truTV	Tropicana Field	St. Petersburg, Florida	https://www.espn.com/mlb/game/_/gameId/401907986/yankees-rays
 1401907987	MLB	14625 minutes	\N	SCHEDULED	STATUS_SCHEDULED	f	\N	10	30	0	0	0	0	\N	2026	3	0	93-68	98-64	\N	\N	0	0					\N	\N	\N		ALDS - Game 3	TBS/truTV	Yankee Stadium	Bronx, New York	https://www.espn.com/mlb/game/_/gameId/401907987/rays-yankees
 \.
-COPY seed_game_odds (game_id, spread_text) FROM stdin;
+COPY seed_spreads (game_id, spread_text) FROM stdin;
 1401873149	BAL -3
 1401873154	JAX -3.5
 1401873156	CIN -7
@@ -4022,13 +4022,13 @@ UPDATE seed_games SET
     short_period = CASE WHEN game_status = 'STATUS_SCHEDULED'
         THEN to_char(now() + starts, 'FMMM/FMDD - FMHH12:MI AM TZ')  -- as ESPN writes it
         ELSE short_period END;
+UPDATE seed_games SET spread_text = seed_spreads.spread_text FROM seed_spreads WHERE game_id = id;
 
 -- Loading again replaces the rows and moves the dates.
 DELETE FROM game_players WHERE game_id >= 1000000000;
 DELETE FROM scoring_plays WHERE game_id >= 1000000000;
 DELETE FROM game_leaders WHERE game_id >= 1000000000;
 DELETE FROM game_stats WHERE game_id >= 1000000000;
-DELETE FROM game_odds WHERE game_id >= 1000000000;
 DELETE FROM games WHERE id >= 1000000000;
 
 -- Copies the columns the staging table shares with the real one, so column order doesn't matter.
@@ -4037,7 +4037,7 @@ DECLARE
     t text;
     cols text;
 BEGIN
-    FOREACH t IN ARRAY ARRAY['teams', 'games', 'game_odds', 'game_stats', 'game_leaders', 'scoring_plays', 'game_players'] LOOP
+    FOREACH t IN ARRAY ARRAY['teams', 'games', 'game_stats', 'game_leaders', 'scoring_plays', 'game_players'] LOOP
         SELECT string_agg(quote_ident(column_name), ', ') INTO cols
             FROM information_schema.columns WHERE table_schema = current_schema() AND table_name = t;
         EXECUTE format('INSERT INTO %I (%s) SELECT %s FROM %I%s', t, cols, cols, 'seed_' || t,
