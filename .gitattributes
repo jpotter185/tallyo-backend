@@ -1,2 +1,4 @@
 /mvnw text eol=lf
 *.cmd text eol=crlf
+# Data, not worth reading in a diff
+/.github/seed/*.sql linguist-generated
