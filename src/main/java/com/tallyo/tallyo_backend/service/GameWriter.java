@@ -56,7 +56,7 @@ public class GameWriter {
     // takes several and each detail of the first game one.
     void saveGames(List<Game> games) {
         transactionTemplate.executeWithoutResult(status -> {
-            loadDetails(gameRepository.findAllById(games.stream().map(game -> (long) game.getId()).toList()));
+            loadDetails(gameRepository.findAllById(games.stream().map(Game::getId).toList()));
             gameRepository.saveAll(games);
         });
     }
@@ -78,7 +78,7 @@ public class GameWriter {
         }
         Set<Integer> incomplete = transactionTemplate.execute(status -> {
             Map<Integer, Game> stored = gameRepository.findAllById(
-                            fetched.stream().map(game -> (long) game.getId()).toList()).stream()
+                            fetched.stream().map(Game::getId).toList()).stream()
                     .collect(Collectors.toMap(Game::getId, game -> game));
             return fetched.stream()
                     .filter(game -> stored.containsKey(game.getId())

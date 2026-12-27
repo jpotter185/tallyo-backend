@@ -2,10 +2,15 @@ package com.tallyo.tallyo_backend.mapper;
 
 import com.tallyo.tallyo_backend.dto.GameResponse;
 import com.tallyo.tallyo_backend.entity.Game;
+import com.tallyo.tallyo_backend.entity.GameStat;
+import com.tallyo.tallyo_backend.entity.GameStatKey;
 import com.tallyo.tallyo_backend.entity.Team;
 import com.tallyo.tallyo_backend.entity.TeamKey;
 import com.tallyo.tallyo_backend.enums.League;
 import org.junit.jupiter.api.Test;
+
+import java.util.List;
+import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -26,6 +31,23 @@ class GameResponseMapperTest {
         assertThat(ranked.getHomeTeam().getRanking()).isEqualTo("25");
         assertThat(ranked.getAwayTeam().getRanking()).isNull();
         assertThat(unread.getHomeTeam().getRanking()).isNull();
+    }
+
+    @Test
+    void statsAreSplitByTeam() {
+        Game game = Game.builder().id(1).league(League.NHL)
+                .homeTeam(Team.builder().teamKey(new TeamKey(500, League.NHL)).build())
+                .awayTeam(Team.builder().teamKey(new TeamKey(600, League.NHL)).build()).build();
+
+        assertThat(mapper.toResponse(game).getStats()).isNull();
+
+        game.addStats(List.of(stat(500, "31"), stat(600, "27")));
+        assertThat(mapper.toResponse(game).getStats().getHomeStats()).isEqualTo(Map.of("shots", "31"));
+        assertThat(mapper.toResponse(game).getStats().getAwayStats()).isEqualTo(Map.of("shots", "27"));
+    }
+
+    private static GameStat stat(int teamId, String shots) {
+        return GameStat.builder().key(new GameStatKey(1, teamId, "shots")).statValue(shots).build();
     }
 
     @Test
