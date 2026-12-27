@@ -1,0 +1,1137 @@
+{
+ "boxscore": {
+  "teams": [
+   {
+    "team": {
+     "id": "14",
+     "abbreviation": "OTT"
+    },
+    "statistics": [
+     {
+      "name": "blockedShots",
+      "displayValue": "19",
+      "label": "Blocked Shots"
+     },
+     {
+      "name": "hits",
+      "displayValue": "25",
+      "label": "Hits"
+     },
+     {
+      "name": "takeaways",
+      "displayValue": "3",
+      "label": "Takeaways"
+     },
+     {
+      "name": "shotsTotal",
+      "displayValue": "28",
+      "label": "Shots"
+     },
+     {
+      "name": "powerPlayGoals",
+      "displayValue": "1",
+      "label": "Power Play Goals"
+     },
+     {
+      "name": "powerPlayOpportunities",
+      "displayValue": "5",
+      "label": "Power Play Opportunities"
+     },
+     {
+      "name": "powerPlayPct",
+      "displayValue": "20.0",
+      "label": "Power Play Percentage"
+     },
+     {
+      "name": "shortHandedGoals",
+      "displayValue": "0",
+      "label": "Short Handed Goals"
+     },
+     {
+      "name": "shootoutGoals",
+      "displayValue": "0",
+      "label": "Shootout Goals"
+     },
+     {
+      "name": "faceoffsWon",
+      "displayValue": "26",
+      "label": "Faceoffs Won"
+     },
+     {
+      "name": "faceoffPercent",
+      "displayValue": "49.1",
+      "label": "Faceoff Win Percent"
+     },
+     {
+      "name": "giveaways",
+      "displayValue": "10",
+      "label": "Giveaways"
+     },
+     {
+      "name": "penalties",
+      "displayValue": "5",
+      "label": "Total Penalties"
+     },
+     {
+      "name": "penaltyMinutes",
+      "displayValue": "18",
+      "label": "Penalty Minutes"
+     }
+    ],
+    "homeAway": "away"
+   },
+   {
+    "team": {
+     "id": "4",
+     "abbreviation": "CHI"
+    },
+    "statistics": [
+     {
+      "name": "blockedShots",
+      "displayValue": "10",
+      "label": "Blocked Shots"
+     },
+     {
+      "name": "hits",
+      "displayValue": "29",
+      "label": "Hits"
+     },
+     {
+      "name": "takeaways",
+      "displayValue": "2",
+      "label": "Takeaways"
+     },
+     {
+      "name": "shotsTotal",
+      "displayValue": "30",
+      "label": "Shots"
+     },
+     {
+      "name": "powerPlayGoals",
+      "displayValue": "0",
+      "label": "Power Play Goals"
+     },
+     {
+      "name": "powerPlayOpportunities",
+      "displayValue": "3",
+      "label": "Power Play Opportunities"
+     },
+     {
+      "name": "powerPlayPct",
+      "displayValue": "0.0",
+      "label": "Power Play Percentage"
+     },
+     {
+      "name": "shortHandedGoals",
+      "displayValue": "0",
+      "label": "Short Handed Goals"
+     },
+     {
+      "name": "shootoutGoals",
+      "displayValue": "0",
+      "label": "Shootout Goals"
+     },
+     {
+      "name": "faceoffsWon",
+      "displayValue": "27",
+      "label": "Faceoffs Won"
+     },
+     {
+      "name": "faceoffPercent",
+      "displayValue": "50.9",
+      "label": "Faceoff Win Percent"
+     },
+     {
+      "name": "giveaways",
+      "displayValue": "14",
+      "label": "Giveaways"
+     },
+     {
+      "name": "penalties",
+      "displayValue": "6",
+      "label": "Total Penalties"
+     },
+     {
+      "name": "penaltyMinutes",
+      "displayValue": "22",
+      "label": "Penalty Minutes"
+     }
+    ],
+    "homeAway": "home"
+   }
+  ],
+  "players": [
+   {
+    "team": {
+     "id": "14",
+     "abbreviation": "OTT"
+    },
+    "statistics": [
+     {
+      "name": "forwards",
+      "labels": [
+       "BS",
+       "HT",
+       "TK",
+       "+/-",
+       "TOI",
+       "PPTOI",
+       "SHTOI",
+       "ESTOI",
+       "SHFT",
+       "G",
+       "YTDG",
+       "A",
+       "S",
+       "SM",
+       "SOG",
+       "FW",
+       "FL",
+       "FO%",
+       "GV",
+       "PN",
+       "PIM"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "3149829",
+         "lastName": "Amadio",
+         "displayName": "Michael Amadio",
+         "shortName": "M. Amadio"
+        },
+        "stats": [
+         "0",
+         "1",
+         "1",
+         "-1",
+         "17:28",
+         "0:16",
+         "0:28",
+         "16:44",
+         "21",
+         "1",
+         "13",
+         "0",
+         "4",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0.0",
+         "1",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4271734",
+         "lastName": "Batherson",
+         "displayName": "Drake Batherson",
+         "shortName": "D. Batherson"
+        },
+        "stats": [
+         "1",
+         "1",
+         "0",
+         "3",
+         "16:57",
+         "3:13",
+         "0:00",
+         "13:44",
+         "26",
+         "2",
+         "15",
+         "1",
+         "4",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0.0",
+         "1",
+         "1",
+         "2"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "3042044",
+         "lastName": "Burakovsky",
+         "displayName": "Andre Burakovsky",
+         "shortName": "A. Burakovsky"
+        },
+        "stats": [
+         "0",
+         "0",
+         "0",
+         "0",
+         "12:30",
+         "2:36",
+         "0:00",
+         "9:54",
+         "17",
+         "0",
+         "2",
+         "0",
+         "1",
+         "1",
+         "0",
+         "0",
+         "0",
+         "0.0",
+         "0",
+         "0",
+         "0"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "defenses",
+      "labels": [
+       "BS",
+       "HT",
+       "TK",
+       "+/-",
+       "TOI",
+       "PPTOI",
+       "SHTOI",
+       "ESTOI",
+       "SHFT",
+       "G",
+       "YTDG",
+       "A",
+       "S",
+       "SM",
+       "SOG",
+       "FW",
+       "FL",
+       "FO%",
+       "GV",
+       "PN",
+       "PIM"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "3900219",
+         "lastName": "Chabot",
+         "displayName": "Thomas Chabot",
+         "shortName": "T. Chabot"
+        },
+        "stats": [
+         "2",
+         "0",
+         "0",
+         "-1",
+         "23:26",
+         "3:23",
+         "0:51",
+         "19:12",
+         "24",
+         "0",
+         "2",
+         "1",
+         "1",
+         "4",
+         "0",
+         "0",
+         "0",
+         "0.0",
+         "1",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4697448",
+         "lastName": "Kleven",
+         "displayName": "Tyler Kleven",
+         "shortName": "T. Kleven"
+        },
+        "stats": [
+         "1",
+         "3",
+         "0",
+         "2",
+         "14:28",
+         "0:06",
+         "0:44",
+         "13:38",
+         "21",
+         "0",
+         "3",
+         "2",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0.0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5174232",
+         "lastName": "Matinpalo",
+         "displayName": "Nikolas Matinpalo",
+         "shortName": "N. Matinpalo"
+        },
+        "stats": [
+         "1",
+         "2",
+         "0",
+         "0",
+         "12:06",
+         "0:10",
+         "0:00",
+         "11:56",
+         "19",
+         "0",
+         "1",
+         "0",
+         "1",
+         "2",
+         "0",
+         "0",
+         "0",
+         "0.0",
+         "1",
+         "0",
+         "0"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "skaters",
+      "labels": [
+       "BS",
+       "HT",
+       "TK",
+       "+/-",
+       "TOI",
+       "PPTOI",
+       "SHTOI",
+       "ESTOI",
+       "SHFT",
+       "G",
+       "YTDG",
+       "A",
+       "S",
+       "SM",
+       "SOG",
+       "FW",
+       "FL",
+       "FO%",
+       "GV",
+       "PN",
+       "PIM"
+      ],
+      "athletes": []
+     },
+     {
+      "name": "goalies",
+      "labels": [
+       "GA",
+       "SA",
+       "SOS",
+       "SOSA",
+       "SV",
+       "SV%",
+       "ESSV",
+       "PPSV",
+       "SHSV",
+       "TOI",
+       "YTDG",
+       "PIM"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "3069285",
+         "lastName": "Ullmark",
+         "displayName": "Linus Ullmark",
+         "shortName": "L. Ullmark"
+        },
+        "stats": [
+         "2",
+         "30",
+         "0",
+         "0",
+         "28",
+         ".933",
+         "28",
+         "0",
+         "0",
+         "59:53",
+         "0",
+         "0"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "team": {
+     "id": "4",
+     "abbreviation": "CHI"
+    },
+    "statistics": [
+     {
+      "name": "forwards",
+      "labels": [
+       "BS",
+       "HT",
+       "TK",
+       "+/-",
+       "TOI",
+       "PPTOI",
+       "SHTOI",
+       "ESTOI",
+       "SHFT",
+       "G",
+       "YTDG",
+       "A",
+       "S",
+       "SM",
+       "SOG",
+       "FW",
+       "FL",
+       "FO%",
+       "GV",
+       "PN",
+       "PIM"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "3042056",
+         "lastName": "Bertuzzi",
+         "displayName": "Tyler Bertuzzi",
+         "shortName": "T. Bertuzzi"
+        },
+        "stats": [
+         "0",
+         "1",
+         "0",
+         "-2",
+         "19:14",
+         "1:26",
+         "0:00",
+         "17:48",
+         "22",
+         "0",
+         "8",
+         "0",
+         "3",
+         "0",
+         "0",
+         "1",
+         "0",
+         "100.0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "3115033",
+         "lastName": "Donato",
+         "displayName": "Ryan Donato",
+         "shortName": "R. Donato"
+        },
+        "stats": [
+         "0",
+         "2",
+         "0",
+         "0",
+         "14:17",
+         "0:00",
+         "0:00",
+         "14:17",
+         "19",
+         "0",
+         "4",
+         "1",
+         "2",
+         "1",
+         "0",
+         "1",
+         "0",
+         "100.0",
+         "2",
+         "1",
+         "4"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5291935",
+         "lastName": "Frondell",
+         "displayName": "Anton Frondell",
+         "shortName": "A. Frondell"
+        },
+        "stats": [
+         "0",
+         "3",
+         "0",
+         "-1",
+         "19:45",
+         "1:28",
+         "0:04",
+         "18:13",
+         "23",
+         "0",
+         "7",
+         "0",
+         "4",
+         "5",
+         "0",
+         "1",
+         "1",
+         "50.0",
+         "1",
+         "1",
+         "2"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "defenses",
+      "labels": [
+       "BS",
+       "HT",
+       "TK",
+       "+/-",
+       "TOI",
+       "PPTOI",
+       "SHTOI",
+       "ESTOI",
+       "SHFT",
+       "G",
+       "YTDG",
+       "A",
+       "S",
+       "SM",
+       "SOG",
+       "FW",
+       "FL",
+       "FO%",
+       "GV",
+       "PN",
+       "PIM"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "4991",
+         "lastName": "Cole",
+         "displayName": "Ian Cole",
+         "shortName": "I. Cole"
+        },
+        "stats": [
+         "1",
+         "0",
+         "0",
+         "-1",
+         "19:07",
+         "0:28",
+         "5:11",
+         "13:28",
+         "24",
+         "0",
+         "0",
+         "0",
+         "0",
+         "1",
+         "0",
+         "0",
+         "0",
+         "0.0",
+         "2",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4894726",
+         "lastName": "Del Mastro",
+         "displayName": "Ethan Del Mastro",
+         "shortName": "E. Del Mastro"
+        },
+        "stats": [
+         "2",
+         "4",
+         "0",
+         "0",
+         "11:10",
+         "0:28",
+         "2:37",
+         "8:05",
+         "17",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0.0",
+         "0",
+         "1",
+         "2"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4697717",
+         "lastName": "Kaiser",
+         "displayName": "Wyatt Kaiser",
+         "shortName": "W. Kaiser"
+        },
+        "stats": [
+         "0",
+         "0",
+         "0",
+         "-2",
+         "24:35",
+         "0:00",
+         "3:16",
+         "21:19",
+         "26",
+         "0",
+         "4",
+         "0",
+         "0",
+         "3",
+         "0",
+         "0",
+         "0",
+         "0.0",
+         "0",
+         "0",
+         "0"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "skaters",
+      "labels": [
+       "BS",
+       "HT",
+       "TK",
+       "+/-",
+       "TOI",
+       "PPTOI",
+       "SHTOI",
+       "ESTOI",
+       "SHFT",
+       "G",
+       "YTDG",
+       "A",
+       "S",
+       "SM",
+       "SOG",
+       "FW",
+       "FL",
+       "FO%",
+       "GV",
+       "PN",
+       "PIM"
+      ],
+      "athletes": []
+     },
+     {
+      "name": "goalies",
+      "labels": [
+       "GA",
+       "SA",
+       "SOS",
+       "SOSA",
+       "SV",
+       "SV%",
+       "ESSV",
+       "PPSV",
+       "SHSV",
+       "TOI",
+       "YTDG",
+       "PIM"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "4697450",
+         "lastName": "Commesso",
+         "displayName": "Drew Commesso",
+         "shortName": "D. Commesso"
+        },
+        "stats": [
+         "4",
+         "27",
+         "0",
+         "0",
+         "23",
+         ".852",
+         "14",
+         "9",
+         "0",
+         "55:23",
+         "0",
+         "0"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "leaders": [
+  {
+   "team": {
+    "id": "4",
+    "abbreviation": "CHI"
+   },
+   "leaders": [
+    {
+     "name": "goals",
+     "displayName": "Goals",
+     "leaders": [
+      {
+       "displayValue": "1",
+       "value": 1.0,
+       "athlete": {
+        "id": "5149194",
+        "lastName": "Moore",
+        "fullName": "Oliver Moore",
+        "displayName": "Oliver Moore",
+        "shortName": "O. Moore"
+       }
+      }
+     ]
+    },
+    {
+     "name": "assists",
+     "displayName": "Assists",
+     "leaders": [
+      {
+       "displayValue": "1",
+       "value": 1.0,
+       "athlete": {
+        "id": "2592095",
+        "lastName": "Teravainen",
+        "fullName": "Teuvo Teravainen",
+        "displayName": "Teuvo Teravainen",
+        "shortName": "T. Teravainen"
+       }
+      }
+     ]
+    },
+    {
+     "name": "points",
+     "displayName": "Points",
+     "leaders": [
+      {
+       "displayValue": "1",
+       "value": 1.0,
+       "athlete": {
+        "id": "5080173",
+        "lastName": "Rinzel",
+        "fullName": "Sam Rinzel",
+        "displayName": "Sam Rinzel",
+        "shortName": "S. Rinzel"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "team": {
+    "id": "14",
+    "abbreviation": "OTT"
+   },
+   "leaders": [
+    {
+     "name": "goals",
+     "displayName": "Goals",
+     "leaders": [
+      {
+       "displayValue": "2",
+       "value": 2.0,
+       "athlete": {
+        "id": "4271734",
+        "lastName": "Batherson",
+        "fullName": "Drake Batherson",
+        "displayName": "Drake Batherson",
+        "shortName": "D. Batherson"
+       }
+      }
+     ]
+    },
+    {
+     "name": "assists",
+     "displayName": "Assists",
+     "leaders": [
+      {
+       "displayValue": "2",
+       "value": 2.0,
+       "athlete": {
+        "id": "4697448",
+        "lastName": "Kleven",
+        "fullName": "Tyler Kleven",
+        "displayName": "Tyler Kleven",
+        "shortName": "T. Kleven"
+       }
+      }
+     ]
+    },
+    {
+     "name": "points",
+     "displayName": "Points",
+     "leaders": [
+      {
+       "displayValue": "3",
+       "value": 3.0,
+       "athlete": {
+        "id": "4271734",
+        "lastName": "Batherson",
+        "fullName": "Drake Batherson",
+        "displayName": "Drake Batherson",
+        "shortName": "D. Batherson"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "plays": [
+  {
+   "id": "401891811000000540",
+   "type": {
+    "id": "518",
+    "text": "Period Start",
+    "abbreviation": "period-start"
+   },
+   "text": "Start of 1st Period",
+   "awayScore": 0,
+   "homeScore": 0,
+   "period": {
+    "number": 1,
+    "displayValue": "1st"
+   },
+   "clock": {
+    "displayValue": "0:00"
+   },
+   "scoringPlay": false
+  },
+  {
+   "id": "401891811000000530",
+   "type": {
+    "id": "502",
+    "text": "Face Off",
+    "abbreviation": "faceoff"
+   },
+   "text": "Tim Stützle faceoff won against Roman Kantserov",
+   "awayScore": 0,
+   "homeScore": 0,
+   "period": {
+    "number": 1,
+    "displayValue": "1st"
+   },
+   "clock": {
+    "displayValue": "0:00"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "14"
+   }
+  },
+  {
+   "id": "401891811000001230",
+   "type": {
+    "id": "505",
+    "text": "Goal",
+    "abbreviation": "goal"
+   },
+   "text": "Jordan Spence Goal (2) Snap Shot, assists: Drake Batherson (13), Thomas Chabot (17)",
+   "awayScore": 1,
+   "homeScore": 0,
+   "period": {
+    "number": 1,
+    "displayValue": "1st"
+   },
+   "clock": {
+    "displayValue": "5:18"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "14"
+   }
+  },
+  {
+   "id": "401891811000002040",
+   "type": {
+    "id": "505",
+    "text": "Goal",
+    "abbreviation": "goal"
+   },
+   "text": "Drake Batherson Goal (14) Wrist Shot, assists: Tim Stützle (23), Jake Sanderson (16)",
+   "awayScore": 2,
+   "homeScore": 0,
+   "period": {
+    "number": 1,
+    "displayValue": "1st"
+   },
+   "clock": {
+    "displayValue": "7:14"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "14"
+   }
+  },
+  {
+   "id": "401891811026115090",
+   "type": {
+    "id": "505",
+    "text": "Goal",
+    "abbreviation": "goal"
+   },
+   "text": "Michael Amadio Goal (13) Wrist Shot, assists: Fabian Zetterlund (14), Ridly Greig (8)",
+   "awayScore": 3,
+   "homeScore": 0,
+   "period": {
+    "number": 2,
+    "displayValue": "2nd"
+   },
+   "clock": {
+    "displayValue": "18:15"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "14"
+   }
+  },
+  {
+   "id": "401891811026126510",
+   "type": {
+    "id": "505",
+    "text": "Goal",
+    "abbreviation": "goal"
+   },
+   "text": "Drake Batherson Goal (15) Wrap-around, assists: Tyler Kleven (9)",
+   "awayScore": 4,
+   "homeScore": 0,
+   "period": {
+    "number": 3,
+    "displayValue": "3rd"
+   },
+   "clock": {
+    "displayValue": "5:39"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "14"
+   }
+  },
+  {
+   "id": "401891811026116530",
+   "type": {
+    "id": "505",
+    "text": "Goal",
+    "abbreviation": "goal"
+   },
+   "text": "Sam Rinzel Goal (4) Wrist Shot, assists: Jordan Greenway (3), Ryan Greene (6)",
+   "awayScore": 4,
+   "homeScore": 1,
+   "period": {
+    "number": 3,
+    "displayValue": "3rd"
+   },
+   "clock": {
+    "displayValue": "7:57"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "4"
+   }
+  },
+  {
+   "id": "401891811026117760",
+   "type": {
+    "id": "505",
+    "text": "Goal",
+    "abbreviation": "goal"
+   },
+   "text": "Oliver Moore Goal (6) Wrist Shot, assists: Ryan Donato (7), Teuvo Teravainen (10)",
+   "awayScore": 4,
+   "homeScore": 2,
+   "period": {
+    "number": 3,
+    "displayValue": "3rd"
+   },
+   "clock": {
+    "displayValue": "17:55"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "4"
+   }
+  },
+  {
+   "id": "401891811026117860",
+   "type": {
+    "id": "505",
+    "text": "Goal",
+    "abbreviation": "goal"
+   },
+   "text": "Tim Stützle Goal (20) Wrist Shot, assists: Claude Giroux (13), Tyler Kleven (10)",
+   "awayScore": 5,
+   "homeScore": 2,
+   "period": {
+    "number": 3,
+    "displayValue": "3rd"
+   },
+   "clock": {
+    "displayValue": "18:53"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "14"
+   }
+  }
+ ],
+ "header": {
+  "id": "401891811",
+  "competitions": [
+   {
+    "status": {
+     "type": {
+      "id": "3",
+      "name": "STATUS_FINAL",
+      "state": "post",
+      "completed": true,
+      "description": "Final",
+      "detail": "Final",
+      "shortDetail": "Final"
+     }
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,310 @@
+{
+ "boxscore": {
+  "teams": [
+   {
+    "team": {
+     "id": "28",
+     "abbreviation": "WSH"
+    },
+    "statistics": [
+     {
+      "name": "totalPointsPerGame",
+      "displayValue": "22.0",
+      "label": "Points Per Game"
+     },
+     {
+      "name": "yardsPerGame",
+      "displayValue": "338.1",
+      "label": "Total Yards"
+     },
+     {
+      "name": "passingYardsPerGame",
+      "displayValue": "214.9",
+      "label": "Yards Passing"
+     },
+     {
+      "name": "rushingYardsPerGame",
+      "displayValue": "123.3",
+      "label": "Yards Rushing"
+     },
+     {
+      "name": "totalPointsPerGameAllowed",
+      "displayValue": "23.4",
+      "label": "Points Allowed Per Game"
+     },
+     {
+      "name": "yardsPerGameAllowed",
+      "displayValue": "362.7",
+      "label": "Yards Allowed"
+     },
+     {
+      "name": "passingYardsPerGameAllowed",
+      "displayValue": "261.6",
+      "label": "Pass Yards Allowed"
+     },
+     {
+      "name": "rushingYardsPerGameAllowed",
+      "displayValue": "101.1",
+      "label": "Rush Yards Allowed"
+     }
+    ],
+    "homeAway": "away"
+   },
+   {
+    "team": {
+     "id": "16",
+     "abbreviation": "MIN"
+    },
+    "statistics": [
+     {
+      "name": "totalPointsPerGame",
+      "displayValue": "19.9",
+      "label": "Points Per Game"
+     },
+     {
+      "name": "yardsPerGame",
+      "displayValue": "317.2",
+      "label": "Total Yards"
+     },
+     {
+      "name": "passingYardsPerGame",
+      "displayValue": "214.6",
+      "label": "Yards Passing"
+     },
+     {
+      "name": "rushingYardsPerGame",
+      "displayValue": "102.6",
+      "label": "Yards Rushing"
+     },
+     {
+      "name": "totalPointsPerGameAllowed",
+      "displayValue": "16.3",
+      "label": "Points Allowed Per Game"
+     },
+     {
+      "name": "yardsPerGameAllowed",
+      "displayValue": "305.4",
+      "label": "Yards Allowed"
+     },
+     {
+      "name": "passingYardsPerGameAllowed",
+      "displayValue": "195.6",
+      "label": "Pass Yards Allowed"
+     },
+     {
+      "name": "rushingYardsPerGameAllowed",
+      "displayValue": "109.9",
+      "label": "Rush Yards Allowed"
+     }
+    ],
+    "homeAway": "home"
+   }
+  ]
+ },
+ "leaders": [
+  {
+   "team": {
+    "id": "16",
+    "abbreviation": "MIN"
+   },
+   "leaders": [
+    {
+     "name": "passingYards",
+     "displayName": "Passing Yards",
+     "leaders": [
+      {
+       "displayValue": "153/222, 1,538 YDS, 8 TD, 8 INT",
+       "value": 1538.0,
+       "athlete": {
+        "id": "14880",
+        "lastName": "Cousins",
+        "fullName": "Kirk Cousins",
+        "displayName": "Kirk Cousins",
+        "shortName": "K. Cousins"
+       }
+      }
+     ]
+    },
+    {
+     "name": "rushingYards",
+     "displayName": "Rushing Yards",
+     "leaders": [
+      {
+       "displayValue": "172 CAR, 713 YDS, 5 TD",
+       "value": 713.0,
+       "athlete": {
+        "id": "3042519",
+        "lastName": "Jones Sr.",
+        "fullName": "Aaron Jones Sr.",
+        "displayName": "Aaron Jones Sr.",
+        "shortName": "A. Jones Sr."
+       }
+      }
+     ]
+    },
+    {
+     "name": "receivingYards",
+     "displayName": "Receiving Yards",
+     "leaders": [
+      {
+       "displayValue": "83 REC, 983 YDS, 6 TD",
+       "value": 983.0,
+       "athlete": {
+        "id": "4262921",
+        "lastName": "Jefferson",
+        "fullName": "Justin Jefferson",
+        "displayName": "Justin Jefferson",
+        "shortName": "J. Jefferson"
+       }
+      }
+     ]
+    },
+    {
+     "name": "sacks",
+     "displayName": "Sacks",
+     "leaders": [
+      {
+       "displayValue": "10",
+       "value": 10.0,
+       "athlete": {
+        "id": "3133487",
+        "lastName": "Van Ginkel",
+        "fullName": "Andrew Van Ginkel",
+        "displayName": "Andrew Van Ginkel",
+        "shortName": "A. Van Ginkel"
+       }
+      }
+     ]
+    },
+    {
+     "name": "totalTackles",
+     "displayName": "Tackles",
+     "leaders": [
+      {
+       "displayValue": "103",
+       "value": 103.0,
+       "athlete": {
+        "id": "3728281",
+        "lastName": "Cashman",
+        "fullName": "Blake Cashman",
+        "displayName": "Blake Cashman",
+        "shortName": "B. Cashman"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "team": {
+    "id": "28",
+    "abbreviation": "WSH"
+   },
+   "leaders": [
+    {
+     "name": "passingYards",
+     "displayName": "Passing Yards",
+     "leaders": [
+      {
+       "displayValue": "209/321, 2,219 YDS, 13 TD, 5 INT",
+       "value": 2219.0,
+       "athlete": {
+        "id": "4426348",
+        "lastName": "Daniels",
+        "fullName": "Jayden Daniels",
+        "displayName": "Jayden Daniels",
+        "shortName": "J. Daniels"
+       }
+      }
+     ]
+    },
+    {
+     "name": "rushingYards",
+     "displayName": "Rushing Yards",
+     "leaders": [
+      {
+       "displayValue": "135 CAR, 516 YDS, 6 TD",
+       "value": 516.0,
+       "athlete": {
+        "id": "4575131",
+        "lastName": "Croskey-Merritt",
+        "fullName": "Jacory Croskey-Merritt",
+        "displayName": "Jacory Croskey-Merritt",
+        "shortName": "J. Croskey-Merritt"
+       }
+      }
+     ]
+    },
+    {
+     "name": "receivingYards",
+     "displayName": "Receiving Yards",
+     "leaders": [
+      {
+       "displayValue": "59 REC, 649 YDS, 6 TD",
+       "value": 649.0,
+       "athlete": {
+        "id": "2976212",
+        "lastName": "Diggs",
+        "fullName": "Stefon Diggs",
+        "displayName": "Stefon Diggs",
+        "shortName": "S. Diggs"
+       }
+      }
+     ]
+    },
+    {
+     "name": "sacks",
+     "displayName": "Sacks",
+     "leaders": [
+      {
+       "displayValue": "6",
+       "value": 6.0,
+       "athlete": {
+        "id": "4361422",
+        "lastName": "Oweh",
+        "fullName": "Odafe Oweh",
+        "displayName": "Odafe Oweh",
+        "shortName": "O. Oweh"
+       }
+      }
+     ]
+    },
+    {
+     "name": "totalTackles",
+     "displayName": "Tackles",
+     "leaders": [
+      {
+       "displayValue": "130",
+       "value": 130.0,
+       "athlete": {
+        "id": "5081807",
+        "lastName": "Styles",
+        "fullName": "Sonny Styles",
+        "displayName": "Sonny Styles",
+        "shortName": "S. Styles"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "header": {
+  "id": "401873147",
+  "competitions": [
+   {
+    "status": {
+     "type": {
+      "id": "1",
+      "name": "STATUS_SCHEDULED",
+      "state": "pre",
+      "completed": false,
+      "description": "Scheduled",
+      "detail": "Sat, December 26th at 8:00 PM EST",
+      "shortDetail": "12/26 - 8:00 PM EST"
+     }
+    }
+   }
+  ]
+ }
+}

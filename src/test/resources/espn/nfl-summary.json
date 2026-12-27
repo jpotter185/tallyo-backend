@@ -1,0 +1,1583 @@
+{
+ "boxscore": {
+  "teams": [
+   {
+    "team": {
+     "id": "9",
+     "abbreviation": "GB"
+    },
+    "statistics": [
+     {
+      "name": "firstDowns",
+      "displayValue": "19",
+      "label": "1st Downs"
+     },
+     {
+      "name": "firstDownsPassing",
+      "displayValue": "14",
+      "label": "Passing 1st downs"
+     },
+     {
+      "name": "firstDownsRushing",
+      "displayValue": "3",
+      "label": "Rushing 1st downs"
+     },
+     {
+      "name": "firstDownsPenalty",
+      "displayValue": "2",
+      "label": "1st downs from penalties"
+     },
+     {
+      "name": "thirdDownEff",
+      "displayValue": "6-11",
+      "label": "3rd down efficiency"
+     },
+     {
+      "name": "fourthDownEff",
+      "displayValue": "0-0",
+      "label": "4th down efficiency"
+     },
+     {
+      "name": "totalOffensivePlays",
+      "displayValue": "57",
+      "label": "Total Plays"
+     },
+     {
+      "name": "totalYards",
+      "displayValue": "297",
+      "label": "Total Yards"
+     },
+     {
+      "name": "yardsPerPlay",
+      "displayValue": "5.2",
+      "label": "Yards per Play"
+     },
+     {
+      "name": "totalDrives",
+      "displayValue": "9",
+      "label": "Total Drives"
+     },
+     {
+      "name": "netPassingYards",
+      "displayValue": "264",
+      "label": "Passing"
+     },
+     {
+      "name": "completionAttempts",
+      "displayValue": "22/38",
+      "label": "Comp/Att"
+     },
+     {
+      "name": "yardsPerPass",
+      "displayValue": "6.6",
+      "label": "Yards per pass"
+     },
+     {
+      "name": "interceptions",
+      "displayValue": "2",
+      "label": "Interceptions thrown"
+     },
+     {
+      "name": "sacksYardsLost",
+      "displayValue": "2-15",
+      "label": "Sacks-Yards Lost"
+     },
+     {
+      "name": "rushingYards",
+      "displayValue": "33",
+      "label": "Rushing"
+     },
+     {
+      "name": "rushingAttempts",
+      "displayValue": "17",
+      "label": "Rushing Attempts"
+     },
+     {
+      "name": "yardsPerRushAttempt",
+      "displayValue": "1.9",
+      "label": "Yards per rush"
+     },
+     {
+      "name": "redZoneAttempts",
+      "displayValue": "1-3",
+      "label": "Red Zone (Made-Att)"
+     },
+     {
+      "name": "totalPenaltiesYards",
+      "displayValue": "11-94",
+      "label": "Penalties"
+     },
+     {
+      "name": "turnovers",
+      "displayValue": "2",
+      "label": "Turnovers"
+     },
+     {
+      "name": "fumblesLost",
+      "displayValue": "0",
+      "label": "Fumbles lost"
+     },
+     {
+      "name": "interceptions",
+      "displayValue": "2",
+      "label": "Interceptions thrown"
+     },
+     {
+      "name": "defensiveTouchdowns",
+      "displayValue": "0",
+      "label": "Defensive / Special Teams TDs"
+     },
+     {
+      "name": "possessionTime",
+      "displayValue": "23:41",
+      "label": "Possession"
+     }
+    ],
+    "homeAway": "away"
+   },
+   {
+    "team": {
+     "id": "3",
+     "abbreviation": "CHI"
+    },
+    "statistics": [
+     {
+      "name": "firstDowns",
+      "displayValue": "21",
+      "label": "1st Downs"
+     },
+     {
+      "name": "firstDownsPassing",
+      "displayValue": "8",
+      "label": "Passing 1st downs"
+     },
+     {
+      "name": "firstDownsRushing",
+      "displayValue": "10",
+      "label": "Rushing 1st downs"
+     },
+     {
+      "name": "firstDownsPenalty",
+      "displayValue": "3",
+      "label": "1st downs from penalties"
+     },
+     {
+      "name": "thirdDownEff",
+      "displayValue": "5-14",
+      "label": "3rd down efficiency"
+     },
+     {
+      "name": "fourthDownEff",
+      "displayValue": "4-4",
+      "label": "4th down efficiency"
+     },
+     {
+      "name": "totalOffensivePlays",
+      "displayValue": "68",
+      "label": "Total Plays"
+     },
+     {
+      "name": "totalYards",
+      "displayValue": "230",
+      "label": "Total Yards"
+     },
+     {
+      "name": "yardsPerPlay",
+      "displayValue": "3.4",
+      "label": "Yards per Play"
+     },
+     {
+      "name": "totalDrives",
+      "displayValue": "9",
+      "label": "Total Drives"
+     },
+     {
+      "name": "netPassingYards",
+      "displayValue": "107",
+      "label": "Passing"
+     },
+     {
+      "name": "completionAttempts",
+      "displayValue": "17/28",
+      "label": "Comp/Att"
+     },
+     {
+      "name": "yardsPerPass",
+      "displayValue": "3.5",
+      "label": "Yards per pass"
+     },
+     {
+      "name": "interceptions",
+      "displayValue": "0",
+      "label": "Interceptions thrown"
+     },
+     {
+      "name": "sacksYardsLost",
+      "displayValue": "3-13",
+      "label": "Sacks-Yards Lost"
+     },
+     {
+      "name": "rushingYards",
+      "displayValue": "123",
+      "label": "Rushing"
+     },
+     {
+      "name": "rushingAttempts",
+      "displayValue": "37",
+      "label": "Rushing Attempts"
+     },
+     {
+      "name": "yardsPerRushAttempt",
+      "displayValue": "3.3",
+      "label": "Yards per rush"
+     },
+     {
+      "name": "redZoneAttempts",
+      "displayValue": "3-3",
+      "label": "Red Zone (Made-Att)"
+     },
+     {
+      "name": "totalPenaltiesYards",
+      "displayValue": "9-72",
+      "label": "Penalties"
+     },
+     {
+      "name": "turnovers",
+      "displayValue": "1",
+      "label": "Turnovers"
+     },
+     {
+      "name": "fumblesLost",
+      "displayValue": "1",
+      "label": "Fumbles lost"
+     },
+     {
+      "name": "interceptions",
+      "displayValue": "0",
+      "label": "Interceptions thrown"
+     },
+     {
+      "name": "defensiveTouchdowns",
+      "displayValue": "0",
+      "label": "Defensive / Special Teams TDs"
+     },
+     {
+      "name": "possessionTime",
+      "displayValue": "36:19",
+      "label": "Possession"
+     }
+    ],
+    "homeAway": "home"
+   }
+  ],
+  "players": [
+   {
+    "team": {
+     "id": "9",
+     "abbreviation": "GB"
+    },
+    "statistics": [
+     {
+      "name": "passing",
+      "labels": [
+       "C/ATT",
+       "YDS",
+       "AVG",
+       "TD",
+       "INT",
+       "SACKS",
+       "QBR",
+       "RTG"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "4036378",
+         "firstName": "Jordan",
+         "lastName": "Love",
+         "displayName": "Jordan Love"
+        },
+        "stats": [
+         "21/37",
+         "270",
+         "7.3",
+         "2",
+         "2",
+         "2-15",
+         "67.2",
+         "75.3"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4248528",
+         "firstName": "Christian",
+         "lastName": "Watson",
+         "displayName": "Christian Watson"
+        },
+        "stats": [
+         "1/1",
+         "9",
+         "9.0",
+         "0",
+         "0",
+         "0-0",
+         "0.9",
+         "104.2"
+        ]
+       }
+      ],
+      "totals": [
+       "22/38",
+       "264",
+       "7.3",
+       "2",
+       "2",
+       "2-15",
+       "--",
+       "76.5"
+      ]
+     },
+     {
+      "name": "rushing",
+      "labels": [
+       "CAR",
+       "YDS",
+       "AVG",
+       "TD",
+       "LONG"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "4047365",
+         "firstName": "Josh",
+         "lastName": "Jacobs",
+         "displayName": "Josh Jacobs"
+        },
+        "stats": [
+         "16",
+         "29",
+         "1.8",
+         "0",
+         "5"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4036378",
+         "firstName": "Jordan",
+         "lastName": "Love",
+         "displayName": "Jordan Love"
+        },
+        "stats": [
+         "1",
+         "4",
+         "4.0",
+         "0",
+         "4"
+        ]
+       }
+      ],
+      "totals": [
+       "17",
+       "33",
+       "1.9",
+       "0",
+       "5"
+      ]
+     },
+     {
+      "name": "receiving",
+      "labels": [
+       "REC",
+       "YDS",
+       "AVG",
+       "TD",
+       "LONG",
+       "TGTS"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "4431487",
+         "firstName": "Savion",
+         "lastName": "Williams",
+         "displayName": "Savion Williams"
+        },
+        "stats": [
+         "6",
+         "105",
+         "17.5",
+         "1",
+         "25",
+         "8"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4701936",
+         "firstName": "Matthew",
+         "lastName": "Golden",
+         "displayName": "Matthew Golden"
+        },
+        "stats": [
+         "4",
+         "65",
+         "16.3",
+         "1",
+         "22",
+         "6"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4248528",
+         "firstName": "Christian",
+         "lastName": "Watson",
+         "displayName": "Christian Watson"
+        },
+        "stats": [
+         "4",
+         "57",
+         "14.3",
+         "0",
+         "25",
+         "8"
+        ]
+       }
+      ],
+      "totals": [
+       "22",
+       "279",
+       "12.7",
+       "2",
+       "25",
+       "35"
+      ]
+     },
+     {
+      "name": "fumbles",
+      "labels": [
+       "FUM",
+       "LOST",
+       "REC"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "4688930",
+         "firstName": "Javon",
+         "lastName": "Bullard",
+         "displayName": "Javon Bullard"
+        },
+        "stats": [
+         "0",
+         "0",
+         "1"
+        ]
+       }
+      ],
+      "totals": [
+       "0",
+       "0",
+       "1"
+      ]
+     },
+     {
+      "name": "defensive",
+      "labels": [
+       "TOT",
+       "SOLO",
+       "SACKS",
+       "TFL",
+       "PD",
+       "QB HTS",
+       "TD"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "4428863",
+         "firstName": "Evan",
+         "lastName": "Williams",
+         "displayName": "Evan Williams"
+        },
+        "stats": [
+         "11",
+         "6",
+         "1",
+         "1",
+         "0",
+         "1",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "3124005",
+         "firstName": "Zaire",
+         "lastName": "Franklin",
+         "displayName": "Zaire Franklin"
+        },
+        "stats": [
+         "10",
+         "5",
+         "0",
+         "1",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4567406",
+         "firstName": "Ty'Ron",
+         "lastName": "Hopper",
+         "displayName": "Ty'Ron Hopper"
+        },
+        "stats": [
+         "8",
+         "6",
+         "0",
+         "1",
+         "0",
+         "0",
+         "0"
+        ]
+       }
+      ],
+      "totals": [
+       "80",
+       "34",
+       "3",
+       "5",
+       "1",
+       "7",
+       "0"
+      ]
+     },
+     {
+      "name": "interceptions",
+      "labels": [
+       "INT",
+       "YDS",
+       "TD"
+      ],
+      "athletes": [],
+      "totals": []
+     },
+     {
+      "name": "kickReturns",
+      "labels": [
+       "NO",
+       "YDS",
+       "AVG",
+       "LONG",
+       "TD"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "4430191",
+         "firstName": "Skyy",
+         "lastName": "Moore",
+         "displayName": "Skyy Moore"
+        },
+        "stats": [
+         "2",
+         "38",
+         "19.0",
+         "26",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4259305",
+         "firstName": "Bo",
+         "lastName": "Melton",
+         "displayName": "Bo Melton"
+        },
+        "stats": [
+         "1",
+         "25",
+         "25.0",
+         "25",
+         "0"
+        ]
+       }
+      ],
+      "totals": [
+       "3",
+       "63",
+       "21.0",
+       "26",
+       "0"
+      ]
+     },
+     {
+      "name": "puntReturns",
+      "labels": [
+       "NO",
+       "YDS",
+       "AVG",
+       "LONG",
+       "TD"
+      ],
+      "athletes": [],
+      "totals": []
+     },
+     {
+      "name": "kicking",
+      "labels": [
+       "FG",
+       "PCT",
+       "LONG",
+       "XP",
+       "PTS"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "4869461",
+         "firstName": "Trey",
+         "lastName": "Smack",
+         "displayName": "Trey Smack"
+        },
+        "stats": [
+         "2/2",
+         "100.0",
+         "49",
+         "1/1",
+         "7"
+        ]
+       }
+      ],
+      "totals": [
+       "2/2",
+       "100.0",
+       "49",
+       "1/1",
+       "7"
+      ]
+     },
+     {
+      "name": "punting",
+      "labels": [
+       "NO",
+       "YDS",
+       "AVG",
+       "TB",
+       "In 20",
+       "LONG"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "4248789",
+         "firstName": "Daniel",
+         "lastName": "Whelan",
+         "displayName": "Daniel Whelan"
+        },
+        "stats": [
+         "3",
+         "142",
+         "47.3",
+         "0",
+         "1",
+         "50"
+        ]
+       }
+      ],
+      "totals": [
+       "3",
+       "142",
+       "47.3",
+       "0",
+       "1",
+       "50"
+      ]
+     }
+    ]
+   },
+   {
+    "team": {
+     "id": "3",
+     "abbreviation": "CHI"
+    },
+    "statistics": [
+     {
+      "name": "passing",
+      "labels": [
+       "C/ATT",
+       "YDS",
+       "AVG",
+       "TD",
+       "INT",
+       "SACKS",
+       "QBR",
+       "RTG"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "4431611",
+         "firstName": "Caleb",
+         "lastName": "Williams",
+         "displayName": "Caleb Williams"
+        },
+        "stats": [
+         "17/28",
+         "120",
+         "4.3",
+         "1",
+         "0",
+         "3-13",
+         "37.6",
+         "82.4"
+        ]
+       }
+      ],
+      "totals": [
+       "17/28",
+       "107",
+       "4.3",
+       "1",
+       "0",
+       "3-13",
+       "--",
+       "82.4"
+      ]
+     },
+     {
+      "name": "rushing",
+      "labels": [
+       "CAR",
+       "YDS",
+       "AVG",
+       "TD",
+       "LONG"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "4259545",
+         "firstName": "D'Andre",
+         "lastName": "Swift",
+         "displayName": "D'Andre Swift"
+        },
+        "stats": [
+         "19",
+         "63",
+         "3.3",
+         "2",
+         "19"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4608686",
+         "firstName": "Kyle",
+         "lastName": "Monangai",
+         "displayName": "Kyle Monangai"
+        },
+        "stats": [
+         "13",
+         "54",
+         "4.2",
+         "0",
+         "12"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4431611",
+         "firstName": "Caleb",
+         "lastName": "Williams",
+         "displayName": "Caleb Williams"
+        },
+        "stats": [
+         "5",
+         "6",
+         "1.2",
+         "0",
+         "6"
+        ]
+       }
+      ],
+      "totals": [
+       "37",
+       "123",
+       "3.3",
+       "2",
+       "19"
+      ]
+     },
+     {
+      "name": "receiving",
+      "labels": [
+       "REC",
+       "YDS",
+       "AVG",
+       "TD",
+       "LONG",
+       "TGTS"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "4685278",
+         "firstName": "Luther",
+         "lastName": "Burden III",
+         "displayName": "Luther Burden III"
+        },
+        "stats": [
+         "3",
+         "22",
+         "7.3",
+         "0",
+         "14",
+         "4"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4723086",
+         "firstName": "Colston",
+         "lastName": "Loveland",
+         "displayName": "Colston Loveland"
+        },
+        "stats": [
+         "3",
+         "22",
+         "7.3",
+         "0",
+         "13",
+         "5"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4259545",
+         "firstName": "D'Andre",
+         "lastName": "Swift",
+         "displayName": "D'Andre Swift"
+        },
+        "stats": [
+         "2",
+         "17",
+         "8.5",
+         "0",
+         "10",
+         "2"
+        ]
+       }
+      ],
+      "totals": [
+       "17",
+       "120",
+       "7.1",
+       "1",
+       "15",
+       "22"
+      ]
+     },
+     {
+      "name": "fumbles",
+      "labels": [
+       "FUM",
+       "LOST",
+       "REC"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "4431611",
+         "firstName": "Caleb",
+         "lastName": "Williams",
+         "displayName": "Caleb Williams"
+        },
+        "stats": [
+         "1",
+         "1",
+         "1"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4686907",
+         "firstName": "Logan",
+         "lastName": "Jones",
+         "displayName": "Logan Jones"
+        },
+        "stats": [
+         "1",
+         "0",
+         "0"
+        ]
+       }
+      ],
+      "totals": [
+       "2",
+       "1",
+       "1"
+      ]
+     },
+     {
+      "name": "defensive",
+      "labels": [
+       "TOT",
+       "SOLO",
+       "SACKS",
+       "TFL",
+       "PD",
+       "QB HTS",
+       "TD"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "4035369",
+         "firstName": "Jeffery",
+         "lastName": "Simmons",
+         "displayName": "Jeffery Simmons"
+        },
+        "stats": [
+         "9",
+         "2",
+         "1",
+         "1",
+         "0",
+         "2",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4241007",
+         "firstName": "D'Marco",
+         "lastName": "Jackson",
+         "displayName": "D'Marco Jackson"
+        },
+        "stats": [
+         "8",
+         "2",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "3916577",
+         "firstName": "Cam",
+         "lastName": "Lewis",
+         "displayName": "Cam Lewis"
+        },
+        "stats": [
+         "6",
+         "3",
+         "0",
+         "0",
+         "2",
+         "0",
+         "0"
+        ]
+       }
+      ],
+      "totals": [
+       "58",
+       "24",
+       "2",
+       "5",
+       "7",
+       "8",
+       "0"
+      ]
+     },
+     {
+      "name": "interceptions",
+      "labels": [
+       "INT",
+       "YDS",
+       "TD"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "4954445",
+         "firstName": "Dillon",
+         "lastName": "Thieneman",
+         "displayName": "Dillon Thieneman"
+        },
+        "stats": [
+         "1",
+         "17",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "3916577",
+         "firstName": "Cam",
+         "lastName": "Lewis",
+         "displayName": "Cam Lewis"
+        },
+        "stats": [
+         "1",
+         "0",
+         "0"
+        ]
+       }
+      ],
+      "totals": [
+       "2",
+       "17",
+       "0"
+      ]
+     },
+     {
+      "name": "kickReturns",
+      "labels": [
+       "NO",
+       "YDS",
+       "AVG",
+       "LONG",
+       "TD"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "4869748",
+         "firstName": "Zavion",
+         "lastName": "Thomas",
+         "displayName": "Zavion Thomas"
+        },
+        "stats": [
+         "2",
+         "45",
+         "22.5",
+         "26",
+         "0"
+        ]
+       }
+      ],
+      "totals": [
+       "2",
+       "45",
+       "22.5",
+       "26",
+       "0"
+      ]
+     },
+     {
+      "name": "puntReturns",
+      "labels": [
+       "NO",
+       "YDS",
+       "AVG",
+       "LONG",
+       "TD"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "2973405",
+         "firstName": "Kalif",
+         "lastName": "Raymond",
+         "displayName": "Kalif Raymond"
+        },
+        "stats": [
+         "2",
+         "8",
+         "4.0",
+         "8",
+         "0"
+        ]
+       }
+      ],
+      "totals": [
+       "2",
+       "8",
+       "4.0",
+       "8",
+       "0"
+      ]
+     },
+     {
+      "name": "kicking",
+      "labels": [
+       "FG",
+       "PCT",
+       "LONG",
+       "XP",
+       "PTS"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "17427",
+         "firstName": "Cairo",
+         "lastName": "Santos",
+         "displayName": "Cairo Santos"
+        },
+        "stats": [
+         "0/0",
+         "0.0",
+         "0",
+         "3/3",
+         "3"
+        ]
+       }
+      ],
+      "totals": [
+       "0/0",
+       "0.0",
+       "0",
+       "3/3",
+       "3"
+      ]
+     },
+     {
+      "name": "punting",
+      "labels": [
+       "NO",
+       "YDS",
+       "AVG",
+       "TB",
+       "In 20",
+       "LONG"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "4686889",
+         "firstName": "Tory",
+         "lastName": "Taylor",
+         "displayName": "Tory Taylor"
+        },
+        "stats": [
+         "4",
+         "187",
+         "46.8",
+         "1",
+         "2",
+         "52"
+        ]
+       }
+      ],
+      "totals": [
+       "4",
+       "187",
+       "46.8",
+       "1",
+       "2",
+       "52"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "leaders": [
+  {
+   "team": {
+    "id": "3",
+    "abbreviation": "CHI"
+   },
+   "leaders": [
+    {
+     "name": "passingYards",
+     "displayName": "Passing Yards",
+     "leaders": [
+      {
+       "displayValue": "17/28, 120 YDS, 1 TD",
+       "value": 120.0,
+       "athlete": {
+        "id": "4431611",
+        "lastName": "Williams",
+        "fullName": "Caleb Williams",
+        "displayName": "Caleb Williams",
+        "shortName": "C. Williams"
+       }
+      }
+     ]
+    },
+    {
+     "name": "rushingYards",
+     "displayName": "Rushing Yards",
+     "leaders": [
+      {
+       "displayValue": "19 CAR, 63 YDS, 2 TD",
+       "value": 63.0,
+       "athlete": {
+        "id": "4259545",
+        "lastName": "Swift",
+        "fullName": "D'Andre Swift",
+        "displayName": "D'Andre Swift",
+        "shortName": "D. Swift"
+       }
+      }
+     ]
+    },
+    {
+     "name": "receivingYards",
+     "displayName": "Receiving Yards",
+     "leaders": [
+      {
+       "displayValue": "3 REC, 22 YDS",
+       "value": 22.0,
+       "athlete": {
+        "id": "4685278",
+        "lastName": "Burden III",
+        "fullName": "Luther Burden III",
+        "displayName": "Luther Burden III",
+        "shortName": "L. Burden III"
+       }
+      }
+     ]
+    },
+    {
+     "name": "sacks",
+     "displayName": "Sacks",
+     "leaders": [
+      {
+       "displayValue": "1",
+       "value": 1.0,
+       "athlete": {
+        "id": "4035369",
+        "lastName": "Simmons",
+        "fullName": "Jeffery Simmons",
+        "displayName": "Jeffery Simmons",
+        "shortName": "J. Simmons"
+       }
+      }
+     ]
+    },
+    {
+     "name": "totalTackles",
+     "displayName": "Tackles",
+     "leaders": [
+      {
+       "displayValue": "9",
+       "value": 9.0,
+       "athlete": {
+        "id": "4035369",
+        "lastName": "Simmons",
+        "fullName": "Jeffery Simmons",
+        "displayName": "Jeffery Simmons",
+        "shortName": "J. Simmons"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "team": {
+    "id": "9",
+    "abbreviation": "GB"
+   },
+   "leaders": [
+    {
+     "name": "passingYards",
+     "displayName": "Passing Yards",
+     "leaders": [
+      {
+       "displayValue": "21/37, 270 YDS, 2 TD, 2 INT",
+       "value": 270.0,
+       "athlete": {
+        "id": "4036378",
+        "lastName": "Love",
+        "fullName": "Jordan Love",
+        "displayName": "Jordan Love",
+        "shortName": "J. Love"
+       }
+      }
+     ]
+    },
+    {
+     "name": "rushingYards",
+     "displayName": "Rushing Yards",
+     "leaders": [
+      {
+       "displayValue": "16 CAR, 29 YDS",
+       "value": 29.0,
+       "athlete": {
+        "id": "4047365",
+        "lastName": "Jacobs",
+        "fullName": "Josh Jacobs",
+        "displayName": "Josh Jacobs",
+        "shortName": "J. Jacobs"
+       }
+      }
+     ]
+    },
+    {
+     "name": "receivingYards",
+     "displayName": "Receiving Yards",
+     "leaders": [
+      {
+       "displayValue": "6 REC, 105 YDS, 1 TD",
+       "value": 105.0,
+       "athlete": {
+        "id": "4431487",
+        "lastName": "Williams",
+        "fullName": "Savion Williams",
+        "displayName": "Savion Williams",
+        "shortName": "S. Williams"
+       }
+      }
+     ]
+    },
+    {
+     "name": "sacks",
+     "displayName": "Sacks",
+     "leaders": [
+      {
+       "displayValue": "2",
+       "value": 2.0,
+       "athlete": {
+        "id": "4361423",
+        "lastName": "Parsons",
+        "fullName": "Micah Parsons",
+        "displayName": "Micah Parsons",
+        "shortName": "M. Parsons"
+       }
+      }
+     ]
+    },
+    {
+     "name": "totalTackles",
+     "displayName": "Tackles",
+     "leaders": [
+      {
+       "displayValue": "11",
+       "value": 11.0,
+       "athlete": {
+        "id": "4428863",
+        "lastName": "Williams",
+        "fullName": "Evan Williams",
+        "displayName": "Evan Williams",
+        "shortName": "E. Williams"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "scoringPlays": [
+  {
+   "id": "401873141798",
+   "type": {
+    "id": "67",
+    "text": "Passing Touchdown",
+    "abbreviation": "TD"
+   },
+   "text": "Rome Odunze 1 Yd pass from Caleb Williams (Cairo Santos Kick)",
+   "awayScore": 0,
+   "homeScore": 7,
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 207.0,
+    "displayValue": "3:27"
+   },
+   "team": {
+    "id": "3",
+    "abbreviation": "CHI"
+   },
+   "scoringType": {
+    "name": "touchdown",
+    "displayName": "Touchdown",
+    "abbreviation": "TD"
+   }
+  },
+  {
+   "id": "4018731411751",
+   "type": {
+    "id": "67",
+    "text": "Passing Touchdown",
+    "abbreviation": "TD"
+   },
+   "text": "Matthew Golden 22 Yd pass from Jordan Love (Trey Smack Kick)",
+   "awayScore": 7,
+   "homeScore": 7,
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 300.0,
+    "displayValue": "5:00"
+   },
+   "team": {
+    "id": "9",
+    "abbreviation": "GB"
+   },
+   "scoringType": {
+    "name": "touchdown",
+    "displayName": "Touchdown",
+    "abbreviation": "TD"
+   }
+  },
+  {
+   "id": "4018731412166",
+   "type": {
+    "id": "59",
+    "text": "Field Goal Good",
+    "abbreviation": "FG"
+   },
+   "text": "Trey Smack 22 Yd Field Goal ",
+   "awayScore": 10,
+   "homeScore": 7,
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 0.0,
+    "displayValue": "0:00"
+   },
+   "team": {
+    "id": "9",
+    "abbreviation": "GB"
+   },
+   "scoringType": {
+    "name": "field-goal",
+    "displayName": "Field Goal",
+    "abbreviation": "FG"
+   }
+  },
+  {
+   "id": "4018731412795",
+   "type": {
+    "id": "68",
+    "text": "Rushing Touchdown",
+    "abbreviation": "TD"
+   },
+   "text": "D'Andre Swift 1 Yd Rush (Cairo Santos Kick)",
+   "awayScore": 10,
+   "homeScore": 14,
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "value": 238.0,
+    "displayValue": "3:58"
+   },
+   "team": {
+    "id": "3",
+    "abbreviation": "CHI"
+   },
+   "scoringType": {
+    "name": "touchdown",
+    "displayName": "Touchdown",
+    "abbreviation": "TD"
+   }
+  },
+  {
+   "id": "4018731413429",
+   "type": {
+    "id": "68",
+    "text": "Rushing Touchdown",
+    "abbreviation": "TD"
+   },
+   "text": "D'Andre Swift 19 Yd Rush (Cairo Santos Kick)",
+   "awayScore": 10,
+   "homeScore": 21,
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "value": 572.0,
+    "displayValue": "9:32"
+   },
+   "team": {
+    "id": "3",
+    "abbreviation": "CHI"
+   },
+   "scoringType": {
+    "name": "touchdown",
+    "displayName": "Touchdown",
+    "abbreviation": "TD"
+   }
+  },
+  {
+   "id": "4018731413804",
+   "type": {
+    "id": "59",
+    "text": "Field Goal Good",
+    "abbreviation": "FG"
+   },
+   "text": "Trey Smack 49 Yd Field Goal ",
+   "awayScore": 13,
+   "homeScore": 21,
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "value": 231.0,
+    "displayValue": "3:51"
+   },
+   "team": {
+    "id": "9",
+    "abbreviation": "GB"
+   },
+   "scoringType": {
+    "name": "field-goal",
+    "displayName": "Field Goal",
+    "abbreviation": "FG"
+   }
+  },
+  {
+   "id": "4018731414242",
+   "type": {
+    "id": "67",
+    "text": "Passing Touchdown",
+    "abbreviation": "TD"
+   },
+   "text": "Savion Williams 14 Yd pass from Jordan Love (Two-Point Pass Conversion Failed)",
+   "awayScore": 19,
+   "homeScore": 21,
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "value": 76.0,
+    "displayValue": "1:16"
+   },
+   "team": {
+    "id": "9",
+    "abbreviation": "GB"
+   },
+   "scoringType": {
+    "name": "touchdown",
+    "displayName": "Touchdown",
+    "abbreviation": "TD"
+   }
+  }
+ ],
+ "header": {
+  "id": "401873141",
+  "competitions": [
+   {
+    "status": {
+     "type": {
+      "id": "3",
+      "name": "STATUS_FINAL",
+      "state": "post",
+      "completed": true,
+      "description": "Final",
+      "detail": "Final",
+      "shortDetail": "Final"
+     }
+    }
+   }
+  ]
+ }
+}
