@@ -218,6 +218,8 @@ curl -X POST "http://localhost:8080/api/v1/games?league=nfl&year=2026&shouldFetc
 
 The backend has a scheduled refresh job that checks whether any stored games need updates. When active games or due scheduled games exist, it fetches recent ESPN data and saves updated records.
 
+The schedule is refreshed at startup and at 4 AM Eastern: the next 35 days every time, and the next 180 at 4 AM on Wednesdays. So a change more than five weeks away can take until Wednesday to show, unless a stored game goes missing from its day, which makes that league read the full 180 days at once. To fill a new database with the whole season, start with `TALLYO_STARTUP_REFRESH_DAYS=180`.
+
 For new seasons, backfills, or stale production data, use the manual update endpoint:
 
 ```bash

@@ -246,6 +246,21 @@ class GameRepositoryOrderTest {
                 now.minus(Duration.ofHours(24)))).extracting(Game::getId).containsExactly(1);
     }
 
+    @Test
+    void gamesAwaitingPlayAreTheScheduledAndPostponedOnes() {
+        Instant now = Instant.now();
+        Instant soon = now.plus(Duration.ofDays(3));
+        gameRepository.saveAllAndFlush(List.of(
+                game(1, "STATUS_SCHEDULED", false, soon),
+                game(2, "STATUS_POSTPONED", false, soon),
+                game(3, "STATUS_CANCELED", false, soon),
+                game(4, "STATUS_FULL_TIME", true, soon),
+                game(5, "STATUS_SCHEDULED", false, now.plus(Duration.ofDays(9)))));
+
+        assertThat(gameRepository.findGameIdsAwaitingPlay(League.MLS, now, now.plus(Duration.ofDays(5))))
+                .containsExactlyInAnyOrder(1, 2);
+    }
+
     // Weeks tell which game the context came from. A soccer half was never "in progress" here
     // before, and a game stuck as live must not hold the context on an old week.
     @Test

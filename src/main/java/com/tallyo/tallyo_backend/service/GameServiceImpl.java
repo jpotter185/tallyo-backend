@@ -27,8 +27,6 @@ import org.hibernate.Hibernate;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.context.event.ApplicationReadyEvent;
-import org.springframework.context.event.EventListener;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -38,6 +36,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionTemplate;
 
 import java.time.Clock;
+import java.time.DayOfWeek;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -65,7 +64,11 @@ public class GameServiceImpl implements GameService {
     private static final int SCHEDULE_LOOKBACK_DAYS = 7;
     // Rolling, not tied to the calendar year, so late-December refreshes still
     // seed January games (NFL weeks 17-18 and playoffs, bowls, NHL).
-    private static final int SCHEDULE_LOOKAHEAD_DAYS = 180;
+    private static final int SEASON_LOOKAHEAD_DAYS = 180;
+    // What most refreshes cover. New games, times and dates are nearly always this close,
+    // and it's as far as the season leaders need.
+    private static final int NEAR_LOOKAHEAD_DAYS = SeasonLeaderService.LOOKAHEAD_DAYS;
+    private static final DayOfWeek SEASON_REFRESH_DAY = DayOfWeek.WEDNESDAY;
     private static final Duration LIVE_JOB_WINDOW = Duration.ofHours(24);
     private static final Duration UNFINISHED_REPAIR_LOOKBACK = Duration.ofDays(365);
     // How long the live job keeps refreshing a game after it goes final. ESPN can mark a
@@ -95,15 +98,14 @@ public class GameServiceImpl implements GameService {
     private final SeasonLeaderService seasonLeaderService;
     // Replaced in tests to pin "today" for the schedule window.
     Clock clock = Clock.systemDefaultZone();
-    // How far ahead the startup refresh looks (TALLYO_STARTUP_REFRESH_DAYS). The daily
-    // refresh always covers the full window. verify-app.sh shortens this, since it waits
-    // for the startup refresh. Keep the default in production: a stored game that ESPN
-    // moved past a short window looks stale and is pruned until the next daily refresh.
-    @Value("${tallyo.startup-refresh-days:" + SCHEDULE_LOOKAHEAD_DAYS + "}")
-    int startupRefreshDays = SCHEDULE_LOOKAHEAD_DAYS;
-    // Scheduled jobs run on a thread pool (spring.task.scheduling.pool.size), and the
-    // startup refresh runs on the main thread, so the live job and the schedule refresh
-    // can overlap. Both save games: a schedule-only save racing a live save could
+    // How far ahead the startup refresh looks (TALLYO_STARTUP_REFRESH_DAYS). verify-app.sh
+    // shortens this, since it waits for the startup refresh. SEASON_LOOKAHEAD_DAYS fills a
+    // new database with the whole season at once.
+    @Value("${tallyo.startup-refresh-days:" + NEAR_LOOKAHEAD_DAYS + "}")
+    int startupRefreshDays = NEAR_LOOKAHEAD_DAYS;
+    // Scheduled jobs, the startup refresh included, run on a thread pool
+    // (spring.task.scheduling.pool.size), so the live job and the schedule refresh can overlap.
+    // Both save games: a schedule-only save racing a live save could
     // overwrite a just-started game with its bare scheduled copy (orphan-deleting its
     // stats). Only the read-check-save steps are locked, not the ESPN schedule fetches,
     // so a long schedule refresh doesn't stall live updates.
@@ -429,14 +431,17 @@ public class GameServiceImpl implements GameService {
         }
     }
 
-    @EventListener(ApplicationReadyEvent.class)
+    // Runs once, on the scheduler's threads, so the app is ready without waiting for it.
+    @Scheduled(initialDelay = 0)
     public void refreshSchedulesOnStartup() {
         refreshSchedules(startupRefreshDays);
     }
 
+    // The coming weeks every day, the rest of the season once a week.
     @Scheduled(cron = "0 0 4 * * *", zone = "America/New_York")
     public void refreshSchedulesDaily() {
-        refreshSchedules(SCHEDULE_LOOKAHEAD_DAYS);
+        refreshSchedules(LocalDate.now(clock).getDayOfWeek() == SEASON_REFRESH_DAY
+                ? SEASON_LOOKAHEAD_DAYS : NEAR_LOOKAHEAD_DAYS);
     }
 
     // Seeds/refreshes the next lookaheadDays of schedule for every league
@@ -455,7 +460,8 @@ public class GameServiceImpl implements GameService {
         Map<League, List<Game>> schedules = new LinkedHashMap<>();
         for (League league : League.active()) {
             try {
-                EspnService.RangeFetchResult fetched = espnService.fetchScheduleForRange(league, start, end);
+                EspnService.RangeFetchResult fetched = fetchSchedule(league, start, end,
+                        today.plusDays(SEASON_LOOKAHEAD_DAYS));
                 List<Game> games = fetched.games();
                 schedules.put(league, games);
                 // A game missing from a day that failed to fetch isn't stale.
@@ -505,6 +511,28 @@ public class GameServiceImpl implements GameService {
             logger.error("Filling in team totals failed: {}", e.getMessage());
         }
         logger.info("Finished refreshing schedules in {}ms", System.currentTimeMillis() - startTime);
+    }
+
+    // A stored game that ESPN no longer lists on its day was replaced, or moved. If it could
+    // have moved past the end of this refresh, the rest of the season is read too (about 145
+    // requests), so only replaced games are pruned and a moved one gets its new date.
+    private EspnService.RangeFetchResult fetchSchedule(League league, LocalDate start, LocalDate end,
+                                                       LocalDate seasonEnd) {
+        EspnService.RangeFetchResult near = espnService.fetchScheduleForRange(league, start, end);
+        if (!end.isBefore(seasonEnd) || !near.failedDays().isEmpty()) {
+            return near;
+        }
+        Set<Integer> listed = near.games().stream().map(Game::getId).collect(Collectors.toSet());
+        if (listed.containsAll(gameRepository.findGameIdsAwaitingPlay(league, windowStart(start), windowEnd(end)))) {
+            return near;
+        }
+        logger.info("Reading the rest of the {} season, because stored games are missing from their days", league);
+        EspnService.RangeFetchResult rest =
+                espnService.fetchScheduleForRange(league, end.plusDays(1), seasonEnd);
+        Map<Integer, Game> games = new LinkedHashMap<>();
+        near.games().forEach(game -> games.put(game.getId(), game));
+        rest.games().forEach(game -> games.put(game.getId(), game));
+        return new EspnService.RangeFetchResult(new ArrayList<>(games.values()), rest.failedDays());
     }
 
     // A game the live job stopped polling before ESPN marked it completed
@@ -861,23 +889,28 @@ public class GameServiceImpl implements GameService {
     // An empty fetch skips pruning so a bad ESPN response can't wipe a schedule.
     // A stale game can still have child rows (stats from a game that went live
     // and was reset to scheduled), which are deleted along with it.
-    // The window starts a day after the first fetched date: ESPN's scoreboard
-    // days aren't UTC days, so a game near that edge may not have been fetched.
     private int pruneStaleScheduledGames(League league, List<Game> fetchedGames,
                                          LocalDate start, LocalDate end) {
         if (fetchedGames.isEmpty()) {
             return 0;
         }
-        Instant windowStart = start.plusDays(1).atStartOfDay(ZoneOffset.UTC).toInstant();
-        Instant windowEnd = end.plusDays(1).atStartOfDay(ZoneOffset.UTC).toInstant();
-        List<Integer> fetchedIds = fetchedGames.stream().map(Game::getId).toList();
-        List<Integer> staleIds = gameRepository.findStaleScheduledGameIds(
-                league, windowStart, windowEnd, fetchedIds);
+        List<Integer> staleIds = gameRepository.findStaleScheduledGameIds(league, windowStart(start), windowEnd(end),
+                fetchedGames.stream().map(Game::getId).toList());
         if (staleIds.isEmpty()) {
             return 0;
         }
         logger.info("Pruning {} stale scheduled {} games: {}", staleIds.size(), league, staleIds);
         return deleteGames(staleIds);
+    }
+
+    // The window starts a day after the first fetched date: ESPN's scoreboard
+    // days aren't UTC days, so a game near that edge may not have been fetched.
+    private static Instant windowStart(LocalDate start) {
+        return start.plusDays(1).atStartOfDay(ZoneOffset.UTC).toInstant();
+    }
+
+    private static Instant windowEnd(LocalDate end) {
+        return end.plusDays(1).atStartOfDay(ZoneOffset.UTC).toInstant();
     }
 
     // Children first, all in one transaction, so a failure leaves nothing half-deleted.

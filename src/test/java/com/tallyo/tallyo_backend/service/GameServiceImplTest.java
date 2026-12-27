@@ -262,38 +262,71 @@ class GameServiceImplTest {
     }
 
     @Test
-    void scheduleWindowIsRollingAndCrossesTheYearBoundary() {
-        service.clock = Clock.fixed(Instant.parse("2026-12-21T12:00:00Z"), ZoneOffset.UTC);
+    void dailyRefreshReadsTheComingWeeksAndOnWednesdaysTheSeason() {
+        // The setting is only for the startup refresh.
+        service.startupRefreshDays = 3;
 
+        service.clock = Clock.fixed(Instant.parse("2026-12-22T09:00:00Z"), ZoneOffset.UTC);
         service.refreshSchedulesDaily();
-
         verify(espnService).fetchScheduleForRange(League.NFL,
-                LocalDate.of(2026, 12, 14), LocalDate.of(2027, 6, 19));
+                LocalDate.of(2026, 12, 15), LocalDate.of(2027, 1, 26));
+
+        service.clock = Clock.fixed(Instant.parse("2026-12-23T09:00:00Z"), ZoneOffset.UTC);
+        service.refreshSchedulesDaily();
+        verify(espnService).fetchScheduleForRange(League.NFL,
+                LocalDate.of(2026, 12, 16), LocalDate.of(2027, 6, 21));
     }
 
     @Test
-    void startupRefreshCoversTheFullWindowUnlessShortened() {
-        service.clock = Clock.fixed(Instant.parse("2026-12-21T12:00:00Z"), ZoneOffset.UTC);
+    void startupRefreshReadsTheComingWeeksUnlessSetOtherwise() {
+        // A Wednesday, which only matters to the 4 AM refresh.
+        service.clock = Clock.fixed(Instant.parse("2026-12-23T12:00:00Z"), ZoneOffset.UTC);
 
         service.refreshSchedulesOnStartup();
         verify(espnService).fetchScheduleForRange(League.NFL,
-                LocalDate.of(2026, 12, 14), LocalDate.of(2027, 6, 19));
+                LocalDate.of(2026, 12, 16), LocalDate.of(2027, 1, 27));
 
         service.startupRefreshDays = 3;
         service.refreshSchedulesOnStartup();
         verify(espnService).fetchScheduleForRange(League.NFL,
-                LocalDate.of(2026, 12, 14), LocalDate.of(2026, 12, 24));
+                LocalDate.of(2026, 12, 16), LocalDate.of(2026, 12, 26));
     }
 
+    // Game 2 moved to March, past the daily refresh. Game 3 was replaced.
     @Test
-    void dailyRefreshIgnoresTheStartupSetting() {
-        service.clock = Clock.fixed(Instant.parse("2026-12-21T12:00:00Z"), ZoneOffset.UTC);
-        service.startupRefreshDays = 3;
+    void gameMissingFromItsDayIsLookedForInTheWholeSeasonBeforeItIsPruned() {
+        service.clock = Clock.fixed(Instant.parse("2026-12-22T09:00:00Z"), ZoneOffset.UTC);
+        Game moved = game(2, "STATUS_SCHEDULED", false);
+        when(espnService.fetchScheduleForRange(any(League.class), any(), any()))
+                .thenReturn(new EspnService.RangeFetchResult(List.of(), List.of()));
+        when(espnService.fetchScheduleForRange(eq(League.MLB), any(), eq(LocalDate.of(2027, 1, 26))))
+                .thenReturn(new EspnService.RangeFetchResult(
+                        List.of(game(1, "STATUS_SCHEDULED", false)), List.of()));
+        when(espnService.fetchScheduleForRange(League.MLB, LocalDate.of(2027, 1, 27), LocalDate.of(2027, 6, 20)))
+                .thenReturn(new EspnService.RangeFetchResult(List.of(moved), List.of()));
+        when(gameRepository.findGameIdsAwaitingPlay(eq(League.MLB), any(), any())).thenReturn(List.of(1, 2, 3));
+        when(gameRepository.findStaleScheduledGameIds(eq(League.MLB), any(), any(), eq(List.of(1, 2))))
+                .thenReturn(List.of(3));
 
         service.refreshSchedulesDaily();
 
-        verify(espnService).fetchScheduleForRange(League.NFL,
-                LocalDate.of(2026, 12, 14), LocalDate.of(2027, 6, 19));
+        assertThat(savedGames()).contains(moved);
+        verify(gameRepository).deleteGamesByIds(List.of(3));
+        verify(espnService, never()).fetchScheduleForRange(eq(League.NFL), eq(LocalDate.of(2027, 1, 27)), any());
+    }
+
+    @Test
+    void nothingIsPrunedWhenTheRestOfTheSeasonCouldNotBeRead() {
+        service.clock = Clock.fixed(Instant.parse("2026-12-22T09:00:00Z"), ZoneOffset.UTC);
+        when(espnService.fetchScheduleForRange(eq(League.MLB), any(), any()))
+                .thenReturn(new EspnService.RangeFetchResult(List.of(game(1, "STATUS_SCHEDULED", false)), List.of()))
+                .thenReturn(new EspnService.RangeFetchResult(List.of(), List.of(LocalDate.of(2027, 3, 3))));
+        when(gameRepository.findGameIdsAwaitingPlay(eq(League.MLB), any(), any())).thenReturn(List.of(1, 3));
+
+        service.refreshSchedulesDaily();
+
+        verify(espnService).fetchScheduleForRange(League.MLB, LocalDate.of(2027, 1, 27), LocalDate.of(2027, 6, 20));
+        verify(gameRepository, never()).findStaleScheduledGameIds(eq(League.MLB), any(), any(), any());
     }
 
     @Test

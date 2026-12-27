@@ -32,6 +32,13 @@ public interface GameRepository extends JpaRepository<Game, Long> {
 
     List<Game> findByLeague(League league);
 
+    @Query("SELECT g.id FROM Game g WHERE g.league = :league " +
+            "AND g.gameState IN (SCHEDULED, POSTPONED) " +
+            "AND g.isoDate BETWEEN :windowStart AND :windowEnd")
+    List<Integer> findGameIdsAwaitingPlay(@Param("league") League league,
+                                          @Param("windowStart") Instant windowStart,
+                                          @Param("windowEnd") Instant windowEnd);
+
     // Stale scheduled games that ESPN no longer lists for the fetched window
     // (ESPN replaces placeholder events with new ids, leaving duplicates).
     // Restricted to scheduled games so finished games are never touched.
