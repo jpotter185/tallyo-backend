@@ -1,6 +1,7 @@
-# Tools the auto-fix (claude-fix.yml) may use, one permission rule per line. BRANCH and ISSUE are filled in per run.
-# claude-fix.yml sets `--permission-mode default`, so a call that needs a rule and has none is denied. This isn't a
-# sandbox: ./mvnw and psql can run any code. See "What the auto-fix may do" in docs/auto-fix-setup.md.
+# Tools the auto-fix (claude-fix.yml) and its follow-ups (claude-fix-followup.yml) may use, one permission rule per line.
+# BRANCH, ISSUE and PR are filled in per run. `fix-only RULE` and `followup-only RULE` go to one of the two.
+# Both set `--permission-mode default`, so a call that needs a rule and has none is denied. This isn't a sandbox:
+# ./mvnw and psql can run any code. See "What the auto-fix may do" in docs/auto-fix-setup.md.
 #
 # Left out on purpose:
 #   find, sed    `find -exec`/`-delete` and sed's `e`/`w` commands run programs and change files, and a rule can't
@@ -40,10 +41,11 @@ Bash(git push -q -u origin BRANCH)
 Bash(git push origin BRANCH)
 Bash(git push -q origin BRANCH)
 
-# GitHub: this issue, and opening the PR
+# GitHub: read this issue, then comment on it or open the PR; a follow-up only comments on its PR
 Bash(gh issue view ISSUE:*)
-Bash(gh issue comment ISSUE:*)
-Bash(gh pr create:*)
+fix-only Bash(gh issue comment ISSUE:*)
+fix-only Bash(gh pr create:*)
+followup-only Bash(gh pr comment PR:*)
 
 # Look at files and trim output
 Bash(mkdir -p .claude-tmp)
