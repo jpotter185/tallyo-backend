@@ -5,6 +5,9 @@ import com.tallyo.tallyo_backend.entity.Game;
 import com.tallyo.tallyo_backend.entity.Team;
 import org.springframework.stereotype.Component;
 
+import java.util.HashMap;
+import java.util.Map;
+
 @Component
 public class GameResponseMapper {
 
@@ -45,7 +48,7 @@ public class GameResponseMapper {
                         .spreadText(game.getSpreadText())
                         .build())
                 .gameStatus(game.getGameStatus())
-                .stats(game.getStatsForJson())
+                .stats(toStatResponse(game))
                 .homeWinPercentage(game.getHomeWinPercentage())
                 .awayWinPercentage(game.getAwayWinPercentage())
                 .finalGame(game.getFinalGame())
@@ -95,6 +98,19 @@ public class GameResponseMapper {
                 .winPercent(team.getWinPercent())
                 .score(score)
                 .build();
+    }
+
+    private static StatResponse toStatResponse(Game game) {
+        if (game.getStats() == null) {
+            return null;
+        }
+        Map<String, String> homeStats = new HashMap<>();
+        Map<String, String> awayStats = new HashMap<>();
+        game.getStats().forEach((key, stat) -> {
+            boolean isHome = key.getTeamId() == game.getHomeTeam().getTeamKey().getTeamId();
+            (isHome ? homeStats : awayStats).put(key.getStatType(), stat.getStatValue());
+        });
+        return new StatResponse(homeStats, awayStats);
     }
 
     private static boolean isTop25(Integer rank) {

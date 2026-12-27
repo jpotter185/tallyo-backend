@@ -1,8 +1,5 @@
 package com.tallyo.tallyo_backend.entity;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonProperty;
-import com.tallyo.tallyo_backend.dto.StatResponse;
 import com.tallyo.tallyo_backend.enums.GameState;
 import com.tallyo.tallyo_backend.enums.League;
 import jakarta.persistence.*;
@@ -43,19 +40,15 @@ public class Game {
     private String spreadText;
     @OneToMany(mappedBy = "game", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     @MapKey(name = "key")
-    @JsonIgnore
     private Map<GameStatKey, GameStat> stats;
     @OneToMany(mappedBy = "game", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     @MapKey(name = "key")
-    @JsonIgnore
     private Map<GameLeaderKey, GameLeader> leaders;
     @OneToMany(mappedBy = "game", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     @MapKey(name = "key")
-    @JsonIgnore
     private Map<ScoringPlayKey, ScoringPlay> scoringPlays;
     @OneToMany(mappedBy = "game", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     @MapKey(name = "key")
-    @JsonIgnore
     private Map<GamePlayerKey, GamePlayer> players;
     private String awayRecordAtTimeOfGame;
     private int week;
@@ -166,22 +159,5 @@ public class Game {
                 play.setGame(this);
             });
         }
-    }
-
-    @JsonProperty("stats")
-    public StatResponse getStatsForJson() {
-        if (stats == null) return null;
-        Map<String, String> homeStats = new HashMap<>();
-        Map<String, String> awayStats = new HashMap<>();
-        for (Map.Entry<GameStatKey, GameStat> entry : this.getStats().entrySet()) {
-            String statName = entry.getKey().getStatType();
-            String statValue = entry.getValue().getStatValue();
-            if (entry.getKey().getTeamId() == this.getHomeTeam().getTeamKey().getTeamId()) {
-                homeStats.put(statName, statValue);
-            } else {
-                awayStats.put(statName, statValue);
-            }
-        }
-        return new StatResponse(homeStats, awayStats);
     }
 }

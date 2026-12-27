@@ -21,7 +21,7 @@ import java.util.Collection;
 import java.util.List;
 
 @Repository
-public interface GameRepository extends JpaRepository<Game, Long> {
+public interface GameRepository extends JpaRepository<Game, Integer> {
     // The filters of getGames and searchGames. A 0 or null leaves that filter out.
     String MATCHES_FILTERS = "g.league = :league " +
             "AND (:year = 0 OR g.year = :year) " +
