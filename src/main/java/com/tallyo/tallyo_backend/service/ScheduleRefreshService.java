@@ -93,7 +93,7 @@ public class ScheduleRefreshService {
                         today.plusDays(SEASON_LOOKAHEAD_DAYS));
                 List<Game> games = fetched.games();
                 schedules.put(league, games);
-                // A game missing from a day that failed to fetch isn't stale.
+                // A game missing from a day that couldn't be read isn't stale.
                 boolean canPrune = fetched.failedDays().isEmpty();
                 int[] counts = gameWriter.withLock(() -> new int[]{
                         saveScheduleGames(games),
@@ -101,7 +101,7 @@ public class ScheduleRefreshService {
                 int saved = counts[0];
                 int pruned = counts[1];
                 if (!canPrune) {
-                    logger.warn("Skipping pruning for {}: {} days failed to fetch",
+                    logger.warn("Skipping pruning for {}: {} days could not be read",
                             league, fetched.failedDays().size());
                 }
                 logger.info("Refreshed schedule for {}: saved {} of {} games, pruned {} stale",

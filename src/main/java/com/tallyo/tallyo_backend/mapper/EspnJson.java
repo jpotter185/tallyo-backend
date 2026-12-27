@@ -21,7 +21,7 @@ public final class EspnJson {
             return null;
         }
         if (node.isNumber()) {
-            return node.asInt();
+            return node.canConvertToInt() ? node.asInt() : null;
         }
         try {
             return Integer.parseInt(node.asText().trim());

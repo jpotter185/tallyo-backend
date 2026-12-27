@@ -102,8 +102,9 @@ public class EspnService {
                 espnApiProperties.getScoreboard().getLimit(), day.format(SCOREBOARD_DATE));
         try {
             EspnScoreboardResponse scoreboard = restTemplate.getForObject(url, EspnScoreboardResponse.class);
+            // ESPN lists no games as an empty list. Without one, the day isn't known to be empty.
             if (scoreboard == null || scoreboard.getEvents() == null) {
-                return List.of();
+                throw new IllegalStateException("No list of games in ESPN's answer");
             }
             return scoreboard.getEvents().stream()
                     .map(event -> espnGameMapper.toGame(event, league))

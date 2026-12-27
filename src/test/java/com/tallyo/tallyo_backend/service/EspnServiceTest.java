@@ -73,19 +73,31 @@ class EspnServiceTest {
         assertThat(espnService.fetchScheduleForRange(League.NFL, day, day).failedDays()).containsExactly(day);
     }
 
+    // Taking it for a day without games would delete the stored games of that day.
+    @Test
+    void answerWithoutAListOfGamesCountsAsFailed() {
+        when(restTemplate.getForObject(endsWith("dates=20261231"), eq(EspnScoreboardResponse.class)))
+                .thenReturn(EspnScoreboardResponse.builder().build());
+        LocalDate day = LocalDate.of(2026, 12, 31);
+
+        assertThat(espnService.fetchScheduleForRange(League.NFL, day, day).failedDays()).containsExactly(day);
+        assertThatThrownBy(() -> espnService.fetchGames(League.NFL, day, day))
+                .isInstanceOf(IllegalStateException.class);
+    }
+
     @Test
     void gamesAreReadDayByDayAndOneFailedDayFailsThemAll() {
         Event event = mock(Event.class);
         Game game = Game.builder().id(1).build();
         when(espnGameMapper.toGame(event, League.NHL)).thenReturn(game);
-        // The same game on two days, and a day ESPN answers without a list of games.
+        // The same game on two days, and a day without games.
         for (String day : List.of("20261231", "20270101")) {
             when(restTemplate.getForObject("https://espn.test/hockey/nhl/scoreboard?limit=1000&dates=" + day,
                     EspnScoreboardResponse.class))
                     .thenReturn(EspnScoreboardResponse.builder().events(List.of(event)).build());
         }
         when(restTemplate.getForObject(endsWith("dates=20270102"), eq(EspnScoreboardResponse.class)))
-                .thenReturn(EspnScoreboardResponse.builder().build());
+                .thenReturn(EspnScoreboardResponse.builder().events(List.of()).build());
         when(restTemplate.getForObject(endsWith("dates=20270103"), eq(EspnScoreboardResponse.class)))
                 .thenThrow(new ResourceAccessException("timeout"));
         LocalDate start = LocalDate.of(2026, 12, 31);
