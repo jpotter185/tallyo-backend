@@ -95,7 +95,7 @@ week 15 of 2026, CFB week 12) unless a newer real game is on. Don't take that fo
   return `seasonLeaders` instead, stored per team (`team_season_leaders`) at
   the end of the schedule refresh.
 - League query param is the lowercase enum name (`world_cup`, not `world-cup`);
-  matching is case-insensitive via `valueOf(param.toUpperCase())`.
+  matching is case-insensitive and ignores spaces around it (`League.fromId`).
 
 ## Teardown
 
