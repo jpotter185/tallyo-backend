@@ -206,7 +206,7 @@ public class ScheduleRefreshService {
         if (league.isRetired()) {
             throw new InvalidRequestException("League " + league.getId() + " is retired and no longer updated");
         }
-        List<Game> games = espnService.fetchGames(league, year, shouldFetchStats);
+        List<Game> games = espnService.fetchYear(league, year, shouldFetchStats);
         gameWriter.keepCurrentTeams(games);
         gameWriter.saveGames(games);
         return games;

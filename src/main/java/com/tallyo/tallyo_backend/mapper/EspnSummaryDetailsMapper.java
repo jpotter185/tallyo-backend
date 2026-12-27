@@ -11,12 +11,17 @@ import com.tallyo.tallyo_backend.entity.Team;
 import com.tallyo.tallyo_backend.enums.League;
 import com.tallyo.tallyo_backend.enums.Sport;
 import com.tallyo.tallyo_backend.model.espn.box_score.EspnBoxscoreResponse;
+import org.springframework.stereotype.Component;
 import tools.jackson.databind.JsonNode;
 
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+
+import static com.tallyo.tallyo_backend.mapper.EspnJson.doubleOrNull;
+import static com.tallyo.tallyo_backend.mapper.EspnJson.intOrNull;
+import static com.tallyo.tallyo_backend.mapper.EspnJson.textOrNull;
 
 /**
  * Extracts stat leaders and scoring plays from ESPN summary payloads.
@@ -26,6 +31,7 @@ import java.util.Set;
  * sports; baseball summaries have no top-level leaders, so none are stored.
  * Until a game starts, its summary lists season leaders instead of the game's.
  */
+@Component
 public class EspnSummaryDetailsMapper {
 
     /** ESPN's state for the summary's game: "pre", "in" or "post". Null if the summary doesn't say. */
@@ -252,34 +258,5 @@ public class EspnSummaryDetailsMapper {
             return away.getAbbreviation();
         }
         return null;
-    }
-
-    private String textOrNull(JsonNode node) {
-        if (node.isMissingNode() || node.isNull() || !node.isValueNode()) {
-            return null;
-        }
-        String text = node.asText();
-        return text.isEmpty() ? null : text;
-    }
-
-    private Integer intOrNull(JsonNode node) {
-        if (node.isMissingNode() || node.isNull() || !node.isValueNode()) {
-            return null;
-        }
-        if (node.isNumber()) {
-            return node.asInt();
-        }
-        try {
-            return Integer.parseInt(node.asText().trim());
-        } catch (NumberFormatException e) {
-            return null;
-        }
-    }
-
-    private Double doubleOrNull(JsonNode node) {
-        if (node.isMissingNode() || node.isNull() || !node.isNumber()) {
-            return null;
-        }
-        return node.asDouble();
     }
 }

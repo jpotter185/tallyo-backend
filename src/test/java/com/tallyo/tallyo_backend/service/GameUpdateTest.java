@@ -20,6 +20,7 @@ import com.tallyo.tallyo_backend.repository.TeamRepository;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.mockito.InOrder;
+import org.mockito.stubbing.OngoingStubbing;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.support.TransactionTemplate;
 
@@ -33,9 +34,7 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.anyList;
-import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.inOrder;
@@ -124,6 +123,10 @@ class GameUpdateTest {
         assertThat(week1.getHomeTeam().getRecord()).isEqualTo("2-0");
     }
 
+    private OngoingStubbing<List<Game>> whenDayIsFetched(League league, String day) {
+        return when(espnService.fetchGames(league, LocalDate.parse(day), LocalDate.parse(day)));
+    }
+
     private Team team(int id, String record, String score) {
         return Team.builder().teamKey(new TeamKey(id, League.NFL)).record(record).score(score).build();
     }
@@ -140,13 +143,13 @@ class GameUpdateTest {
     @Test
     void onlyLeaguesWithLiveGamesAreFetched() {
         when(gameRepository.findLeaguesNeedingUpdate()).thenReturn(List.of("MLB"));
-        when(espnService.fetchGames(any(League.class), anyString(), anyString(), anyBoolean()))
+        when(espnService.fetchGames(any(League.class), any(), any()))
                 .thenReturn(List.of());
 
         liveGames.updateGamesForToday();
 
-        verify(espnService).fetchGames(eq(League.MLB), anyString(), anyString(), eq(false));
-        verify(espnService, never()).fetchGames(eq(League.NFL), anyString(), anyString(), anyBoolean());
+        verify(espnService).fetchGames(eq(League.MLB), any(), any());
+        verify(espnService, never()).fetchGames(eq(League.NFL), any(), any());
     }
 
     @Test
@@ -180,7 +183,7 @@ class GameUpdateTest {
         storedFinal.addStats(List.of(GameStat.builder()
                 .key(new GameStatKey(3, 10, "hits")).statValue("8").build()));
         when(gameRepository.findLeaguesNeedingUpdate()).thenReturn(List.of("MLB"));
-        when(espnService.fetchGames(eq(League.MLB), anyString(), anyString(), eq(false)))
+        when(espnService.fetchGames(eq(League.MLB), any(), any()))
                 .thenReturn(List.of(live, justFinished, alreadyFinal, scheduled, finalWithoutStats));
         stored(
                 game(1, "STATUS_IN_PROGRESS", false),
@@ -371,7 +374,7 @@ class GameUpdateTest {
         Game otherGameThatDay = Game.builder().id(8).league(League.NFL).gameStatus("STATUS_FINAL").gameState(GameState.FINAL)
                 .finalGame(true).isoDate(stuck.getIsoDate()).build();
         when(gameRepository.findUnfinishedStartedGames(any(), any())).thenReturn(List.of(stuck));
-        when(espnService.fetchGames(League.NFL, "20261123", "20261123", false))
+        whenDayIsFetched(League.NFL, "2026-11-23")
                 .thenReturn(List.of(otherGameThatDay, nowFinal));
         stored(stuck);
 
@@ -390,7 +393,7 @@ class GameUpdateTest {
 
         schedules.refreshDaily();
 
-        verify(espnService, never()).fetchGames(any(League.class), anyString(), anyString(), anyBoolean());
+        verify(espnService, never()).fetchGames(any(League.class), any(), any());
     }
 
     // Scheduled jobs run on a pool, so the live job and the schedule refresh can overlap.
@@ -401,7 +404,7 @@ class GameUpdateTest {
     void scheduleRefreshWaitsForLiveUpdateToFinishSaving() throws Exception {
         Game live = game(1, "STATUS_IN_PROGRESS", false);
         when(gameRepository.findLeaguesNeedingUpdate()).thenReturn(List.of("MLB"));
-        when(espnService.fetchGames(any(League.class), anyString(), anyString(), anyBoolean()))
+        when(espnService.fetchGames(any(League.class), any(), any()))
                 .thenReturn(List.of(live));
         when(espnService.fetchScheduleForRange(any(League.class), any(), any()))
                 .thenReturn(new EspnService.RangeFetchResult(List.of(), List.of()));
@@ -509,7 +512,7 @@ class GameUpdateTest {
         dailyRefreshSees(finishedGame(0, "11-3"), bareFinishedGame(3, "12-3"));
         when(gameRepository.findUnconfirmedFinals(any(), any(), any())).thenReturn(fetched.stream()
                 .map(game -> new UnconfirmedFinal(game.getId(), League.NFL, KICKOFF)).toList());
-        when(espnService.fetchGames(League.NFL, "20261225", "20261225", false)).thenReturn(fetched);
+        whenDayIsFetched(League.NFL, "2026-12-25").thenReturn(fetched);
 
         schedules.refreshDaily();
 
@@ -566,10 +569,10 @@ class GameUpdateTest {
                 // A placeholder that ESPN has since replaced.
                 new UnreadRanking(9, Instant.parse("2026-11-14T17:00:00Z")),
                 new UnreadRanking(8, Instant.parse("2026-11-07T17:00:00Z"))));
-        when(espnService.fetchGames(League.CFB, "20261114", "20261114", false)).thenReturn(List.of(
+        whenDayIsFetched(League.CFB, "2026-11-14").thenReturn(List.of(
                 Game.builder().id(7).homeRank(1).awayRank(99).build(),
                 Game.builder().id(70).homeRank(4).awayRank(5).build()));
-        when(espnService.fetchGames(League.CFB, "20261107", "20261107", false))
+        whenDayIsFetched(League.CFB, "2026-11-07")
                 .thenThrow(new RuntimeException("ESPN is down"));
 
         schedules.refreshDaily();
@@ -587,13 +590,13 @@ class GameUpdateTest {
         when(gameRepository.findGamesWithoutRankings(League.CFB, NOW)).thenReturn(
                 java.util.stream.IntStream.range(0, 30)
                         .mapToObj(i -> new UnreadRanking(i, KICKOFF.minus(Duration.ofDays(i)))).toList());
-        when(espnService.fetchGames(eq(League.CFB), anyString(), anyString(), eq(false)))
+        when(espnService.fetchGames(eq(League.CFB), any(), any()))
                 .thenThrow(new RuntimeException("ESPN is down"));
 
         schedules.refreshDaily();
 
         verify(espnService, org.mockito.Mockito.times(5))
-                .fetchGames(eq(League.CFB), anyString(), anyString(), eq(false));
+                .fetchGames(eq(League.CFB), any(), any());
     }
 
     @Test
@@ -675,7 +678,7 @@ class GameUpdateTest {
     private void liveJobSees(Game stored, Game fetched) {
         time = Clock.fixed(NOW, ZoneOffset.UTC);
         when(gameRepository.findLeaguesNeedingUpdate()).thenReturn(List.of("NFL"));
-        when(espnService.fetchGames(eq(League.NFL), anyString(), anyString(), eq(false))).thenReturn(List.of(fetched));
+        when(espnService.fetchGames(eq(League.NFL), any(), any())).thenReturn(List.of(fetched));
         stored(stored);
     }
 
@@ -685,7 +688,7 @@ class GameUpdateTest {
                 .thenReturn(new EspnService.RangeFetchResult(List.of(), List.of()));
         when(gameRepository.findUnconfirmedFinals(any(), any(), any()))
                 .thenReturn(List.of(new UnconfirmedFinal(1, League.NFL, KICKOFF)));
-        when(espnService.fetchGames(League.NFL, "20261225", "20261225", false)).thenReturn(List.of(fetched));
+        whenDayIsFetched(League.NFL, "2026-12-25").thenReturn(List.of(fetched));
         stored(stored);
     }
 

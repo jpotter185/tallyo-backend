@@ -32,6 +32,9 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
+import static com.tallyo.tallyo_backend.mapper.EspnJson.intOrNull;
+import static com.tallyo.tallyo_backend.mapper.EspnJson.textOrNull;
+
 /**
  * Current NFL injury designations and QB depth charts, refreshed from ESPN.
  *
@@ -255,26 +258,6 @@ public class InjuryServiceImpl implements InjuryService {
     private String depthChartUrl(League league, int season, int teamId) {
         return String.format("%s/%s/leagues/%s/seasons/%d/teams/%d/depthcharts",
                 espnApiProperties.getCoreBaseUrl(), league.getSport().getValue(), league.getValue(), season, teamId);
-    }
-
-    private static String textOrNull(JsonNode node) {
-        if (node.isMissingNode() || node.isNull() || !node.isValueNode()) {
-            return null;
-        }
-        String text = node.asText();
-        return text.isEmpty() ? null : text;
-    }
-
-    private static Integer intOrNull(JsonNode node) {
-        String text = textOrNull(node);
-        if (text == null) {
-            return null;
-        }
-        try {
-            return Integer.parseInt(text.trim());
-        } catch (NumberFormatException e) {
-            return null;
-        }
     }
 
     // ESPN omits seconds ("2026-09-22T22:16Z"), which Instant.parse rejects.

@@ -4,12 +4,14 @@ import com.tallyo.tallyo_backend.entity.GameStat;
 import com.tallyo.tallyo_backend.entity.GameStatKey;
 import com.tallyo.tallyo_backend.model.espn.box_score.Statistic;
 import com.tallyo.tallyo_backend.model.espn.box_score.Team;
+import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+@Component
 public class EspnBoxScoreMapper {
 
     // Baseball summaries nest team stats in groups (batting/pitching/fielding)

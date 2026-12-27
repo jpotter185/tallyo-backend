@@ -14,7 +14,6 @@ import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -64,15 +63,13 @@ public class LiveGameService {
             return;
         }
         long startTime = System.currentTimeMillis();
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd");
-        String yesterday = LocalDate.now(clock).minusDays(1).format(formatter);
-        String today = LocalDate.now(clock).format(formatter);
+        LocalDate today = LocalDate.now(clock);
         int updatedGameCount = 0;
         // Each league is isolated so one league's ESPN failure (rate limiting,
         // upstream errors, etc.) can't starve the rest of the leagues of updates.
         for (League league : leagues) {
             try {
-                List<Game> games = espnService.fetchGames(league, yesterday, today, false);
+                List<Game> games = espnService.fetchGames(league, today.minusDays(1), today);
                 updatedGameCount += gameWriter.withLock(() -> updateLiveGames(league, games));
             } catch (Exception e) {
                 logger.error("Error updating games for league {}:", league, e);
