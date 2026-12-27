@@ -41,14 +41,6 @@ public class GameController {
         this.gameResponseMapper = gameResponseMapper;
     }
 
-    private League getLeagueEnumFromString(String league) {
-        try {
-            return League.valueOf(league.toUpperCase());
-        } catch (IllegalArgumentException e) {
-            throw new InvalidRequestException("Invalid league");
-        }
-    }
-
     // A larger size gets the largest page there is, so an unbounded one can't load a whole league.
     private static Pageable pageable(int page, int size) {
         if (page < 0 || size < 1) {
@@ -65,24 +57,21 @@ public class GameController {
 
     @GetMapping("/dates")
     public List<String> getLeagueDates(
-            @RequestParam String league,
+            @RequestParam League league,
             @RequestParam(defaultValue = "America/New_York") String userTimeZone) {
-        League leagueEnum = getLeagueEnumFromString(league);
-        return calendarService.getGameDates(leagueEnum, userTimeZone);
+        return calendarService.getGameDates(league, userTimeZone);
     }
 
     @GetMapping("/context")
     public CurrentContext getCurrentContext(
-            @RequestParam String league,
+            @RequestParam League league,
             @RequestParam(defaultValue = "America/New_York") String userTimeZone) {
-        League leagueEnum = getLeagueEnumFromString(league);
-
-        return calendarService.getCurrentContext(leagueEnum, userTimeZone);
+        return calendarService.getCurrentContext(league, userTimeZone);
     }
 
     @GetMapping
     public PageResponse<GameResponse> getGames(
-            @RequestParam String league,
+            @RequestParam League league,
             @RequestParam(defaultValue = "0") Integer year,
             @RequestParam(defaultValue = "0") Integer seasonType,
             @RequestParam(defaultValue = "0") Integer week,
@@ -91,16 +80,15 @@ public class GameController {
             @RequestParam(defaultValue = "") String date,
             @RequestParam(defaultValue = "America/New_York") String userTimeZone
     ) {
-        League leagueEnum = getLeagueEnumFromString(league);
         Pageable pageable = pageable(page, size);
-        Page<Game> pages = gameService.getGames(leagueEnum, year, seasonType, week, date, userTimeZone, pageable);
+        Page<Game> pages = gameService.getGames(league, year, seasonType, week, date, userTimeZone, pageable);
         return new PageResponse<>(pages.map(gameResponseMapper::toResponse));
 
     }
 
     @GetMapping("/current")
     public PageResponse<GameResponse> getCurrentWeekGames(
-            @RequestParam String league,
+            @RequestParam League league,
             @RequestParam(required = false) Integer year,
             @RequestParam(required = false) Integer seasonType,
             @RequestParam(required = false) Integer week,
@@ -108,12 +96,10 @@ public class GameController {
             @RequestParam(defaultValue = "100") Integer size,
             @RequestParam(defaultValue = "0") Integer page
     ) {
-
-        League leagueEnum = getLeagueEnumFromString(league);
         Pageable pageable = pageable(page, size);
 
-        CurrentContext context = calendarService.getCurrentContext(leagueEnum, userTimeZone);
-        Page<Game> pages = gameService.getCurrentGames(leagueEnum, context, userTimeZone, pageable);
+        CurrentContext context = calendarService.getCurrentContext(league, userTimeZone);
+        Page<Game> pages = gameService.getCurrentGames(league, context, userTimeZone, pageable);
         return new PageResponse<>(pages.map(gameResponseMapper::toResponse));
     }
 
@@ -123,13 +109,12 @@ public class GameController {
     }
 
     @PostMapping
-    public UpdateResponse updateGames(@RequestParam String league,
+    public UpdateResponse updateGames(@RequestParam League league,
                                       @RequestParam(defaultValue = "0") int year,
                                       @RequestParam(defaultValue = "false") boolean shouldFetchStats) {
 
         long startTime = System.currentTimeMillis();
-        League leagueEnum = getLeagueEnumFromString(league);
-        List<Game> games = scheduleRefreshService.updateGames(leagueEnum, year, shouldFetchStats);
+        List<Game> games = scheduleRefreshService.updateGames(league, year, shouldFetchStats);
 
         long endTime = System.currentTimeMillis();
         long duration = endTime - startTime;

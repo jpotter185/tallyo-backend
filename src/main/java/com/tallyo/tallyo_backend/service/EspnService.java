@@ -92,7 +92,7 @@ public class EspnService {
             boolean isPregame = PREGAME_STATE.equals(espnSummaryDetailsMapper.toGameState(summary));
             game.addLeaders(isPregame ? List.of() : espnSummaryDetailsMapper.toLeaders(summary, game.getId()));
             game.addScoringPlays(espnSummaryDetailsMapper.toScoringPlays(summary, league, game));
-            if (league.isSupportsPlayerStats()) {
+            if (league.supportsPlayerStats()) {
                 game.addPlayers(espnSummaryDetailsMapper.toPlayers(summary, game.getId()));
             }
         } catch (Exception e) {

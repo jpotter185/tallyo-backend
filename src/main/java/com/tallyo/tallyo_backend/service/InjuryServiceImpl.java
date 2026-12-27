@@ -44,7 +44,6 @@ import java.util.stream.Collectors;
 public class InjuryServiceImpl implements InjuryService {
 
     private static final Logger logger = LoggerFactory.getLogger(InjuryServiceImpl.class);
-    private static final Set<League> SUPPORTED = EnumSet.of(League.NFL);
     private static final Pattern ATHLETE_ID = Pattern.compile("/athletes/(\\d+)");
 
     private final RestTemplate restTemplate;
@@ -80,7 +79,10 @@ public class InjuryServiceImpl implements InjuryService {
     // An exception escaping an ApplicationReadyEvent listener would fail startup, so an
     // ESPN outage must never propagate out of here.
     private void refreshAllSafely() {
-        for (League league : SUPPORTED) {
+        for (League league : League.active()) {
+            if (!league.supportsInjuries()) {
+                continue;
+            }
             try {
                 refreshInjuries(league);
             } catch (Exception e) {
@@ -235,7 +237,7 @@ public class InjuryServiceImpl implements InjuryService {
     }
 
     private void requireSupported(League league) {
-        if (!SUPPORTED.contains(league)) {
+        if (!league.supportsInjuries()) {
             throw new InvalidRequestException("Injuries not supported for league: " + league.getId());
         }
     }

@@ -35,7 +35,7 @@ public class StandingsServiceImpl implements StandingsService {
     @Override
     @Cacheable(value = "standings", key = "#league.name()", unless = "#result.isEmpty()")
     public List<StandingsGroupResponse> getStandings(League league) {
-        if (!league.isSupportsStandings()) {
+        if (!league.supportsStandings()) {
             throw new InvalidRequestException("Standings not supported for league: " + league.getId());
         }
         List<String> urls = standingsProperties.getUrlsForLeague(league.getId());
