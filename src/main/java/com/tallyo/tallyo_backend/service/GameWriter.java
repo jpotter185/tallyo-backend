@@ -22,7 +22,7 @@ import java.util.concurrent.locks.ReentrantLock;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
-/** Saves and deletes games without losing what is stored with them: stats, plays, players and team records. */
+/** Saves and deletes games without losing what is stored with them: stats, plays, players and teams. */
 @Component
 public class GameWriter {
 

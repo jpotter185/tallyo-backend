@@ -247,8 +247,9 @@ When API behavior changes:
 
 1. Update backend code.
 2. Update `openapi.yaml`.
-3. Regenerate frontend API types in the Tallyo frontend repo.
-4. Deploy an addition to the backend first, and a removal to the frontend first.
+3. For a removal, first merge a frontend change that stops using the field or endpoint.
+4. Deploy the backend.
+5. Regenerate the frontend's API types right after. Its contract check fails until then.
 
 ## CORS
 

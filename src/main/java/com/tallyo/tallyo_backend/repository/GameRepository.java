@@ -239,7 +239,7 @@ public interface GameRepository extends JpaRepository<Game, Integer> {
 
     // Start time of each team's newest stored game (scheduled ones included), as
     // [teamId, Instant] rows, one query per side. Used to keep an older game
-    // (a backfill or repair) from overwriting a team's current record.
+    // (a backfill or repair) from overwriting a team's current name and logo.
     @Query("SELECT g.homeTeam.teamKey.teamId, MAX(g.isoDate) FROM Game g " +
             "WHERE g.league = :league " +
             "AND g.homeTeam.teamKey.teamId IN :teamIds " +
