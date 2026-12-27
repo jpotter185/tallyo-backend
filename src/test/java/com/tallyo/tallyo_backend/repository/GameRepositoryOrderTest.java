@@ -149,7 +149,7 @@ class GameRepositoryOrderTest {
 
         // The leagues to poll, the stored state, the game and its four kinds of details.
         assertThat(statistics.getPrepareStatementCount()).isLessThanOrEqualTo(8);
-        assertThat(gameRepository.findById(1L).orElseThrow().getStats()).hasSize(30);
+        assertThat(gameRepository.findById(1).orElseThrow().getStats()).hasSize(30);
     }
 
     private static Game withStats(int id, Instant start, int count) {
@@ -278,7 +278,7 @@ class GameRepositoryOrderTest {
         gameRepository.saveAndFlush(inWeek(3, game(3, "STATUS_SECOND_HALF", false, now.minus(Duration.ofHours(1)))));
         assertThat(contextWeek(now)).isEqualTo(3);
 
-        gameRepository.deleteAllById(List.of(3L, 4L, 5L));
+        gameRepository.deleteAllById(List.of(3, 4, 5));
         gameRepository.flush();
         assertThat(contextWeek(now)).isEqualTo(2);
     }

@@ -1,6 +1,5 @@
 package com.tallyo.tallyo_backend.entity;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -20,7 +19,6 @@ public class GameLeader {
     @ManyToOne
     @MapsId("gameId")
     @JoinColumn(name = "game_id", nullable = false)
-    @JsonBackReference
     private Game game;
 
     private String displayName;

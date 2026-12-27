@@ -41,7 +41,7 @@ class GameDetailsOrderTest {
                 leader(34, "totalTackles"), leader(21, "passingYards"), leader(21, "receivingYards"),
                 leader(34, "someNewStat"), leader(34, "passingYards"), leader(34, "sacks"),
                 leader(21, "rushingYards"), leader(34, "rushingYards")));
-        when(gameRepository.findById((long) GAME_ID)).thenReturn(Optional.of(game));
+        when(gameRepository.findById(GAME_ID)).thenReturn(Optional.of(game));
 
         GameDetailsResponse details = service.getGameDetails(GAME_ID);
 
@@ -86,7 +86,7 @@ class GameDetailsOrderTest {
         Game game = new Game();
         game.setId(GAME_ID);
         game.setGameState(state);
-        when(gameRepository.findById((long) GAME_ID)).thenReturn(Optional.of(game));
+        when(gameRepository.findById(GAME_ID)).thenReturn(Optional.of(game));
         when(seasonLeaderService.findForGame(game)).thenReturn(List.of(TeamSeasonLeader.builder()
                 .key(new TeamSeasonLeaderKey(League.NFL, 21, "rushingYards"))
                 .playerName("Season Rusher")
@@ -101,7 +101,7 @@ class GameDetailsOrderTest {
         game.addPlayers(List.of(
                 player(21, "defensive"), player(34, "defensive"), player(21, "kicking"),
                 player(21, "receiving"), player(21, "passing"), player(34, "passing"), player(21, "rushing")));
-        when(gameRepository.findById((long) GAME_ID)).thenReturn(Optional.of(game));
+        when(gameRepository.findById(GAME_ID)).thenReturn(Optional.of(game));
 
         GameDetailsResponse details = service.getGameDetails(GAME_ID);
 
@@ -138,7 +138,7 @@ class GameDetailsOrderTest {
         Game game = new Game();
         game.setId(GAME_ID);
         game.addPlayers(List.of(player(1, "pitching"), player(1, "batting")));
-        when(gameRepository.findById((long) GAME_ID)).thenReturn(Optional.of(game));
+        when(gameRepository.findById(GAME_ID)).thenReturn(Optional.of(game));
 
         assertThat(service.getGameDetails(GAME_ID).getPlayers())
                 .extracting(PlayerStatGroupResponse::getCategory).containsExactly("batting", "pitching");

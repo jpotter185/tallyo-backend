@@ -283,7 +283,7 @@ public class GameRepairService {
         List<Integer> changed = new ArrayList<>();
         Integer saved = transactionTemplate.execute(status -> {
             Map<Integer, Game> stored = gameRepository.findAllById(
-                            games.stream().map(game -> (long) game.getId()).toList()).stream()
+                            games.stream().map(Game::getId).toList()).stream()
                     .collect(Collectors.toMap(Game::getId, game -> game));
             GameWriter.loadDetails(List.copyOf(stored.values()));
             List<Game> toSave = games.stream()

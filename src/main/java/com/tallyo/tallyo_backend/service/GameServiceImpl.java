@@ -72,7 +72,7 @@ public class GameServiceImpl implements GameService {
     @Override
     @Transactional(readOnly = true)
     public GameDetailsResponse getGameDetails(int gameId) {
-        Game game = gameRepository.findById((long) gameId)
+        Game game = gameRepository.findById(gameId)
                 .orElseThrow(() -> new ResourceNotFoundException("Game not found: " + gameId));
         return gameDetailsMapper.toResponse(game,
                 game.isAwaitingPlay() ? seasonLeaderService.findForGame(game) : List.of());
