@@ -31,6 +31,10 @@ spring:
       ddl-auto: update
     show-sql: false
     open-in-view: false
+    properties:
+      hibernate:
+        # Loads teams and stats for up to this many games in one query, not one query per game.
+        default_batch_fetch_size: 100
 
 espn:
   api:

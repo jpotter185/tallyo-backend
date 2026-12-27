@@ -1,7 +1,6 @@
 package com.tallyo.tallyo_backend.mapper;
 
 import com.tallyo.tallyo_backend.entity.Game;
-import com.tallyo.tallyo_backend.entity.GameOdd;
 import com.tallyo.tallyo_backend.entity.Team;
 import com.tallyo.tallyo_backend.entity.TeamKey;
 import com.tallyo.tallyo_backend.enums.GameState;
@@ -59,14 +58,13 @@ public class EspnGameMapper {
             return null;
         }
 
-        GameOdd odds = buildGameOdd(event, competition);
         Status status = competition.getStatus();
 
-        Game game = Game.builder()
+        return Game.builder()
                 .id(Integer.parseInt(event.getId()))
                 .league(league)
                 .homeTeam(homeTeam)
-                .gameOdd(odds)
+                .spreadText(getSpreadText(competition))
                 .homeRecordAtTimeOfGame(homeTeam.getRecord())
                 .awayTeam(awayTeam)
                 .awayRecordAtTimeOfGame(awayTeam.getRecord())
@@ -155,15 +153,10 @@ public class EspnGameMapper {
                         .map(Situation::getPossessionText)
                         .orElse(""))
                 .build();
-
-        if (odds != null) {
-            odds.setGame(game);
-        }
-        return game;
     }
 
-    private GameOdd buildGameOdd(Event event, Competition competition) {
-        String spreadText = Optional.ofNullable(competition.getOdds())
+    private String getSpreadText(Competition competition) {
+        return Optional.ofNullable(competition.getOdds())
                 .orElse(List.of())
                 .stream()
                 .filter(Objects::nonNull)
@@ -171,15 +164,6 @@ public class EspnGameMapper {
                 .filter(Objects::nonNull)
                 .findFirst()
                 .orElse(null);
-
-        if (spreadText == null) {
-            return null;
-        }
-
-        GameOdd odds = new GameOdd();
-        odds.setId(Integer.parseInt(event.getId()));
-        odds.setSpreadText(spreadText);
-        return odds;
     }
 
     private String firstLinkHref(Event event) {

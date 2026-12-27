@@ -6,10 +6,8 @@ import com.tallyo.tallyo_backend.dto.InjuryReportResponse;
 import com.tallyo.tallyo_backend.dto.LeagueMetadataResponse;
 import com.tallyo.tallyo_backend.dto.StandingsGroupResponse;
 import com.tallyo.tallyo_backend.dto.TeamInjuryReportResponse;
-import com.tallyo.tallyo_backend.entity.Game;
 import com.tallyo.tallyo_backend.enums.League;
 import com.tallyo.tallyo_backend.exception.InvalidRequestException;
-import com.tallyo.tallyo_backend.mapper.GameResponseMapper;
 import com.tallyo.tallyo_backend.service.CalendarService;
 import com.tallyo.tallyo_backend.service.GameService;
 import com.tallyo.tallyo_backend.service.InjuryService;
@@ -35,8 +33,6 @@ public class TallyoMcpTools {
     static final String DEFAULT_TIME_ZONE = "America/New_York";
     static final int DEFAULT_LIMIT = 50;
     static final int MAX_LIMIT = 300;
-    /** Upper bound on games read per search (more than any league-season); see find_games. */
-    static final int SCAN_LIMIT = 3000;
 
     private static final String LEAGUE_DESCRIPTION =
             "League code: nfl, cfb (college football), nhl, mls, or mlb";
@@ -47,16 +43,13 @@ public class TallyoMcpTools {
     private final CalendarService calendarService;
     private final StandingsService standingsService;
     private final InjuryService injuryService;
-    private final GameResponseMapper gameResponseMapper;
 
     public TallyoMcpTools(GameService gameService, CalendarService calendarService,
-                          StandingsService standingsService, InjuryService injuryService,
-                          GameResponseMapper gameResponseMapper) {
+                          StandingsService standingsService, InjuryService injuryService) {
         this.gameService = gameService;
         this.calendarService = calendarService;
         this.standingsService = standingsService;
         this.injuryService = injuryService;
-        this.gameResponseMapper = gameResponseMapper;
     }
 
     @McpTool(name = "list_leagues",
@@ -90,7 +83,7 @@ public class TallyoMcpTools {
         CurrentContext context = calendarService.getCurrentContext(l, tz);
         List<GameSummary> games = gameService
                 .getCurrentGames(l, context, tz, PageRequest.of(0, MAX_LIMIT))
-                .map(this::summary).stream()
+                .map(GameSummary::from).stream()
                 .sorted(Comparator.comparing(GameSummary::start, Comparator.nullsLast(Comparator.naturalOrder())))
                 .toList();
         return new GameSearchResult(games.size(), games.size(), false, games);
@@ -118,17 +111,11 @@ public class TallyoMcpTools {
             @McpToolParam(description = TIME_ZONE_DESCRIPTION, required = false) String timeZone) {
         League l = league(league);
         int cap = limit == null ? DEFAULT_LIMIT : Math.max(1, Math.min(limit, MAX_LIMIT));
-        // The shared query orders live, then upcoming, then finished games (for the UI), so read
-        // the matches and put them in kickoff order here.
-        var page = gameService.getGames(l, orZero(year), orZero(seasonType), orZero(week),
-                date == null ? "" : date.trim(), timeZone(timeZone), PageRequest.of(0, SCAN_LIMIT));
-        List<GameSummary> games = page.map(this::summary).stream()
-                .filter(g -> team == null || team.isBlank() || involves(g, team.trim()))
-                .sorted(Comparator.comparing(GameSummary::start, Comparator.nullsLast(Comparator.naturalOrder())))
-                .toList();
-        long matched = team == null || team.isBlank() ? page.getTotalElements() : games.size();
-        List<GameSummary> returned = games.stream().limit(cap).toList();
-        return new GameSearchResult((int) matched, returned.size(), matched > returned.size(), returned);
+        var page = gameService.searchGames(l, orZero(year), orZero(seasonType), orZero(week),
+                date == null ? "" : date.trim(), timeZone(timeZone), team == null ? "" : team.trim(), cap);
+        List<GameSummary> games = page.map(GameSummary::from).getContent();
+        int matched = (int) page.getTotalElements();
+        return new GameSearchResult(matched, games.size(), matched > games.size(), games);
     }
 
     @McpTool(name = "get_game_details",
@@ -204,18 +191,5 @@ public class TallyoMcpTools {
 
     private static int orZero(Integer value) {
         return value == null ? 0 : value;
-    }
-
-    static boolean involves(GameSummary game, String team) {
-        return matches(game.home(), team) || matches(game.away(), team);
-    }
-
-    private static boolean matches(GameSummary.Team t, String team) {
-        return t != null && (team.equalsIgnoreCase(t.abbreviation())
-                || (t.name() != null && t.name().toLowerCase(Locale.ROOT).contains(team.toLowerCase(Locale.ROOT))));
-    }
-
-    private GameSummary summary(Game game) {
-        return GameSummary.from(gameResponseMapper.toResponse(game));
     }
 }
