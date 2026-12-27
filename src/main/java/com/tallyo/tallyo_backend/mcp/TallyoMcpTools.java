@@ -20,7 +20,6 @@ import org.springframework.stereotype.Component;
 
 import java.util.Comparator;
 import java.util.List;
-import java.util.Locale;
 
 /**
  * Read-only MCP tools over tallyo's stored ESPN data, served at /mcp (see SecurityConfig for
@@ -178,11 +177,8 @@ public class TallyoMcpTools {
         if (code == null || code.isBlank()) {
             throw new InvalidRequestException("league is required: nfl, cfb, nhl, mls, or mlb");
         }
-        try {
-            return League.valueOf(code.trim().toUpperCase(Locale.ROOT));
-        } catch (IllegalArgumentException e) {
-            throw new InvalidRequestException("Unknown league '" + code + "': use nfl, cfb, nhl, mls, or mlb");
-        }
+        return League.fromId(code).orElseThrow(() ->
+                new InvalidRequestException("Unknown league '" + code + "': use nfl, cfb, nhl, mls, or mlb"));
     }
 
     private static String timeZone(String tz) {

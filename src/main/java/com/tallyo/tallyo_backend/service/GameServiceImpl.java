@@ -4,6 +4,7 @@ import com.tallyo.tallyo_backend.dto.CurrentContext;
 import com.tallyo.tallyo_backend.dto.GameDetailsResponse;
 import com.tallyo.tallyo_backend.entity.Game;
 import com.tallyo.tallyo_backend.enums.League;
+import com.tallyo.tallyo_backend.enums.Sport.ContextMode;
 import com.tallyo.tallyo_backend.exception.ResourceNotFoundException;
 import com.tallyo.tallyo_backend.mapper.GameDetailsMapper;
 import com.tallyo.tallyo_backend.repository.GameRepository;
@@ -56,13 +57,13 @@ public class GameServiceImpl implements GameService {
     @Override
     @Transactional(readOnly = true)
     public Page<Game> getCurrentGames(League league, CurrentContext context, String timezone, Pageable pageable) {
-        String dateFilter = "date".equals(league.getContextMode()) ? context.getDate() : "";
+        boolean bySeason = league.getSport().getContextMode() == ContextMode.SEASON;
         return getGames(
                 league,
-                league.isSupportsYearFilter() ? context.getYear() : 0,
+                bySeason ? context.getYear() : 0,
                 context.getSeasonType(),
-                league.isSupportsWeekFilter() ? context.getWeek() : 0,
-                dateFilter,
+                bySeason ? context.getWeek() : 0,
+                bySeason ? "" : context.getDate(),
                 timezone,
                 pageable
         );
