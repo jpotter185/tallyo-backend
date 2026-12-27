@@ -201,8 +201,10 @@ components:
           $ref: '#/components/schemas/TeamStats'
         homeWinPercentage:
           type: string
+          description: ESPN's chance of the home team winning, from 0 to 1 (football and baseball, live games only)
         awayWinPercentage:
           type: string
+          description: ESPN's chance of the away team winning, from 0 to 1. The two can add up to less than 1, since a game can end in a tie.
         finalGame:
           type: boolean
         final:
