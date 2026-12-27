@@ -33,7 +33,7 @@ import java.util.List;
 import java.util.stream.IntStream;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
@@ -137,7 +137,7 @@ class GameRepositoryOrderTest {
         entityManager.clear();
         PlatformTransactionManager joinsTestTransaction = mock(PlatformTransactionManager.class);
         EspnService espn = mock(EspnService.class);
-        when(espn.fetchGames(eq(League.MLS), anyString(), anyString(), eq(false)))
+        when(espn.fetchGames(eq(League.MLS), any(), any()))
                 .thenReturn(List.of(withStats(1, start, 30)));
         var statistics = entityManager.getEntityManagerFactory().unwrap(SessionFactory.class).getStatistics();
         statistics.clear();

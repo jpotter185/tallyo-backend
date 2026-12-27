@@ -20,6 +20,7 @@ import org.springframework.web.client.RestTemplate;
 import java.time.LocalDate;
 import java.time.Year;
 import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -32,51 +33,86 @@ public class EspnService {
     private static final Logger logger = LoggerFactory.getLogger(EspnService.class);
     private static final String PREGAME_STATE = "pre";
 
+    private static final DateTimeFormatter SCOREBOARD_DATE = DateTimeFormatter.ofPattern("yyyyMMdd");
+
     private final RestTemplate restTemplate;
-
     private final EspnApiProperties espnApiProperties;
+    private final EspnGameMapper espnGameMapper;
+    private final EspnBoxScoreMapper espnBoxScoreMapper;
+    private final EspnSummaryDetailsMapper espnSummaryDetailsMapper;
 
-    EspnGameMapper espnGameMapper = new EspnGameMapper();
-    EspnBoxScoreMapper espnBoxScoreMapper = new EspnBoxScoreMapper();
-    EspnSummaryDetailsMapper espnSummaryDetailsMapper = new EspnSummaryDetailsMapper();
-
-
-    public EspnService(RestTemplate restTemplate, EspnApiProperties espnApiProperties) {
+    public EspnService(RestTemplate restTemplate, EspnApiProperties espnApiProperties, EspnGameMapper espnGameMapper,
+                       EspnBoxScoreMapper espnBoxScoreMapper, EspnSummaryDetailsMapper espnSummaryDetailsMapper) {
         this.restTemplate = restTemplate;
         this.espnApiProperties = espnApiProperties;
+        this.espnGameMapper = espnGameMapper;
+        this.espnBoxScoreMapper = espnBoxScoreMapper;
+        this.espnSummaryDetailsMapper = espnSummaryDetailsMapper;
     }
 
-    // ESPN's scoreboard endpoint now rejects the "dates=START-END" range syntax
-    // outright (400 "Failed to get events endpoint.") even for a single-day
-    // range like "X-X" -- only a bare "dates=X" is accepted. Query each day in
-    // [startDate, endDate] separately and merge, deduping by game id in case a
-    // game is returned from more than one day's scoreboard.
-    public List<Game> fetchGames(League league, String startDate, String endDate, boolean shouldFetchStats) {
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd");
-        LocalDate start = LocalDate.parse(startDate, formatter);
-        LocalDate end = LocalDate.parse(endDate, formatter);
-
+    /** The games of each day, start and end included. Throws if a day can't be read. */
+    public List<Game> fetchGames(League league, LocalDate start, LocalDate end) {
         Map<Integer, Game> gamesById = new LinkedHashMap<>();
-        for (LocalDate date = start; !date.isAfter(end); date = date.plusDays(1)) {
-            String gamesUrl = String.format("%s/%s/%s/scoreboard?limit=%d&dates=%s",
-                    espnApiProperties.getBaseUrl(),
-                    league.getSport().getValue(),
-                    league.getValue(),
-                    espnApiProperties.getScoreboard().getLimit(),
-                    date.format(formatter));
-            EspnScoreboardResponse espnScoreboardResponse = fetchGamesForUrl(gamesUrl);
-            if (espnScoreboardResponse != null) {
-                espnScoreboardResponse.getEvents().stream()
-                        .map(event -> espnGameMapper.toGame(event, league))
-                        .filter(Objects::nonNull)
-                        .forEach(game -> gamesById.put(game.getId(), game));
+        start.datesUntil(end.plusDays(1)).forEach(day ->
+                fetchDay(league, day).forEach(game -> gamesById.put(game.getId(), game)));
+        return new ArrayList<>(gamesById.values());
+    }
+
+    /** Games fetched for each day of a range, plus the days that couldn't be read. */
+    public record RangeFetchResult(List<Game> games, List<LocalDate> failedDays) {
+    }
+
+    /**
+     * Like fetchGames, but a day that can't be read (a transient ESPN error) is skipped instead
+     * of throwing away every other day's games. The failed days are returned so callers can
+     * avoid acting on their absence.
+     */
+    public RangeFetchResult fetchScheduleForRange(League league, LocalDate start, LocalDate end) {
+        Map<Integer, Game> gamesById = new LinkedHashMap<>();
+        List<LocalDate> failedDays = new ArrayList<>();
+        for (LocalDate day = start; !day.isAfter(end); day = day.plusDays(1)) {
+            try {
+                fetchDay(league, day).forEach(game -> gamesById.put(game.getId(), game));
+            } catch (Exception e) {
+                failedDays.add(day);
             }
         }
-        List<Game> games = new ArrayList<>(gamesById.values());
-        if (shouldFetchStats) {
+        if (!failedDays.isEmpty()) {
+            logger.warn("Skipped {} of {} {} scoreboard days that failed to fetch: {}",
+                    failedDays.size(), ChronoUnit.DAYS.between(start, end) + 1, league, failedDays);
+        }
+        return new RangeFetchResult(new ArrayList<>(gamesById.values()), failedDays);
+    }
+
+    /** A whole year of a league, this year for 0, without the days that can't be read. */
+    public List<Game> fetchYear(League league, int year, boolean withStats) {
+        int resolvedYear = year == 0 ? Year.now().getValue() : year;
+        List<Game> games = fetchScheduleForRange(league,
+                LocalDate.of(resolvedYear, 1, 1), LocalDate.of(resolvedYear, 12, 31)).games();
+        if (withStats) {
             games.forEach(game -> attachStatsToGame(game, league));
         }
         return games;
+    }
+
+    // One request a day, because ESPN's scoreboard answers 400 to a "dates=START-END" range,
+    // even for one day. A game can be on more than one day's scoreboard.
+    private List<Game> fetchDay(League league, LocalDate day) {
+        String url = leagueUrl(league) + String.format("/scoreboard?limit=%d&dates=%s",
+                espnApiProperties.getScoreboard().getLimit(), day.format(SCOREBOARD_DATE));
+        try {
+            EspnScoreboardResponse scoreboard = restTemplate.getForObject(url, EspnScoreboardResponse.class);
+            if (scoreboard == null || scoreboard.getEvents() == null) {
+                return List.of();
+            }
+            return scoreboard.getEvents().stream()
+                    .map(event -> espnGameMapper.toGame(event, league))
+                    .filter(Objects::nonNull)
+                    .toList();
+        } catch (Exception e) {
+            logger.error("Failed to fetch/parse ESPN scoreboard from {}", url, e);
+            throw e;
+        }
     }
 
     // Fetches the game's ESPN summary (one request) and attaches its stats,
@@ -106,66 +142,6 @@ public class EspnService {
         }
     }
 
-    public List<Game> fetchGames(League league, int year, boolean shouldFetchStats) {
-        int resolvedYear = year == 0 ? Year.now().getValue() : year;
-        List<Game> games = fetchGamesForRange(league,
-                LocalDate.of(resolvedYear, 1, 1),
-                LocalDate.of(resolvedYear, 12, 31));
-        if (shouldFetchStats) {
-            games.forEach(game -> attachStatsToGame(game, league));
-        }
-        return games;
-    }
-
-    // ESPN's scoreboard endpoint rejects "dates=START-END" range syntax outright
-    // (see fetchGames(String, String, boolean) above), so a season backfill has
-    // to walk day by day too. A single day never comes close to the 1000-event
-    // cap that used to require bisecting, so that logic is no longer needed.
-    // A day that fails to fetch is skipped (see fetchScheduleForRange).
-    public List<Game> fetchGamesForRange(League league, LocalDate startDate, LocalDate endDate) {
-        return fetchScheduleForRange(league, startDate, endDate).games();
-    }
-
-    // Games fetched for each day of a range, plus the days whose request failed.
-    public record RangeFetchResult(List<Game> games, List<LocalDate> failedDays) {
-    }
-
-    // Like fetchGamesForRange, but one failed day (a transient ESPN error) is
-    // logged and skipped instead of throwing away every other day's games. The
-    // failed days are returned so callers can avoid acting on their absence.
-    public RangeFetchResult fetchScheduleForRange(League league, LocalDate startDate, LocalDate endDate) {
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd");
-        int limit = espnApiProperties.getScoreboard().getLimit();
-        Map<Integer, Game> gamesById = new LinkedHashMap<>();
-        List<LocalDate> failedDays = new ArrayList<>();
-        for (LocalDate date = startDate; !date.isAfter(endDate); date = date.plusDays(1)) {
-            String gamesUrl = String.format("%s/%s/%s/scoreboard?limit=%d&dates=%s",
-                    espnApiProperties.getBaseUrl(),
-                    league.getSport().getValue(),
-                    league.getValue(),
-                    limit,
-                    date.format(formatter));
-            EspnScoreboardResponse espnScoreboardResponse;
-            try {
-                espnScoreboardResponse = fetchGamesForUrl(gamesUrl);
-            } catch (Exception e) {
-                failedDays.add(date);
-                continue;
-            }
-            if (espnScoreboardResponse != null && espnScoreboardResponse.getEvents() != null) {
-                espnScoreboardResponse.getEvents().stream()
-                        .map(event -> espnGameMapper.toGame(event, league))
-                        .filter(Objects::nonNull)
-                        .forEach(game -> gamesById.put(game.getId(), game));
-            }
-        }
-        if (!failedDays.isEmpty()) {
-            logger.warn("Skipped {} of {} {} scoreboard days that failed to fetch: {}",
-                    failedDays.size(), startDate.datesUntil(endDate.plusDays(1)).count(), league, failedDays);
-        }
-        return new RangeFetchResult(new ArrayList<>(gamesById.values()), failedDays);
-    }
-
     // Both teams' season leaders, which the summary lists until the game starts (one
     // request). Empty once it has started, when the summary lists the game's own leaders.
     public List<GameLeader> fetchSeasonLeaders(Game game, League league) {
@@ -187,19 +163,9 @@ public class EspnService {
         return summary != null ? espnSummaryDetailsMapper.toPlayers(summary, gameId) : null;
     }
 
-    public List<GameStat> fetchStatsForGame(int gameId, League league) {
-        EspnBoxscoreResponse summary = fetchSummaryForGame(gameId, league);
-        return summary != null ? toGameStats(summary, gameId) : new ArrayList<>();
-    }
-
     private EspnBoxscoreResponse fetchSummaryForGame(int gameId, League league) {
-        String summaryUrl = String.format("%s/%s/%s/summary?event=%s",
-                espnApiProperties.getBaseUrl(),
-                league.getSport().getValue(),
-                league.getValue(),
-                gameId);
         try {
-            return restTemplate.getForObject(summaryUrl, EspnBoxscoreResponse.class);
+            return restTemplate.getForObject(leagueUrl(league) + "/summary?event=" + gameId, EspnBoxscoreResponse.class);
         } catch (Exception e) {
             logger.error(e.getMessage());
             return null;
@@ -216,16 +182,7 @@ public class EspnService {
                 .collect(Collectors.toList());
     }
 
-    private EspnScoreboardResponse fetchGamesForUrl(String url) {
-        try {
-            return restTemplate.getForObject(url, EspnScoreboardResponse.class);
-        } catch (Exception e) {
-            logger.error("Failed to fetch/parse ESPN scoreboard from {}", url, e);
-            throw e;
-        }
+    private String leagueUrl(League league) {
+        return espnApiProperties.getBaseUrl() + "/" + league.getSport().getValue() + "/" + league.getValue();
     }
 }
-
-
-
-

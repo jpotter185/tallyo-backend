@@ -5,7 +5,9 @@ import com.tallyo.tallyo_backend.entity.Game;
 import com.tallyo.tallyo_backend.entity.GamePlayerKey;
 import com.tallyo.tallyo_backend.enums.GameState;
 import com.tallyo.tallyo_backend.enums.League;
+import com.tallyo.tallyo_backend.mapper.EspnBoxScoreMapper;
 import com.tallyo.tallyo_backend.mapper.EspnGameMapper;
+import com.tallyo.tallyo_backend.mapper.EspnSummaryDetailsMapper;
 import com.tallyo.tallyo_backend.model.espn.box_score.EspnBoxscoreResponse;
 import com.tallyo.tallyo_backend.model.espn.scoreboard.EspnScoreboardResponse;
 import com.tallyo.tallyo_backend.model.espn.scoreboard.Event;
@@ -18,6 +20,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.endsWith;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
@@ -26,14 +29,15 @@ import static org.mockito.Mockito.when;
 class EspnServiceTest {
 
     private final RestTemplate restTemplate = mock(RestTemplate.class);
+    private final EspnGameMapper espnGameMapper = mock(EspnGameMapper.class);
     private final EspnService espnService;
 
     EspnServiceTest() {
         EspnApiProperties properties = new EspnApiProperties();
         properties.setBaseUrl("https://espn.test");
         properties.getScoreboard().setLimit(1000);
-        espnService = new EspnService(restTemplate, properties);
-        espnService.espnGameMapper = mock(EspnGameMapper.class);
+        espnService = new EspnService(restTemplate, properties, espnGameMapper, new EspnBoxScoreMapper(),
+                new EspnSummaryDetailsMapper());
     }
 
     @Test
@@ -42,8 +46,8 @@ class EspnServiceTest {
         Event third = mock(Event.class);
         Game firstGame = Game.builder().id(1).build();
         Game thirdGame = Game.builder().id(3).build();
-        when(espnService.espnGameMapper.toGame(first, League.NFL)).thenReturn(firstGame);
-        when(espnService.espnGameMapper.toGame(third, League.NFL)).thenReturn(thirdGame);
+        when(espnGameMapper.toGame(first, League.NFL)).thenReturn(firstGame);
+        when(espnGameMapper.toGame(third, League.NFL)).thenReturn(thirdGame);
         when(restTemplate.getForObject(endsWith("dates=20261231"), eq(EspnScoreboardResponse.class)))
                 .thenReturn(EspnScoreboardResponse.builder().events(List.of(first)).build());
         when(restTemplate.getForObject(endsWith("dates=20270101"), eq(EspnScoreboardResponse.class)))
@@ -56,6 +60,28 @@ class EspnServiceTest {
 
         assertThat(result.games()).containsExactly(firstGame, thirdGame);
         assertThat(result.failedDays()).containsExactly(LocalDate.of(2027, 1, 1));
+    }
+
+    @Test
+    void gamesAreReadDayByDayAndOneFailedDayFailsThemAll() {
+        Event event = mock(Event.class);
+        Game game = Game.builder().id(1).build();
+        when(espnGameMapper.toGame(event, League.NHL)).thenReturn(game);
+        // The same game on two days, and a day ESPN answers without a list of games.
+        for (String day : List.of("20261231", "20270101")) {
+            when(restTemplate.getForObject("https://espn.test/hockey/nhl/scoreboard?limit=1000&dates=" + day,
+                    EspnScoreboardResponse.class))
+                    .thenReturn(EspnScoreboardResponse.builder().events(List.of(event)).build());
+        }
+        when(restTemplate.getForObject(endsWith("dates=20270102"), eq(EspnScoreboardResponse.class)))
+                .thenReturn(EspnScoreboardResponse.builder().build());
+        when(restTemplate.getForObject(endsWith("dates=20270103"), eq(EspnScoreboardResponse.class)))
+                .thenThrow(new ResourceAccessException("timeout"));
+        LocalDate start = LocalDate.of(2026, 12, 31);
+
+        assertThat(espnService.fetchGames(League.NHL, start, start.plusDays(2))).containsExactly(game);
+        assertThatThrownBy(() -> espnService.fetchGames(League.NHL, start, start.plusDays(3)))
+                .isInstanceOf(ResourceAccessException.class);
     }
 
     @Test
