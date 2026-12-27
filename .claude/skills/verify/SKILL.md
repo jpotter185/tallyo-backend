@@ -65,6 +65,23 @@ curl -s 'localhost:8080/api/v1/games/<gameId>/details' -H ...
 curl -s -X POST 'localhost:8080/api/v1/games?league=<id>&shouldFetchStats=true' -H ...
 ```
 
+## Test games
+
+`verify-app.sh start` also loads `.github/seed/games.sql`: 107 real games across all
+five leagues, moved to now, with ids from 1000000000 up. They cover states ESPN may not
+have today: live, halftime, end of period, delayed, final (overtime, a tie, a shootout),
+postponed and canceled, with stats, leaders, scoring plays and some player tables. Its
+header says how the live ones differ from real ones. Use them to reproduce bugs about
+ordering, finished games, stats or several games per team; change rows with psql if you
+need another case. `verify-app.sh seed` resets them and moves them to now again.
+
+It's for throwaway databases only: it refuses one that holds real games older than 30 days,
+which also happens after a backfill.
+
+Two side effects: the live job never updates them (ESPN has no such games) but keeps
+polling their league, and a league's live test games set its current week or day (NFL
+week 15 of 2026, CFB week 12) unless a newer real game is on. Don't take that for a bug.
+
 ## Gotchas
 
 - The nested `team.score`/`team.record` on GameResponse come from the game

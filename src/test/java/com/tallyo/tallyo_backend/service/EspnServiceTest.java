@@ -3,6 +3,7 @@ package com.tallyo.tallyo_backend.service;
 import com.tallyo.tallyo_backend.config.EspnApiProperties;
 import com.tallyo.tallyo_backend.entity.Game;
 import com.tallyo.tallyo_backend.entity.GamePlayerKey;
+import com.tallyo.tallyo_backend.enums.GameState;
 import com.tallyo.tallyo_backend.enums.League;
 import com.tallyo.tallyo_backend.mapper.EspnGameMapper;
 import com.tallyo.tallyo_backend.model.espn.box_score.EspnBoxscoreResponse;
@@ -162,6 +163,54 @@ class EspnServiceTest {
         espnService.attachStatsToGame(game, League.NHL);
 
         assertThat(game.getPlayers()).isNull();
+    }
+
+    @Test
+    void liveGameGetsTheChanceToWinAfterTheLatestPlay() {
+        Game game = gameWithChances(GameState.LIVE, """
+                [{"homeWinPercentage": 0.7133, "tiePercentage": 0.0, "playId": "7"},
+                 {"homeWinPercentage": 0.4, "tiePercentage": 0.0123, "playId": "71"}]""");
+
+        assertThat(game.getHomeWinPercentage()).isEqualTo("0.4000");
+        // ESPN sends the home team's chance and the tie's; the away team has the rest.
+        assertThat(game.getAwayWinPercentage()).isEqualTo("0.5877");
+    }
+
+    @Test
+    void verySmallChanceToWinIsStillAPlainNumber() {
+        Game game = gameWithChances(GameState.LIVE, "[{\"homeWinPercentage\": 5.0E-4}]");
+
+        assertThat(game.getHomeWinPercentage()).isEqualTo("0.0005");
+        assertThat(game.getAwayWinPercentage()).isEqualTo("0.9995");
+    }
+
+    @Test
+    void gameThatIsNotBeingPlayedHasNoChanceToWin() {
+        // A finished game's list ends on a sure win.
+        Game game = gameWithChances(GameState.FINAL, "[{\"homeWinPercentage\": 1.0, \"tiePercentage\": 0.0}]");
+
+        assertThat(game.getHomeWinPercentage()).isNull();
+        assertThat(game.getAwayWinPercentage()).isNull();
+    }
+
+    @Test
+    void liveGameWithoutChancesFromEspnHasNone() {
+        // Hockey and soccer summaries have no list, and football's is empty before kickoff.
+        for (String chances : List.of("null", "[]", "[{\"playId\": \"71\"}]")) {
+            Game game = gameWithChances(GameState.LIVE, chances);
+
+            assertThat(game.getHomeWinPercentage()).as(chances).isNull();
+            assertThat(game.getAwayWinPercentage()).as(chances).isNull();
+        }
+    }
+
+    private Game gameWithChances(GameState state, String chances) {
+        when(restTemplate.getForObject(endsWith("/football/nfl/summary?event=7"), eq(EspnBoxscoreResponse.class)))
+                .thenReturn(new JsonMapper().readValue("{\"winprobability\": %s}".formatted(chances),
+                        EspnBoxscoreResponse.class));
+        Game game = Game.builder().id(7).gameState(state).build();
+        espnService.attachStatsToGame(game, League.NFL);
+        return game;
     }
 
     // Two teams' tables, nested and labelled the way ESPN sends them for college football.
