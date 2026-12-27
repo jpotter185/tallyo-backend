@@ -233,7 +233,8 @@ public class EspnStandingsMapper {
             }
         }
         String letter = EspnJson.textOrNull(standingEntry.path("team").path("clincher"));
-        return letter == null ? null : EspnJson.textOrNull(clinchers.path(letter).path("description"));
+        // A letter without a meaning comes back as it is, so it's logged as unknown.
+        return letter == null ? null : textOrDefault(clinchers.path(letter).path("description"), letter);
     }
 
     private List<JsonNode> toList(JsonNode array) {
