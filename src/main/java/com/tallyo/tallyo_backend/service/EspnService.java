@@ -77,7 +77,7 @@ public class EspnService {
             }
         }
         if (!failedDays.isEmpty()) {
-            logger.warn("Skipped {} of {} {} scoreboard days that failed to fetch: {}",
+            logger.warn("Skipped {} of {} {} scoreboard days that could not be read: {}",
                     failedDays.size(), ChronoUnit.DAYS.between(start, end) + 1, league, failedDays);
         }
         return new RangeFetchResult(new ArrayList<>(gamesById.values()), failedDays);

@@ -62,6 +62,17 @@ class EspnServiceTest {
     }
 
     @Test
+    void dayWithAGameThatCannotBeMappedCountsAsFailed() {
+        Event event = mock(Event.class);
+        when(espnGameMapper.toGame(event, League.NFL)).thenThrow(new NumberFormatException("id"));
+        when(restTemplate.getForObject(endsWith("dates=20261231"), eq(EspnScoreboardResponse.class)))
+                .thenReturn(EspnScoreboardResponse.builder().events(List.of(event)).build());
+        LocalDate day = LocalDate.of(2026, 12, 31);
+
+        assertThat(espnService.fetchScheduleForRange(League.NFL, day, day).failedDays()).containsExactly(day);
+    }
+
+    @Test
     void gamesAreReadDayByDayAndOneFailedDayFailsThemAll() {
         Event event = mock(Event.class);
         Game game = Game.builder().id(1).build();
