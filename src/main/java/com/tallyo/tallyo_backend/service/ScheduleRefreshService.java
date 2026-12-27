@@ -123,7 +123,7 @@ public class ScheduleRefreshService {
                 logger.error("Season leader refresh failed for {}: {}", league, e.getMessage());
             }
         });
-        gameRepairService.repairAll();
+        gameRepairService.repairFinishedGames();
         logger.info("Finished refreshing schedules in {}ms", System.currentTimeMillis() - startTime);
     }
 

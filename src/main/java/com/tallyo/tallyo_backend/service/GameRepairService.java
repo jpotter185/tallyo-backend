@@ -29,7 +29,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
- * Corrects and completes stored games, once a day: games stuck mid-game, results ESPN changed after
+ * Corrects and completes stored games, with each schedule refresh: games stuck mid-game, results ESPN changed after
  * the live job stopped, and details that older versions of the app didn't store.
  */
 @Service
@@ -72,7 +72,7 @@ public class GameRepairService {
     }
 
     /** Each step on its own, so one that fails leaves the rest. */
-    void repairAll() {
+    void repairFinishedGames() {
         attempt("Filling in rankings", () -> League.active().stream().filter(League::hasRankings)
                 .forEach(this::fillMissingRankings));
         attempt("Checking finished games", this::confirmFinalGames);
