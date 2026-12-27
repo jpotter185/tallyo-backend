@@ -284,7 +284,7 @@ class GameRepositoryOrderTest {
     }
 
     private int contextWeek(Instant now) {
-        return gameRepository.findCurrentContext("MLS", now, now.minus(Duration.ofHours(24))).getWeek();
+        return gameRepository.findCurrentWeek("MLS", now, now.minus(Duration.ofHours(24))).week();
     }
 
     private static Game inWeek(int week, Game game) {

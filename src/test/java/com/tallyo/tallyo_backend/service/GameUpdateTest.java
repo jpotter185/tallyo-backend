@@ -79,11 +79,11 @@ class GameUpdateTest {
     @Test
     void backfillOfOlderGameKeepsStoredTeamRow() {
         Instant oldStart = Instant.parse("2023-10-01T17:00:00Z");
-        // A scheduled game counts: it was fetched with the current record.
+        // A scheduled game counts: it was fetched with the current name.
         Instant storedStart = Instant.now().plus(java.time.Duration.ofDays(7));
-        Team storedHome = team(10, "12-2", "3");
+        Team storedHome = team(10, "New name");
         Game old = Game.builder().id(1).league(League.NFL).isoDate(oldStart)
-                .homeTeam(team(10, "2-2", "17")).awayTeam(team(20, "1-3", "10")).build();
+                .homeTeam(team(10, "Old name")).awayTeam(team(20, "Visitors")).build();
         when(gameRepository.findLatestHomeGameTimes(eq(League.NFL), any()))
                 .thenReturn(List.<Object[]>of(new Object[]{10, storedStart}));
         when(teamRepository.findAllById(any())).thenReturn(List.of(storedHome));
@@ -91,15 +91,15 @@ class GameUpdateTest {
         gameWriter.keepCurrentTeams(List.of(old));
 
         assertThat(old.getHomeTeam()).isSameAs(storedHome);
-        assertThat(old.getHomeTeam().getRecord()).isEqualTo("12-2");
+        assertThat(old.getHomeTeam().getName()).isEqualTo("New name");
         // No newer stored game for the away team: the mapped team is written.
-        assertThat(old.getAwayTeam().getRecord()).isEqualTo("1-3");
+        assertThat(old.getAwayTeam().getName()).isEqualTo("Visitors");
     }
 
     @Test
     void liveGameAlwaysUpdatesTeamRow() {
         Game live = Game.builder().id(1).league(League.NFL).isoDate(Instant.now().minusSeconds(3600))
-                .homeTeam(team(10, "12-3", "28")).awayTeam(team(20, "7-8", "14")).build();
+                .homeTeam(team(10, "New name")).awayTeam(team(20, "Visitors")).build();
         Team mappedHome = live.getHomeTeam();
 
         gameWriter.keepCurrentTeams(List.of(live));
@@ -112,23 +112,23 @@ class GameUpdateTest {
     @Test
     void newestGameInBatchSetsTeamRow() {
         Game week1 = Game.builder().id(1).league(League.NFL).isoDate(Instant.parse("2026-09-07T17:00:00Z"))
-                .homeTeam(team(10, "1-0", "20")).awayTeam(team(20, "0-1", "10")).build();
+                .homeTeam(team(10, "Old name")).awayTeam(team(20, "Visitors")).build();
         Game week2 = Game.builder().id(2).league(League.NFL).isoDate(Instant.parse("2026-09-14T17:00:00Z"))
-                .homeTeam(team(30, "0-2", "7")).awayTeam(team(10, "2-0", "24")).build();
+                .homeTeam(team(30, "Hosts")).awayTeam(team(10, "New name")).build();
 
         // Saved in reverse order: the last merge would otherwise win.
         gameWriter.keepCurrentTeams(List.of(week2, week1));
 
         assertThat(week1.getHomeTeam()).isSameAs(week2.getAwayTeam());
-        assertThat(week1.getHomeTeam().getRecord()).isEqualTo("2-0");
+        assertThat(week1.getHomeTeam().getName()).isEqualTo("New name");
     }
 
     private OngoingStubbing<List<Game>> whenDayIsFetched(League league, String day) {
         return when(espnService.fetchGames(league, LocalDate.parse(day), LocalDate.parse(day)));
     }
 
-    private Team team(int id, String record, String score) {
-        return Team.builder().teamKey(new TeamKey(id, League.NFL)).record(record).score(score).build();
+    private Team team(int id, String name) {
+        return Team.builder().teamKey(new TeamKey(id, League.NFL)).name(name).build();
     }
 
     @Test

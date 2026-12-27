@@ -49,12 +49,6 @@ public class GameController {
         return PageRequest.of(page, Math.min(size, MAX_PAGE_SIZE));
     }
 
-    @GetMapping("/nhl-dates")
-    public List<String> getNhlDate(
-            @RequestParam(defaultValue = "America/New_York") String userTimeZone) {
-        return calendarService.getGameDates(League.NHL, userTimeZone);
-    }
-
     @GetMapping("/dates")
     public List<String> getLeagueDates(
             @RequestParam League league,

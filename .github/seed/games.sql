@@ -39,98 +39,98 @@ CREATE TEMP TABLE seed_scoring_plays (LIKE scoring_plays) ON COMMIT DROP;
 CREATE TEMP TABLE seed_game_players (LIKE game_players) ON COMMIT DROP;
 
 -- starts: from now to the start of the game. ended: how long ago it went final, when that was just now.
-COPY seed_teams (league, team_id, name, abbreviation, location, logo, primary_color, alternate_color, record, home_record, road_record, score) FROM stdin;
-NFL	2	Buffalo Bills	BUF	Buffalo	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/buf.png	00338d	d50a0a	13-2	6-1	7-1	24
-NFL	4	Cincinnati Bengals	CIN	Cincinnati	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/cin.png	fb4f14	000000	9-5	5-1	4-4	0
-NFL	5	Cleveland Browns	CLE	Cleveland	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/cle.png	472a08	ff3c00	8-6	6-1	2-5	0
-NFL	6	Dallas Cowboys	DAL	Dallas	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/dal.png	002a5c	b0b7bc	5-9	2-5	3-4	23
-NFL	7	Denver Broncos	DEN	Denver	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/den.png	0a2343	fc4c02	11-4	6-1	5-3	0
-NFL	13	Las Vegas Raiders	LV	Las Vegas	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lv.png	000000	a5acaf	5-9	1-6	4-3	30
-NFL	14	Los Angeles Rams	LAR	Los Angeles	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lar.png	003594	ffd100	8-6	4-4	4-2	30
-NFL	15	Miami Dolphins	MIA	Miami	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/mia.png	008e97	fc4c02	1-11	0-5	1-6	10
-NFL	17	New England Patriots	NE	New England	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/ne.png	002a5c	c60c30	8-6	4-2	4-4	0
-NFL	19	New York Giants	NYG	New York	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/nyg.png	003c7f	c9243f	8-5-1	5-3	3-2-1	0
-NFL	20	New York Jets	NYJ	New York	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/nyj.png	115740	ffffff	5-9	1-5	4-4	35
-NFL	21	Philadelphia Eagles	PHI	Philadelphia	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/phi.png	06424d	000000	4-11	2-7	2-4	13
-NFL	22	Arizona Cardinals	ARI	Arizona	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/ari.png	a40227	ffffff	4-10	1-6	3-4	14
-NFL	23	Pittsburgh Steelers	PIT	Pittsburgh	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/pit.png	000000	ffb612	8-4	6-0	2-4	13
-NFL	26	Seattle Seahawks	SEA	Seattle	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/sea.png	002a5c	69be28	7-5	5-2	2-3	36
-NFL	27	Tampa Bay Buccaneers	TB	Tampa Bay	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/tb.png	bd1c36	3e3a35	5-8	2-5	3-3	33
-NFL	28	Washington Commanders	WSH	Washington	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/wsh.png	5a1414	ffb612	6-6-1	4-2-1	2-4	22
-NFL	30	Jacksonville Jaguars	JAX	Jacksonville	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/jax.png	007487	d7a22a	10-4	6-1	4-3	0
-NFL	33	Baltimore Ravens	BAL	Baltimore	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/bal.png	29126f	000000	4-9	1-5	3-4	32
-NFL	34	Houston Texans	HOU	Houston	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/hou.png	021018	eb0028	5-8	2-4	3-4	19
-CFB	8	Arkansas Razorbacks	ARK	Arkansas	https://a.espncdn.com/i/teamlogos/ncaa/500/8.png	a32136	ffffff	4-7	3-3	1-4	3
-CFB	12	Arizona Wildcats	ARIZ	Arizona	https://a.espncdn.com/i/teamlogos/ncaa/500/12.png	cc0033	003366	7-3	5-1	2-2	39
-CFB	26	UCLA Bruins	UCLA	UCLA	https://a.espncdn.com/i/teamlogos/ncaa/500/26.png	2774ae	f2a900	10-1	6-0	4-1	16
-CFB	61	Georgia Bulldogs	UGA	Georgia	https://a.espncdn.com/i/teamlogos/ncaa/500/61.png	ba0c2f	2c2a29	12-1	6-1	4-0	34
-CFB	68	Boise State Broncos	BOIS	Boise State	https://a.espncdn.com/i/teamlogos/ncaa/500/68.png	0033a0	d64309	11-3	6-1	5-2	18
-CFB	84	Indiana Hoosiers	IU	Indiana	https://a.espncdn.com/i/teamlogos/ncaa/500/84.png	970310	ffffff	11-3	7-1	3-2	21
-CFB	99	LSU Tigers	LSU	LSU	https://a.espncdn.com/i/teamlogos/ncaa/500/99.png	461d76	fdd023	6-4	5-2	1-2	21
-CFB	127	Michigan State Spartans	MSU	Michigan State	https://a.espncdn.com/i/teamlogos/ncaa/500/127.png	173f35	ffffff	3-6	2-3	1-3	15
-CFB	130	Michigan Wolverines	MICH	Michigan	https://a.espncdn.com/i/teamlogos/ncaa/500/130.png	00274c	ffcb05	6-5	5-3	1-2	18
-CFB	142	Missouri Tigers	MIZ	Missouri	https://a.espncdn.com/i/teamlogos/ncaa/500/142.png	f1b82d	000000	6-3	4-1	2-2	20
-CFB	194	Ohio State Buckeyes	OSU	Ohio State	https://a.espncdn.com/i/teamlogos/ncaa/500/194.png	ba0c2f	a8adb4	8-4	6-1	2-3	45
-CFB	239	Baylor Bears	BAY	Baylor	https://a.espncdn.com/i/teamlogos/ncaa/500/239.png	154734	ffb81c	6-4	4-1	2-2	7
-CFB	245	Texas A&M Aggies	TA&M	Texas A&M	https://a.espncdn.com/i/teamlogos/ncaa/500/245.png	500000	ffffff	4-8	4-3	0-5	6
-CFB	251	Texas Longhorns	TEX	Texas	https://a.espncdn.com/i/teamlogos/ncaa/500/251.png	af5c37	ffffff	9-2	6-1	3-0	45
-CFB	252	BYU Cougars	BYU	BYU	https://a.espncdn.com/i/teamlogos/ncaa/500/252.png	0047ba	002e5d	9-2	6-0	3-2	31
-CFB	254	Utah Utes	UTAH	Utah	https://a.espncdn.com/i/teamlogos/ncaa/500/254.png	be0000	ffffff	13-0	\N	\N	0
-CFB	277	West Virginia Mountaineers	WVU	West Virginia	https://a.espncdn.com/i/teamlogos/ncaa/500/277.png	eaaa00	002855	5-7	3-4	1-3	28
-CFB	2132	Cincinnati Bearcats	CIN	Cincinnati	https://a.espncdn.com/i/teamlogos/ncaa/500/2132.png	000000	e00122	6-6	6-1	0-5	10
-CFB	2305	Kansas Jayhawks	KU	Kansas	https://a.espncdn.com/i/teamlogos/ncaa/500/2305.png	0051ba	e8000d	4-7	3-3	1-3	29
-CFB	2390	Miami Hurricanes	MIA	Miami	https://a.espncdn.com/i/teamlogos/ncaa/500/2390.png	f47423	035131	12-2	\N	\N	0
-CFB	2483	Oregon Ducks	ORE	Oregon	https://a.espncdn.com/i/teamlogos/ncaa/500/2483.png	00934b	fff41b	7-3	5-1	2-2	31
-CFB	2628	TCU Horned Frogs	TCU	TCU	https://a.espncdn.com/i/teamlogos/ncaa/500/2628.png	4d1979	ffffff	5-6	4-3	1-2	17
-CFB	2641	Texas Tech Red Raiders	TTU	Texas Tech	https://a.espncdn.com/i/teamlogos/ncaa/500/2641.png	da291c	000000	11-2	7-0	4-1	33
-NHL	3	Calgary Flames	CGY	Calgary	https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/cgy.png	dd1a32	000000	14-18-4	7-8-1	7-10-3	3
-NHL	5	Detroit Red Wings	DET	Detroit	https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/det.png	e30526	ffffff	14-18-5	8-10-3	6-8-2	0
-NHL	6	Edmonton Oilers	EDM	Edmonton	https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/edm.png	00205b	ff4c00	27-8-4	12-5-2	15-3-2	0
-NHL	7	Carolina Hurricanes	CAR	Carolina	https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/car.png	e30426	000000	27-6-3	13-2-2	14-4-1	0
-NHL	8	Los Angeles Kings	LA	Los Angeles	https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/la.png	121212	a2aaad	14-16-3	6-10-0	8-6-3	5
-NHL	10	Montreal Canadiens	MTL	Montreal	https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/mtl.png	c41230	013a81	18-12-8	7-8-4	11-4-4	0
-NHL	11	New Jersey Devils	NJ	New Jersey	https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nj.png	e30b2b	000000	27-10-0	16-5-0	11-5-0	2
-NHL	13	New York Rangers	NYR	New York	https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nyr.png	0056ae	e51937	18-16-2	12-6-1	6-10-1	1
-NHL	15	Philadelphia Flyers	PHI	Philadelphia	https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/phi.png	fe5823	000000	15-17-7	9-7-4	6-10-3	3
-NHL	16	Pittsburgh Penguins	PIT	Pittsburgh	https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/pit.png	000000	fdb71a	14-18-2	8-8-1	6-10-1	6
-NHL	19	St. Louis Blues	STL	St. Louis	https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/stl.png	0070b9	fdb71a	21-14-4	12-6-2	9-8-2	2
-NHL	20	Tampa Bay Lightning	TB	Tampa Bay	https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/tb.png	003e7e	ffffff	20-12-5	11-5-3	9-7-2	0
-NHL	21	Toronto Maple Leafs	TOR	Toronto	https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/tor.png	003e7e	ffffff	12-19-6	6-13-2	6-6-4	1
-NHL	23	Washington Capitals	WSH	Washington	https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/wsh.png	d71830	0b1f41	19-15-0	9-9-0	10-6-0	0
-NHL	26	Florida Panthers	FLA	Florida	https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/fla.png	e51937	002d62	21-11-5	10-5-0	11-6-5	0
-NHL	27	Nashville Predators	NSH	Nashville	https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nsh.png	fdba31	002d62	19-10-8	8-6-4	11-4-4	0
-NHL	28	Winnipeg Jets	WPG	Winnipeg	https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/wpg.png	002d62	c41230	19-15-5	10-7-2	9-8-3	3
-NHL	29	Columbus Blue Jackets	CBJ	Columbus	https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/cbj.png	002d62	e31937	18-17-1	10-9-1	8-8-0	0
-NHL	124292	Seattle Kraken	SEA	Seattle	https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/sea.png	000d33	a3dce4	15-13-4	9-7-2	6-6-2	8
-MLS	184	Colorado Rapids	COL	Colorado Rapids	https://a.espncdn.com/i/teamlogos/soccer/500/184.png	8a2432	8ab7e9	12-7-15	\N	\N	1
-MLS	185	FC Dallas	DAL	FC Dallas	https://a.espncdn.com/i/teamlogos/soccer/500/185.png	c6093b	001f5b	16-10-8	\N	\N	3
-MLS	186	Sporting Kansas City	SKC	Sporting Kansas City	https://a.espncdn.com/i/teamlogos/soccer/500/186.png	a7c6ed	0a2240	6-5-22	\N	\N	1
-MLS	189	New England Revolution	NE	New England Revolution	https://a.espncdn.com/i/teamlogos/soccer/500/189.png	022166	ce0e2d	\N	\N	\N	2
-MLS	190	Red Bull New York	RBNY	Red Bull New York	https://a.espncdn.com/i/teamlogos/soccer/500/190.png	ba0c2f	ffc72c	11-6-16	\N	\N	2
-MLS	191	San Jose Earthquakes	SJ	San Jose Earthquakes	https://a.espncdn.com/i/teamlogos/soccer/500/191.png	003da6	ffffff	14-10-10	\N	\N	1
-MLS	4771	Real Salt Lake	RSL	Real Salt Lake	https://a.espncdn.com/i/teamlogos/soccer/500/4771.png	a32035	daa900	\N	\N	\N	0
-MLS	6077	Houston Dynamo FC	HOU	Houston Dynamo FC	https://a.espncdn.com/i/teamlogos/soccer/500/6077.png	ff6b00	101820	14-9-11	\N	\N	0
-MLS	7318	Toronto FC	TOR	Toronto FC	https://a.espncdn.com/i/teamlogos/soccer/500/7318.png	aa182c	a2a9ad	9-12-13	\N	\N	1
-MLS	9723	Portland Timbers	POR	Portland Timbers	https://a.espncdn.com/i/teamlogos/soccer/500/9723.png	2c5234	c99700	\N	\N	\N	0
-MLS	9726	Seattle Sounders FC	SEA	Seattle Sounders FC	https://a.espncdn.com/i/teamlogos/soccer/500/9726.png	2dc84d	0033a0	\N	\N	\N	1
-MLS	9727	Vancouver Whitecaps	VAN	Vancouver Whitecaps	https://a.espncdn.com/i/teamlogos/soccer/500/9727.png	ffffff	12284c	\N	\N	\N	2
-MLS	10739	Philadelphia Union	PHI	Philadelphia Union	https://a.espncdn.com/i/teamlogos/soccer/500/10739.png	051f31	e0d0a6	14-8-12	\N	\N	4
-MLS	12011	Orlando City SC	ORL	Orlando City SC	https://a.espncdn.com/i/teamlogos/soccer/500/12011.png	60269e	f0d283	\N	\N	\N	1
-MLS	17362	Minnesota United FC	MIN	Minnesota United FC	https://a.espncdn.com/i/teamlogos/soccer/500/17362.png	000000	9bcde4	11-11-12	\N	\N	3
-MLS	18267	FC Cincinnati	CIN	FC Cincinnati	https://a.espncdn.com/i/teamlogos/soccer/500/18267.png	003087	fe5000	\N	\N	\N	1
-MLS	18966	LAFC	LAFC	LAFC	https://a.espncdn.com/i/teamlogos/soccer/500/18966.png	000000	c7a36f	\N	\N	\N	2
-MLS	18986	Nashville SC	NSH	Nashville SC	https://a.espncdn.com/i/teamlogos/soccer/500/18986.png	ece83a	1f1646	\N	\N	\N	0
-MLS	21812	St. Louis CITY SC	STL	St. Louis CITY SC	https://a.espncdn.com/i/teamlogos/soccer/500/21812.png	ec1458	001544	15-9-10	\N	\N	1
-MLS	22529	San Diego FC	SD	San Diego FC	https://a.espncdn.com/i/teamlogos/soccer/500/22529.png	697a7C	F89E1A	9-11-13	\N	\N	1
-MLB	1	Baltimore Orioles	BAL	Baltimore	https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/bal.png	df4601	000000	79-82	39-42	40-40	3
-MLB	2	Boston Red Sox	BOS	Boston	https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/bos.png	0d2b56	bd3039	87-75	41-40	46-35	2
-MLB	8	Milwaukee Brewers	MIL	Milwaukee	https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/mil.png	13294b	ffc72c	99-59	52-26	47-33	4
-MLB	10	New York Yankees	NYY	New York	https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/nyy.png	132448	c4ced4	93-68	46-34	47-34	3
-MLB	14	Toronto Blue Jays	TOR	Toronto	https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/tor.png	134a8e	6cace5	79-83	42-39	37-44	5
-MLB	15	Atlanta Braves	ATL	Atlanta	https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/atl.png	0c2340	ba0c2f	94-68	52-29	42-39	6
-MLB	17	Cincinnati Reds	CIN	Cincinnati	https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/cin.png	c6011f	ffffff	75-87	38-43	37-44	1
-MLB	22	Philadelphia Phillies	PHI	Philadelphia	https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/phi.png	e81828	003278	87-74	42-38	45-36	1
-MLB	30	Tampa Bay Rays	TB	Tampa Bay	https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/tb.png	092c5c	8fbce6	98-64	55-26	43-38	4
+COPY seed_teams (league, team_id, name, abbreviation, location, logo, primary_color, alternate_color) FROM stdin;
+NFL	2	Buffalo Bills	BUF	Buffalo	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/buf.png	00338d	d50a0a
+NFL	4	Cincinnati Bengals	CIN	Cincinnati	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/cin.png	fb4f14	000000
+NFL	5	Cleveland Browns	CLE	Cleveland	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/cle.png	472a08	ff3c00
+NFL	6	Dallas Cowboys	DAL	Dallas	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/dal.png	002a5c	b0b7bc
+NFL	7	Denver Broncos	DEN	Denver	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/den.png	0a2343	fc4c02
+NFL	13	Las Vegas Raiders	LV	Las Vegas	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lv.png	000000	a5acaf
+NFL	14	Los Angeles Rams	LAR	Los Angeles	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lar.png	003594	ffd100
+NFL	15	Miami Dolphins	MIA	Miami	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/mia.png	008e97	fc4c02
+NFL	17	New England Patriots	NE	New England	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/ne.png	002a5c	c60c30
+NFL	19	New York Giants	NYG	New York	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/nyg.png	003c7f	c9243f
+NFL	20	New York Jets	NYJ	New York	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/nyj.png	115740	ffffff
+NFL	21	Philadelphia Eagles	PHI	Philadelphia	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/phi.png	06424d	000000
+NFL	22	Arizona Cardinals	ARI	Arizona	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/ari.png	a40227	ffffff
+NFL	23	Pittsburgh Steelers	PIT	Pittsburgh	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/pit.png	000000	ffb612
+NFL	26	Seattle Seahawks	SEA	Seattle	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/sea.png	002a5c	69be28
+NFL	27	Tampa Bay Buccaneers	TB	Tampa Bay	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/tb.png	bd1c36	3e3a35
+NFL	28	Washington Commanders	WSH	Washington	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/wsh.png	5a1414	ffb612
+NFL	30	Jacksonville Jaguars	JAX	Jacksonville	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/jax.png	007487	d7a22a
+NFL	33	Baltimore Ravens	BAL	Baltimore	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/bal.png	29126f	000000
+NFL	34	Houston Texans	HOU	Houston	https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/hou.png	021018	eb0028
+CFB	8	Arkansas Razorbacks	ARK	Arkansas	https://a.espncdn.com/i/teamlogos/ncaa/500/8.png	a32136	ffffff
+CFB	12	Arizona Wildcats	ARIZ	Arizona	https://a.espncdn.com/i/teamlogos/ncaa/500/12.png	cc0033	003366
+CFB	26	UCLA Bruins	UCLA	UCLA	https://a.espncdn.com/i/teamlogos/ncaa/500/26.png	2774ae	f2a900
+CFB	61	Georgia Bulldogs	UGA	Georgia	https://a.espncdn.com/i/teamlogos/ncaa/500/61.png	ba0c2f	2c2a29
+CFB	68	Boise State Broncos	BOIS	Boise State	https://a.espncdn.com/i/teamlogos/ncaa/500/68.png	0033a0	d64309
+CFB	84	Indiana Hoosiers	IU	Indiana	https://a.espncdn.com/i/teamlogos/ncaa/500/84.png	970310	ffffff
+CFB	99	LSU Tigers	LSU	LSU	https://a.espncdn.com/i/teamlogos/ncaa/500/99.png	461d76	fdd023
+CFB	127	Michigan State Spartans	MSU	Michigan State	https://a.espncdn.com/i/teamlogos/ncaa/500/127.png	173f35	ffffff
+CFB	130	Michigan Wolverines	MICH	Michigan	https://a.espncdn.com/i/teamlogos/ncaa/500/130.png	00274c	ffcb05
+CFB	142	Missouri Tigers	MIZ	Missouri	https://a.espncdn.com/i/teamlogos/ncaa/500/142.png	f1b82d	000000
+CFB	194	Ohio State Buckeyes	OSU	Ohio State	https://a.espncdn.com/i/teamlogos/ncaa/500/194.png	ba0c2f	a8adb4
+CFB	239	Baylor Bears	BAY	Baylor	https://a.espncdn.com/i/teamlogos/ncaa/500/239.png	154734	ffb81c
+CFB	245	Texas A&M Aggies	TA&M	Texas A&M	https://a.espncdn.com/i/teamlogos/ncaa/500/245.png	500000	ffffff
+CFB	251	Texas Longhorns	TEX	Texas	https://a.espncdn.com/i/teamlogos/ncaa/500/251.png	af5c37	ffffff
+CFB	252	BYU Cougars	BYU	BYU	https://a.espncdn.com/i/teamlogos/ncaa/500/252.png	0047ba	002e5d
+CFB	254	Utah Utes	UTAH	Utah	https://a.espncdn.com/i/teamlogos/ncaa/500/254.png	be0000	ffffff
+CFB	277	West Virginia Mountaineers	WVU	West Virginia	https://a.espncdn.com/i/teamlogos/ncaa/500/277.png	eaaa00	002855
+CFB	2132	Cincinnati Bearcats	CIN	Cincinnati	https://a.espncdn.com/i/teamlogos/ncaa/500/2132.png	000000	e00122
+CFB	2305	Kansas Jayhawks	KU	Kansas	https://a.espncdn.com/i/teamlogos/ncaa/500/2305.png	0051ba	e8000d
+CFB	2390	Miami Hurricanes	MIA	Miami	https://a.espncdn.com/i/teamlogos/ncaa/500/2390.png	f47423	035131
+CFB	2483	Oregon Ducks	ORE	Oregon	https://a.espncdn.com/i/teamlogos/ncaa/500/2483.png	00934b	fff41b
+CFB	2628	TCU Horned Frogs	TCU	TCU	https://a.espncdn.com/i/teamlogos/ncaa/500/2628.png	4d1979	ffffff
+CFB	2641	Texas Tech Red Raiders	TTU	Texas Tech	https://a.espncdn.com/i/teamlogos/ncaa/500/2641.png	da291c	000000
+NHL	3	Calgary Flames	CGY	Calgary	https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/cgy.png	dd1a32	000000
+NHL	5	Detroit Red Wings	DET	Detroit	https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/det.png	e30526	ffffff
+NHL	6	Edmonton Oilers	EDM	Edmonton	https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/edm.png	00205b	ff4c00
+NHL	7	Carolina Hurricanes	CAR	Carolina	https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/car.png	e30426	000000
+NHL	8	Los Angeles Kings	LA	Los Angeles	https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/la.png	121212	a2aaad
+NHL	10	Montreal Canadiens	MTL	Montreal	https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/mtl.png	c41230	013a81
+NHL	11	New Jersey Devils	NJ	New Jersey	https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nj.png	e30b2b	000000
+NHL	13	New York Rangers	NYR	New York	https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nyr.png	0056ae	e51937
+NHL	15	Philadelphia Flyers	PHI	Philadelphia	https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/phi.png	fe5823	000000
+NHL	16	Pittsburgh Penguins	PIT	Pittsburgh	https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/pit.png	000000	fdb71a
+NHL	19	St. Louis Blues	STL	St. Louis	https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/stl.png	0070b9	fdb71a
+NHL	20	Tampa Bay Lightning	TB	Tampa Bay	https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/tb.png	003e7e	ffffff
+NHL	21	Toronto Maple Leafs	TOR	Toronto	https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/tor.png	003e7e	ffffff
+NHL	23	Washington Capitals	WSH	Washington	https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/wsh.png	d71830	0b1f41
+NHL	26	Florida Panthers	FLA	Florida	https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/fla.png	e51937	002d62
+NHL	27	Nashville Predators	NSH	Nashville	https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nsh.png	fdba31	002d62
+NHL	28	Winnipeg Jets	WPG	Winnipeg	https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/wpg.png	002d62	c41230
+NHL	29	Columbus Blue Jackets	CBJ	Columbus	https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/cbj.png	002d62	e31937
+NHL	124292	Seattle Kraken	SEA	Seattle	https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/sea.png	000d33	a3dce4
+MLS	184	Colorado Rapids	COL	Colorado Rapids	https://a.espncdn.com/i/teamlogos/soccer/500/184.png	8a2432	8ab7e9
+MLS	185	FC Dallas	DAL	FC Dallas	https://a.espncdn.com/i/teamlogos/soccer/500/185.png	c6093b	001f5b
+MLS	186	Sporting Kansas City	SKC	Sporting Kansas City	https://a.espncdn.com/i/teamlogos/soccer/500/186.png	a7c6ed	0a2240
+MLS	189	New England Revolution	NE	New England Revolution	https://a.espncdn.com/i/teamlogos/soccer/500/189.png	022166	ce0e2d
+MLS	190	Red Bull New York	RBNY	Red Bull New York	https://a.espncdn.com/i/teamlogos/soccer/500/190.png	ba0c2f	ffc72c
+MLS	191	San Jose Earthquakes	SJ	San Jose Earthquakes	https://a.espncdn.com/i/teamlogos/soccer/500/191.png	003da6	ffffff
+MLS	4771	Real Salt Lake	RSL	Real Salt Lake	https://a.espncdn.com/i/teamlogos/soccer/500/4771.png	a32035	daa900
+MLS	6077	Houston Dynamo FC	HOU	Houston Dynamo FC	https://a.espncdn.com/i/teamlogos/soccer/500/6077.png	ff6b00	101820
+MLS	7318	Toronto FC	TOR	Toronto FC	https://a.espncdn.com/i/teamlogos/soccer/500/7318.png	aa182c	a2a9ad
+MLS	9723	Portland Timbers	POR	Portland Timbers	https://a.espncdn.com/i/teamlogos/soccer/500/9723.png	2c5234	c99700
+MLS	9726	Seattle Sounders FC	SEA	Seattle Sounders FC	https://a.espncdn.com/i/teamlogos/soccer/500/9726.png	2dc84d	0033a0
+MLS	9727	Vancouver Whitecaps	VAN	Vancouver Whitecaps	https://a.espncdn.com/i/teamlogos/soccer/500/9727.png	ffffff	12284c
+MLS	10739	Philadelphia Union	PHI	Philadelphia Union	https://a.espncdn.com/i/teamlogos/soccer/500/10739.png	051f31	e0d0a6
+MLS	12011	Orlando City SC	ORL	Orlando City SC	https://a.espncdn.com/i/teamlogos/soccer/500/12011.png	60269e	f0d283
+MLS	17362	Minnesota United FC	MIN	Minnesota United FC	https://a.espncdn.com/i/teamlogos/soccer/500/17362.png	000000	9bcde4
+MLS	18267	FC Cincinnati	CIN	FC Cincinnati	https://a.espncdn.com/i/teamlogos/soccer/500/18267.png	003087	fe5000
+MLS	18966	LAFC	LAFC	LAFC	https://a.espncdn.com/i/teamlogos/soccer/500/18966.png	000000	c7a36f
+MLS	18986	Nashville SC	NSH	Nashville SC	https://a.espncdn.com/i/teamlogos/soccer/500/18986.png	ece83a	1f1646
+MLS	21812	St. Louis CITY SC	STL	St. Louis CITY SC	https://a.espncdn.com/i/teamlogos/soccer/500/21812.png	ec1458	001544
+MLS	22529	San Diego FC	SD	San Diego FC	https://a.espncdn.com/i/teamlogos/soccer/500/22529.png	697a7C	F89E1A
+MLB	1	Baltimore Orioles	BAL	Baltimore	https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/bal.png	df4601	000000
+MLB	2	Boston Red Sox	BOS	Boston	https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/bos.png	0d2b56	bd3039
+MLB	8	Milwaukee Brewers	MIL	Milwaukee	https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/mil.png	13294b	ffc72c
+MLB	10	New York Yankees	NYY	New York	https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/nyy.png	132448	c4ced4
+MLB	14	Toronto Blue Jays	TOR	Toronto	https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/tor.png	134a8e	6cace5
+MLB	15	Atlanta Braves	ATL	Atlanta	https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/atl.png	0c2340	ba0c2f
+MLB	17	Cincinnati Reds	CIN	Cincinnati	https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/cin.png	c6011f	ffffff
+MLB	22	Philadelphia Phillies	PHI	Philadelphia	https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/phi.png	e81828	003278
+MLB	30	Tampa Bay Rays	TB	Tampa Bay	https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/tb.png	092c5c	8fbce6
 \.
 COPY seed_games (id, league, starts, ended, game_state, game_status, final_game, final_confirmed, home_team_id, away_team_id, home_score, away_score, winner, period, short_period, year, season_type, week, home_record_at_time_of_game, away_record_at_time_of_game, home_rank, away_rank, home_timeouts, away_timeouts, possession_team_id, down, current_down_and_distance, ball_location, balls, strikes, outs, last_play, headline, channel, stadium_name, location, espn_link) FROM stdin;
 1401873085	NFL	-30510 minutes	\N	FINAL	STATUS_FINAL	t	t	34	33	26	23	34	5	Final/OT	2026	2	12	5-6	4-8	\N	\N	0	0					\N	\N	\N		\N	CBS	Reliant Stadium	Houston, TX	https://www.espn.com/nfl/game/_/gameId/401873085/ravens-texans
@@ -4041,7 +4041,7 @@ BEGIN
         SELECT string_agg(quote_ident(column_name), ', ') INTO cols
             FROM information_schema.columns WHERE table_schema = current_schema() AND table_name = t;
         EXECUTE format('INSERT INTO %I (%s) SELECT %s FROM %I%s', t, cols, cols, 'seed_' || t,
-            -- A team the startup refresh already saved keeps its current record.
+            -- A team the startup refresh already saved keeps its row.
             CASE WHEN t = 'teams' THEN ' ON CONFLICT DO NOTHING' ELSE '' END);
     END LOOP;
 END $$;

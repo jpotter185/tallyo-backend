@@ -57,12 +57,10 @@ components:
           type: string
     Team:
       type: object
-      required: [teamKey, id, name, abbreviation, logo, location]
+      required: [teamKey, name, abbreviation, logo, location]
       properties:
         teamKey:
           $ref: '#/components/schemas/TeamKey'
-        id:
-          type: string
         name:
           type: string
         abbreviation:
@@ -79,39 +77,9 @@ components:
           type: string
         score:
           type: string
-        seed:
-          type: string
         ranking:
           type: string
           description: Place in the Top 25 in the week of the game (CFB only). Missing when unranked
-        wins:
-          type: string
-        losses:
-          type: string
-        ties:
-          type: string
-        conference:
-          type: string
-        division:
-          type: string
-        homeRecord:
-          type: string
-        roadRecord:
-          type: string
-        recordVsConference:
-          type: string
-        recordVsDivision:
-          type: string
-        pointsFor:
-          type: string
-        pointsAgainst:
-          type: string
-        pointDifferential:
-          type: string
-        streak:
-          type: string
-        winPercent:
-          type: string
     TeamStats:
       type: object
       properties:
@@ -130,7 +98,7 @@ components:
           type: string
     Game:
       type: object
-      required: [id, league, homeTeam, awayTeam, isoDate, date]
+      required: [id, league, homeTeam, awayTeam, isoDate]
       properties:
         id:
           type: string
@@ -146,9 +114,6 @@ components:
         location:
           type: string
         isoDate:
-          type: string
-          format: date-time
-        date:
           type: string
           format: date-time
         homeScore:
@@ -207,8 +172,6 @@ components:
           description: ESPN's chance of the away team winning, from 0 to 1. The two can add up to less than 1, since a game can end in a tie.
         finalGame:
           type: boolean
-        final:
-          type: boolean
         homeRecordAtTimeOfGame:
           type: string
         awayRecordAtTimeOfGame:
@@ -228,7 +191,7 @@ components:
           type: integer
     LeagueMetadata:
       type: object
-      required: [id, label, path, supportsStandings, contextMode, supportsYearFilter, supportsWeekFilter, statsProfile, teamOrder, supportsOdds, supportsLiveDetails, supportsPlayerStats, showInHeader, showInDashboard]
+      required: [id, label, path, supportsStandings, contextMode, supportsYearFilter, supportsWeekFilter, statsProfile, teamOrder, supportsOdds, supportsLiveDetails, supportsPlayerStats]
       properties:
         id:
           type: string
@@ -256,10 +219,6 @@ components:
         supportsLiveDetails:
           type: boolean
         supportsPlayerStats:
-          type: boolean
-        showInHeader:
-          type: boolean
-        showInDashboard:
           type: boolean
     StandingsTeam:
       type: object
@@ -926,31 +885,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ApiError'
-        '403':
-          description: Forbidden
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ApiError'
-  /api/v1/games/nhl-dates:
-    get:
-      deprecated: true
-      description: Legacy NHL-only variant of /api/v1/games/dates.
-      parameters:
-        - in: query
-          name: userTimeZone
-          schema:
-            type: string
-      responses:
-        '200':
-          description: Available NHL game dates
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  type: string
-                  format: date
         '403':
           description: Forbidden
           content:

@@ -65,9 +65,9 @@ public class EspnGameMapper {
                 .league(league)
                 .homeTeam(homeTeam)
                 .spreadText(getSpreadText(competition))
-                .homeRecordAtTimeOfGame(homeTeam.getRecord())
+                .homeRecordAtTimeOfGame(getRecord("home", competitors))
                 .awayTeam(awayTeam)
-                .awayRecordAtTimeOfGame(awayTeam.getRecord())
+                .awayRecordAtTimeOfGame(getRecord("away", competitors))
                 .homeRank(getRank("home", competitors, league))
                 .awayRank(getRank("away", competitors, league))
                 .week(Optional.ofNullable(event.getWeek())
@@ -233,10 +233,6 @@ public class EspnGameMapper {
                 .primaryColor(espnTeam.getColor())
                 .alternateColor(espnTeam.getAlternateColor())
                 .location(espnTeam.getLocation())
-                .record(getOverallRecord(competitor))
-                .homeRecord(getRecord(competitor, "home"))
-                .roadRecord(getRecord(competitor, "road"))
-                .score(competitor.getScore())
                 .build();
     }
 
@@ -267,34 +263,14 @@ public class EspnGameMapper {
                 .orElse(UNRANKED);
     }
 
-    private String getOverallRecord(Competitor competitor) {
-        return getRecord(competitor);
-    }
-
-    private String getRecord(Competitor competitor, String type) {
-        return getRecordByType(competitor, type);
-    }
-
-    private String getRecord(Competitor competitor) {
-        if (competitor.getRecords() == null) {
-            return null;
-        }
-        return competitor.getRecords().stream()
+    // The overall record, which ESPN lists first, before home and road.
+    private String getRecord(String homeAway, List<Competitor> competitors) {
+        return competitors.stream()
                 .filter(Objects::nonNull)
+                .filter(c -> homeAway.equalsIgnoreCase(c.getHomeAway()))
                 .findFirst()
-                .map(Record::getSummary)
-                .orElse(null);
-    }
-
-    private String getRecordByType(Competitor competitor, String type) {
-        if (competitor.getRecords() == null) {
-            return null;
-        }
-
-        return competitor.getRecords().stream()
-                .filter(Objects::nonNull)
-                .filter(r -> type.equalsIgnoreCase(r.getType()))
-                .findFirst()
+                .map(Competitor::getRecords)
+                .map(this::first)
                 .map(Record::getSummary)
                 .orElse(null);
     }

@@ -1,6 +1,6 @@
 package com.tallyo.tallyo_backend.repository;
 
-import com.tallyo.tallyo_backend.dto.CurrentContext;
+import com.tallyo.tallyo_backend.dto.CurrentWeek;
 import com.tallyo.tallyo_backend.dto.StoredGame;
 import com.tallyo.tallyo_backend.dto.UnconfirmedFinal;
 import com.tallyo.tallyo_backend.dto.UnreadRanking;
@@ -29,8 +29,6 @@ public interface GameRepository extends JpaRepository<Game, Integer> {
             "AND (:week = 0 OR g.week = :week) " +
             "AND (CAST(:startDate AS timestamp) IS NULL OR g.isoDate >= :startDate) " +
             "AND (CAST(:endDate AS timestamp) IS NULL OR g.isoDate < :endDate) ";
-
-    List<Game> findByLeague(League league);
 
     @Query("SELECT g.id FROM Game g WHERE g.league = :league " +
             "AND g.gameState IN (SCHEDULED, POSTPONED) " +
@@ -121,7 +119,6 @@ public interface GameRepository extends JpaRepository<Game, Integer> {
                 SELECT
                     g.year,
                     g.season_type,
-                    TO_CHAR(g.iso_date, 'YYYY-MM-DD'),
                     g.week
                 FROM games g
                 WHERE g.league = :league
@@ -141,9 +138,9 @@ public interface GameRepository extends JpaRepository<Game, Integer> {
                     g.id DESC
                 LIMIT 1
             """, nativeQuery = true)
-    CurrentContext findCurrentContext(@Param("league") String league,
-                                      @Param("now") Instant now,
-                                      @Param("liveSince") Instant liveSince);
+    CurrentWeek findCurrentWeek(@Param("league") String league,
+                                @Param("now") Instant now,
+                                @Param("liveSince") Instant liveSince);
 
     // Leagues (enum names) the live-update job should poll: a game has started
     // and isn't final yet, or its start time has passed but it's still marked
@@ -242,7 +239,7 @@ public interface GameRepository extends JpaRepository<Game, Integer> {
 
     // Start time of each team's newest stored game (scheduled ones included), as
     // [teamId, Instant] rows, one query per side. Used to keep an older game
-    // (a backfill or repair) from overwriting a team's current record.
+    // (a backfill or repair) from overwriting a team's current name and logo.
     @Query("SELECT g.homeTeam.teamKey.teamId, MAX(g.isoDate) FROM Game g " +
             "WHERE g.league = :league " +
             "AND g.homeTeam.teamKey.teamId IN :teamIds " +

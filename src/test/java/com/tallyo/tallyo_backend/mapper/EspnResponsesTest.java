@@ -70,8 +70,8 @@ class EspnResponsesTest {
             assertThat(team.getTeamKey().getTeamId()).isEqualTo(16);
             assertThat(team.getName()).isEqualTo("Minnesota Vikings");
             assertThat(team.getAbbreviation()).isEqualTo("MIN");
-            assertThat(team.getRecord()).isEqualTo("10-4");
         });
+        assertThat(game.getHomeRecordAtTimeOfGame()).isEqualTo("10-4");
         assertThat(game.getAwayRecordAtTimeOfGame()).isEqualTo("6-7-1");
         assertThat(game.getLastPlay()).isEmpty();
     }
