@@ -18,4 +18,5 @@ public class EspnBoxscoreResponse {
     JsonNode scoringPlays;
     JsonNode plays;
     JsonNode keyEvents;
+    JsonNode winprobability;
 }

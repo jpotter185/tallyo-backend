@@ -1,0 +1,78 @@
+name: Test games check
+
+# The auto-fix reproduces bugs with the test games in .github/seed/games.sql. This loads them into the schema the PR
+# creates and reads them through the API, so an entity change that breaks them shows here and not in the next auto-fix.
+# No secrets: it runs the PR's code.
+on:
+  pull_request:
+    paths:
+      - "src/main/java/com/tallyo/tallyo_backend/entity/**"
+      - "src/main/java/com/tallyo/tallyo_backend/enums/**"
+      - "db/**"
+      - ".github/seed/**"
+      - ".github/scripts/verify-app.sh"
+      - ".github/workflows/test-games-check.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-games-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  test-games:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:15  # same major version as prod
+        env:
+          POSTGRES_USER: tallyo
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U tallyo"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Start the app and load the test games
+        run: ./.github/scripts/verify-app.sh start 0
+
+      - name: Load them again, over the first ones
+        run: ./.github/scripts/verify-app.sh seed
+
+      - name: Every league serves its test games
+        run: |
+          failed=0
+          for id in $(psql -h localhost -U tallyo postgres -Atc 'SELECT id FROM games WHERE id >= 1000000000'); do
+            ./.github/scripts/verify-app.sh get "/api/v1/games/$id/details" | grep -qx 'HTTP 200' || { echo "game $id: details failed"; failed=1; }
+          done
+          for league in nfl cfb nhl mls mlb; do
+            # Live games are listed first. Not /games/current: which day that shows depends on the time of the run.
+            want=$(psql -h localhost -U tallyo postgres -Atc "SELECT count(*) FROM games WHERE id >= 1000000000 AND league = upper('$league') AND game_state = 'LIVE'")
+            got=$(./.github/scripts/verify-app.sh get "/api/v1/games?league=$league" | head -1 | jq '[.content[] | select((.id | tonumber) >= 1000000000 and (.gameStatus | test("SCHEDULED|POSTPONED|CANCELED|FINAL|FULL_TIME") | not))] | length')
+            echo "$league: $got of $want live test games"
+            [ "$want" -gt 0 ] && [ "$got" = "$want" ] || failed=1
+          done
+          exit "$failed"
+
+      - name: App log
+        if: failure()
+        run: ./.github/scripts/verify-app.sh logs
+
+      - name: Stop the app
+        if: always()
+        run: ./.github/scripts/verify-app.sh stop || true

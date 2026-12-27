@@ -16,6 +16,7 @@ import tools.jackson.databind.JsonNode;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 
 /**
@@ -33,6 +34,32 @@ public class EspnSummaryDetailsMapper {
         JsonNode header = summary.getHeader();
         return header == null ? null
                 : textOrNull(header.path("competitions").path(0).path("status").path("type").path("state"));
+    }
+
+    /**
+     * Sets each team's chance to win, from 0 to 1, as ESPN gives it after the latest play. ESPN
+     * has these for football and baseball only, so in other leagues the game has none. It lists
+     * the home team's chance and the chance of a tie, and the away team has the rest.
+     */
+    public void setWinPercentages(EspnBoxscoreResponse summary, Game game) {
+        JsonNode chances = summary.getWinprobability();
+        if (chances == null || !chances.isArray() || chances.isEmpty()) {
+            return;
+        }
+        JsonNode latest = chances.get(chances.size() - 1);
+        Double home = doubleOrNull(latest.path("homeWinPercentage"));
+        if (home == null) {
+            return;
+        }
+        Double tie = doubleOrNull(latest.path("tiePercentage"));
+        double away = Math.max(0, 1 - home - (tie == null ? 0 : tie));
+        game.setHomeWinPercentage(formatChance(home));
+        game.setAwayWinPercentage(formatChance(away));
+    }
+
+    // Four decimals, like ESPN's. Double.toString turns a very small chance into "5.0E-4".
+    private static String formatChance(double chance) {
+        return String.format(Locale.ROOT, "%.4f", chance);
     }
 
     public List<GameLeader> toLeaders(EspnBoxscoreResponse summary, int gameId) {
