@@ -25,7 +25,6 @@ public class GameResponseMapper {
                 .stadiumName(game.getStadiumName())
                 .location(game.getLocation())
                 .isoDate(game.getIsoDate() != null ? game.getIsoDate().toString() : null)
-                .date(game.getIsoDate() != null ? game.getIsoDate().toString() : null)
                 .homeScore(game.getHomeScore())
                 .awayScore(game.getAwayScore())
                 .period(game.getPeriod())
@@ -52,14 +51,13 @@ public class GameResponseMapper {
                 .homeWinPercentage(game.getHomeWinPercentage())
                 .awayWinPercentage(game.getAwayWinPercentage())
                 .finalGame(game.getFinalGame())
-                .finalValue(game.getFinalGame())
                 .homeRecordAtTimeOfGame(game.getHomeRecordAtTimeOfGame())
                 .awayRecordAtTimeOfGame(game.getAwayRecordAtTimeOfGame())
                 .build();
     }
 
-    // The Team row is shared by every game the team plays, so its score, record
-    // and ranking can't be from each one. Take them from the game.
+    // The Team row is shared by every game the team plays, so score, record and
+    // ranking are kept on the game.
     private TeamResponse toTeamResponse(Team team, String score, String record, Integer rank) {
         if (team == null) {
             return null;
@@ -72,7 +70,6 @@ public class GameResponseMapper {
 
         return TeamResponse.builder()
                 .teamKey(keyResponse)
-                .id(keyResponse != null ? String.valueOf(keyResponse.getTeamId()) : null)
                 .name(team.getName())
                 .abbreviation(team.getAbbreviation())
                 .logo(team.getLogo())
@@ -80,22 +77,7 @@ public class GameResponseMapper {
                 .alternateColor(team.getAlternateColor())
                 .location(team.getLocation())
                 .record(record)
-                .seed(team.getSeed())
                 .ranking(isTop25(rank) ? String.valueOf(rank) : null)
-                .wins(team.getWins())
-                .losses(team.getLosses())
-                .ties(team.getTies())
-                .conference(team.getConference())
-                .division(team.getDivision())
-                .homeRecord(team.getHomeRecord())
-                .roadRecord(team.getRoadRecord())
-                .recordVsConference(team.getRecordVsConference())
-                .recordVsDivision(team.getRecordVsDivision())
-                .pointsFor(team.getPointsFor())
-                .pointsAgainst(team.getPointsAgainst())
-                .pointDifferential(team.getPointDifferential())
-                .streak(team.getStreak())
-                .winPercent(team.getWinPercent())
                 .score(score)
                 .build();
     }

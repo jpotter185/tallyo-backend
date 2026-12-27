@@ -103,14 +103,13 @@ public class GameWriter {
     }
 
     // A team has one shared teams row, and saving a game cascades the Team the
-    // mapper built from that game over it (record, home/road record, score,
-    // name, logo). So that row keeps the team's current values, every game in
-    // the batch is pointed at one Team per team: the one from the batch's newest
-    // game. If that game started over a day ago (a backfill of an old season or
-    // a repair of an old game) and the team has a newer stored game, scheduled
-    // ones included, the stored row is kept as is. Live and upcoming games carry
-    // the current record, so they always write. Per-game score and record live
-    // on Game.
+    // mapper built from that game over it (name, logo, colors). So that row
+    // keeps the team's current values, every game in the batch is pointed at one
+    // Team per team: the one from the batch's newest game. If that game started
+    // over a day ago (a backfill of an old season or a repair of an old game)
+    // and the team has a newer stored game, scheduled ones included, the stored
+    // row is kept as is. Live and upcoming games carry the current values, so
+    // they always write. Per-game score, record and ranking live on Game.
     void keepCurrentTeams(List<Game> games) {
         keepCurrentTeams(games, Instant.now().minus(LiveGameService.LIVE_WINDOW));
     }

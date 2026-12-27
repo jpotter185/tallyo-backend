@@ -1,6 +1,5 @@
 package com.tallyo.tallyo_backend.dto;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -16,7 +15,6 @@ public class GameResponse {
     private String stadiumName;
     private String location;
     private String isoDate;
-    private String date;
     private String homeScore;
     private String awayScore;
     private String period;
@@ -41,8 +39,6 @@ public class GameResponse {
     private String homeWinPercentage;
     private String awayWinPercentage;
     private Boolean finalGame;
-    @JsonProperty("final")
-    private Boolean finalValue;
     private String homeRecordAtTimeOfGame;
     private String awayRecordAtTimeOfGame;
 }

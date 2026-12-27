@@ -52,9 +52,9 @@ class GameResponseMapperTest {
 
     @Test
     void teamScoreAndRecordComeFromEachGame() {
-        // One shared team row, holding whichever game was saved last.
+        // One team row, shared by both games.
         Team shared = Team.builder().teamKey(new TeamKey(10, League.NFL))
-                .name("Home").record("9-3").score("31").build();
+                .name("Home").build();
         Team opponent = Team.builder().teamKey(new TeamKey(20, League.NFL)).name("Away").build();
         Game older = Game.builder().id(1).league(League.NFL).homeTeam(shared).awayTeam(opponent)
                 .homeScore("14").awayScore("21")

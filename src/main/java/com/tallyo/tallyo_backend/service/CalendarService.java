@@ -8,7 +8,5 @@ import java.util.List;
 public interface CalendarService {
     CurrentContext getCurrentContext(League league, String timezone);
 
-    int getCurrentYear();
-
     List<String> getGameDates(League league, String timezone);
 }

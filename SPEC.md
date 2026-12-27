@@ -14,7 +14,6 @@ Key endpoints:
 - `GET /api/v1/games/current`
 - `GET /api/v1/games/context`
 - `GET /api/v1/games/dates`
-- `GET /api/v1/games/nhl-dates` (legacy/special-case)
 - `POST /api/v1/games` (manual update trigger)
 
 ## 3) Contract Source of Truth

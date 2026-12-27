@@ -23,8 +23,6 @@ public class LeagueMetadataResponse {
     private boolean supportsOdds;
     private boolean supportsLiveDetails;
     private boolean supportsPlayerStats;
-    private boolean showInHeader;
-    private boolean showInDashboard;
 
     public static LeagueMetadataResponse fromLeague(League league) {
         boolean bySeason = league.getSport().getContextMode() == ContextMode.SEASON;
@@ -41,8 +39,6 @@ public class LeagueMetadataResponse {
                 .supportsOdds(league.supportsOdds())
                 .supportsLiveDetails(league.supportsLiveDetails())
                 .supportsPlayerStats(league.supportsPlayerStats())
-                .showInHeader(true)
-                .showInDashboard(true)
                 .build();
     }
 }
