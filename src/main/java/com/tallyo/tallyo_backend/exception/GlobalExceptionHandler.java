@@ -6,8 +6,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClientException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import java.time.DateTimeException;
 import java.time.Instant;
@@ -22,6 +24,28 @@ public class GlobalExceptionHandler {
     ) {
         return ResponseEntity.badRequest().body(
                 buildError("BAD_REQUEST", ex.getMessage(), null, request)
+        );
+    }
+
+    // A param's converter turned its value down (LeagueConverter).
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ApiError> handleUnreadableParam(
+            MethodArgumentTypeMismatchException ex,
+            HttpServletRequest request
+    ) {
+        return ex.getRootCause() instanceof InvalidRequestException invalid
+                ? handleInvalidRequest(invalid, request)
+                : handleUnexpectedException(ex, request);
+    }
+
+    // Also how Spring reports an empty league, like "?league=".
+    @ExceptionHandler(MissingServletRequestParameterException.class)
+    public ResponseEntity<ApiError> handleMissingParam(
+            MissingServletRequestParameterException ex,
+            HttpServletRequest request
+    ) {
+        return ResponseEntity.badRequest().body(
+                buildError("BAD_REQUEST", ex.getParameterName() + " is required", null, request)
         );
     }
 
