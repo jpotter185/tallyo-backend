@@ -3,6 +3,9 @@ package com.tallyo.tallyo_backend.mapper;
 import tools.jackson.databind.JsonNode;
 import com.tallyo.tallyo_backend.dto.StandingsGroupResponse;
 import com.tallyo.tallyo_backend.dto.StandingsTeamResponse;
+import com.tallyo.tallyo_backend.enums.PlayoffStatus;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -23,13 +26,19 @@ import java.util.Set;
 @Component
 public class EspnStandingsMapper {
 
+    private static final Logger log = LoggerFactory.getLogger(EspnStandingsMapper.class);
+
     private static final String FALLBACK_LOGO =
             "https://a.espncdn.com/i/teamlogos/leagues/500/nhl.png";
 
     public List<StandingsGroupResponse> map(JsonNode payload) {
+        if (payload == null) {
+            return List.of();
+        }
+        JsonNode clinchers = payload.path("content").path("config").path("clinchers");
         List<StandingsGroupResponse> standings = new ArrayList<>();
         for (JsonNode group : getConferenceGroups(payload)) {
-            StandingsGroupResponse parsed = parseConference(group);
+            StandingsGroupResponse parsed = parseConference(group, clinchers);
             if (!parsed.getTeams().isEmpty()) {
                 standings.add(parsed);
             }
@@ -130,11 +139,11 @@ public class EspnStandingsMapper {
         return collected;
     }
 
-    private StandingsGroupResponse parseConference(JsonNode conferenceGroup) {
+    private StandingsGroupResponse parseConference(JsonNode conferenceGroup, JsonNode clinchers) {
         String groupName = textOrDefault(conferenceGroup.path("name"), "Standings");
         List<StandingsTeamResponse> teams = new ArrayList<>();
         for (EntryWithDivision entryInfo : collectEntriesFromGroup(conferenceGroup, null)) {
-            StandingsTeamResponse team = parseTeam(entryInfo.entry(), groupName, entryInfo.divisionName());
+            StandingsTeamResponse team = parseTeam(entryInfo.entry(), groupName, entryInfo.divisionName(), clinchers);
             if (team != null) {
                 teams.add(team);
             }
@@ -157,7 +166,8 @@ public class EspnStandingsMapper {
         return parseLeadingInt(team.getSeed(), 100);
     }
 
-    private StandingsTeamResponse parseTeam(JsonNode standingEntry, String conferenceName, String divisionName) {
+    private StandingsTeamResponse parseTeam(JsonNode standingEntry, String conferenceName, String divisionName,
+                                            JsonNode clinchers) {
         JsonNode teamInfo = standingEntry.path("team");
         if (teamInfo.isMissingNode() || teamInfo.isNull()) {
             return null;
@@ -191,6 +201,12 @@ public class EspnStandingsMapper {
         String name = textOrDefault(teamInfo.path("displayName"),
                 textOrDefault(teamInfo.path("name"), "Unknown Team"));
 
+        String playoffStatusText = findPlayoffStatusText(standingEntry, clinchers);
+        PlayoffStatus playoffStatus = PlayoffStatus.from(playoffStatusText);
+        if (playoffStatusText != null && playoffStatus == null) {
+            log.warn("Unknown playoff status for {}: {}", name, playoffStatusText);
+        }
+
         return StandingsTeamResponse.builder()
                 .id(textOrDefault(teamInfo.path("id"), ""))
                 .name(name)
@@ -202,8 +218,22 @@ public class EspnStandingsMapper {
                 .division(divisionName)
                 .record(record)
                 .differential(differential)
+                .playoffStatus(playoffStatus)
+                .playoffStatusText(playoffStatus == null ? null : playoffStatusText)
                 .stats(stats)
                 .build();
+    }
+
+    // site.api.espn.com puts the words on the team's "clincher" stat. cdn.espn.com puts only a
+    // letter on the team, and what each letter means once in the page's config.
+    private String findPlayoffStatusText(JsonNode standingEntry, JsonNode clinchers) {
+        for (JsonNode stat : standingEntry.path("stats")) {
+            if ("clincher".equals(EspnJson.textOrNull(stat.path("type")))) {
+                return EspnJson.textOrNull(stat.path("description"));
+            }
+        }
+        String letter = EspnJson.textOrNull(standingEntry.path("team").path("clincher"));
+        return letter == null ? null : EspnJson.textOrNull(clinchers.path(letter).path("description"));
     }
 
     private List<JsonNode> toList(JsonNode array) {

@@ -131,7 +131,9 @@ public class TallyoMcpTools {
     }
 
     @McpTool(name = "get_standings",
-            description = "Current standings by division/conference group.",
+            description = "Current standings by division/conference group. playoffStatus says who has "
+                    + "clinched a playoff spot or been eliminated; null means undecided, or always for mls "
+                    + "and cfb, where ESPN doesn't say.",
             annotations = @McpAnnotations(readOnlyHint = true, idempotentHint = true, openWorldHint = false))
     public List<StandingsGroupResponse> getStandings(@McpToolParam(description = LEAGUE_DESCRIPTION) String league) {
         return standingsService.getStandings(league(league));
