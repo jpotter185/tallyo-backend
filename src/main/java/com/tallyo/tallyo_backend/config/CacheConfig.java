@@ -22,7 +22,10 @@ public class CacheConfig {
     public void evictCurrentContextCache() {
     }
 
-    @Scheduled(fixedRate = 1800000) // 1,800,000 ms = 30 minutes
+    // Short, so a finished game's result shows up soon after ESPN posts it. ESPN's own copy
+    // can be up to five minutes old. The next request after this fetches the league again, so
+    // ESPN isn't called when nobody is looking.
+    @Scheduled(fixedRate = 60000) // 60,000 ms = 1 minute
     @CacheEvict(value = "standings", allEntries = true)
     public void evictStandingsCache() {
     }

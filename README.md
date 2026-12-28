@@ -240,7 +240,7 @@ curl -X POST "https://api.tallyo.us/api/v1/games?league=nfl&year=2026" \
   -H "x-api-key: <API_KEY>"
 ```
 
-Current-context responses are cached briefly and evicted every five minutes.
+Current-context responses are cached briefly and evicted every five minutes. Standings are kept for up to a minute, so a finished game's result shows up soon after ESPN posts it.
 
 ## API Contract
 
