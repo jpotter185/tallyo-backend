@@ -1,5 +1,6 @@
 package com.tallyo.tallyo_backend.dto;
 
+import com.tallyo.tallyo_backend.enums.PlayoffStatus;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -20,6 +21,10 @@ public class StandingsTeamResponse {
     private String division;
     private String record;
     private String differential;
+    /** Null when ESPN gives none. */
+    private PlayoffStatus playoffStatus;
+    /** ESPN's words for the playoff status, like "Clinched Division". */
+    private String playoffStatusText;
 
     /**
      * Dynamic ESPN stat map: stat type -> displayValue
