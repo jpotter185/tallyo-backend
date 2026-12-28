@@ -63,7 +63,13 @@ The app reads configuration from environment variables.
 
 ## Local Development
 
-Start PostgreSQL first, then run the application:
+Start PostgreSQL first. If its database is new, create the tables once:
+
+```bash
+for f in db/migrations/*.sql; do psql -h localhost -U postgres postgres -v ON_ERROR_STOP=1 -f "$f"; done
+```
+
+Then run the application:
 
 ```bash
 export API_KEY=dev-secret
@@ -104,6 +110,7 @@ Build and start everything:
 
 ```bash
 ./mvnw clean package
+docker compose run --rm migrate
 docker compose up --build -d
 ```
 
@@ -113,7 +120,7 @@ Or use the deployment helper:
 ./deploy.sh
 ```
 
-The deployment script builds the jar, recreates the Compose stack, prints container status, and tails logs.
+The deployment script builds the jar, applies `db/migrations`, recreates the Compose stack, prints container status, and tails logs.
 
 ## API Authentication
 
@@ -263,6 +270,6 @@ If the frontend deployment URL changes, update `SecurityConfig`.
 
 ## Notes
 
-- Hibernate is configured with `ddl-auto: update`, which is convenient for the current deployment but should be handled carefully as the schema matures.
+- The database schema comes from the Liquibase files in `db/migrations/`. Hibernate still runs with `ddl-auto: update`.
 - ESPN response models are local Java models under `model/espn`.
 - OpenAPI is maintained manually. `OpenApiContractTest` checks its fields, endpoints and params against the code.

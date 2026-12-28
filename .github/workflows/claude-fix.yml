@@ -122,9 +122,8 @@ jobs:
                `gh issue comment ${{ github.event.issue.number }} --body-file <file>` and stop.
             3. Make the smallest correct fix and add a regression test that fails without it. Run `./mvnw test` until it
                passes.
-               If the fix needs a schema change Hibernate won't make (`ddl-auto: update` never widens, retypes, renames or
-               drops existing columns), add a new Liquibase file in db/migrations/ following db/README.md. Deploys apply
-               it automatically, and `verify-app.sh start` applies it in this run.
+               If the fix needs any schema change, a new column included, add a new Liquibase file in db/migrations/
+               following db/README.md. Deploys apply it automatically, and `verify-app.sh start` applies it in this run.
             4. Verify end to end (VERIFY, below).
             5. Commit with a clear message ending in "Fixes #${{ github.event.issue.number }}", then
                `git push -u origin ${{ env.BRANCH }}` (exactly this form, or with -q; pushes to any other branch are denied).

@@ -3,7 +3,7 @@ name: Dependabot review
 # Merges low-risk Dependabot PRs by itself, then deploys. All gates must pass:
 #   1. Policy (plain shell, below): patch or minor update, only dependency files touched, nothing on the hand-review list.
 #   2. Tests: ./mvnw test.
-#   3. The app boots against Postgres 15, applies db/migrations (verify-app.sh start), and logs no ERROR lines.
+#   3. db/migrations apply to an empty Postgres 15, the app boots on it (verify-app.sh start), and logs no ERROR lines.
 # Anything else gets a comment and waits for jpotter. No secrets: Dependabot-triggered runs execute the new library code,
 # so this job gets nothing worth stealing (the vulns agent on jack-server reviews every Dependabot PR with Claude instead).
 # A merge made with GITHUB_TOKEN does not trigger push workflows, so this job starts deploy.yml itself.
@@ -125,7 +125,7 @@ jobs:
         if: steps.gate.outputs.eligible == 'true'
         run: ./mvnw -q test
 
-      - name: Boot the app against Postgres and apply migrations
+      - name: Apply migrations to Postgres and boot the app
         id: boot
         if: steps.gate.outputs.eligible == 'true'
         env:

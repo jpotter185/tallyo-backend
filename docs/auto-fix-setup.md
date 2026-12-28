@@ -84,8 +84,7 @@ Expect a branch `claude/issue-4-<run>` and a PR containing:
 - the root cause, the change and a risk level
 - the `./mvnw test` results
 - verify output: the app booted against Postgres 15, plus the curl results
-- for schema changes, a new Liquibase file in `db/migrations/` (Hibernate's `ddl-auto: update` never widens an
-  existing column). Deploys apply it; see `db/README.md`.
+- for schema changes, a new Liquibase file in `db/migrations/`. Deploys apply it; see `db/README.md`.
 
 CI (Backend OpenAPI Check) should run on the PR, and nothing should land on main until you merge.
 

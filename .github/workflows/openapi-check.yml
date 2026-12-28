@@ -8,6 +8,19 @@ on:
 jobs:
   openapi-and-compile:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15  # same major version as prod
+        env:
+          POSTGRES_USER: tallyo
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U tallyo"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -27,5 +40,11 @@ jobs:
       - name: Compile
         run: ./mvnw -q -DskipTests compile
 
+      # An empty database, so this is also what a new one gets. MigrationsMatchEntitiesTest compares it with the entities.
+      - name: Build the database from db/migrations
+        run: ./.github/scripts/verify-app.sh migrate
+
       - name: Test
+        env:
+          TALLYO_MIGRATED_DB: jdbc:postgresql://localhost:5432/postgres
         run: ./mvnw -q test

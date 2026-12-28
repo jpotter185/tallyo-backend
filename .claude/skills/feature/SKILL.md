@@ -19,7 +19,7 @@ review. Read `CLAUDE.md` (migrations, API contract, rules that need judgment) be
 Write a short plan and show it (or put it at the top of the PR description):
 - What changes for API users: endpoints, params, response fields. Every such change updates `openapi.yaml` in the same
   PR (the frontend generates its types from it).
-- Data: new entities/columns are fine with `ddl-auto: update`; widening, retyping, renaming or dropping columns needs a
+- Data: every new or changed table or column needs a
   new Liquibase file in `db/migrations/` (rules in CLAUDE.md "Database migrations"). An entity change must deploy no
   later than its migration.
 - ESPN: which endpoint/fields you rely on, and how the mapper handles them being missing (ESPN payloads vary by sport).
