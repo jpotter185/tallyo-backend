@@ -120,7 +120,9 @@ Or use the deployment helper:
 ./deploy.sh
 ```
 
-The deployment script builds the jar, applies `db/migrations`, recreates the Compose stack, prints container status, and tails logs.
+The deployment script builds the jar, applies `db/migrations`, replaces the app without a gap, prints container status,
+and tails logs. The running app keeps serving until the new version is healthy. If the new version doesn't start, the
+deploy fails and the running app stays.
 
 ## API Authentication
 

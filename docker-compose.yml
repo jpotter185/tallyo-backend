@@ -1,6 +1,7 @@
 services:
   app:
     build: .
+    image: tallyo-backend-app
     container_name: myapp-spring
     restart: unless-stopped
     expose:
@@ -16,6 +17,17 @@ services:
         condition: service_healthy
     networks:
       - app-network
+
+  # The new version during a deploy (see deploy.sh). It answers requests while `app` is replaced, and leaves the
+  # background jobs alone, so that only one app saves games. The profile keeps a plain `docker compose up` from starting it.
+  app-next:
+    extends:
+      service: app
+    container_name: myapp-spring-next
+    profiles: [deploy]
+    restart: "no"
+    environment:
+      TALLYO_JOBS_ENABLED: "false"
 
   postgres:
     image: postgres:15-alpine

@@ -15,8 +15,6 @@ import com.tallyo.tallyo_backend.repository.QbDepthChartRepository;
 import com.tallyo.tallyo_backend.repository.TeamInjuryRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.boot.context.event.ApplicationReadyEvent;
-import org.springframework.context.event.EventListener;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -67,7 +65,8 @@ public class InjuryServiceImpl implements InjuryService {
         this.transactionTemplate = transactionTemplate;
     }
 
-    @EventListener(ApplicationReadyEvent.class)
+    // Runs once, on the scheduler's threads, so an app without background jobs skips it too.
+    @Scheduled(initialDelay = 0)
     public void refreshOnStartup() {
         refreshAllSafely();
     }
@@ -79,8 +78,7 @@ public class InjuryServiceImpl implements InjuryService {
         refreshAllSafely();
     }
 
-    // An exception escaping an ApplicationReadyEvent listener would fail startup, so an
-    // ESPN outage must never propagate out of here.
+    // One league's ESPN outage must not keep the others from refreshing.
     private void refreshAllSafely() {
         for (League league : League.active()) {
             if (!league.supportsInjuries()) {
