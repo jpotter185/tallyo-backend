@@ -1,0 +1,588 @@
+{
+ "name": "National Hockey League",
+ "abbreviation": "NHL",
+ "children": [
+  {
+   "name": "Eastern Conference",
+   "abbreviation": "East",
+   "children": [
+    {
+     "name": "Atlantic Division",
+     "abbreviation": "ATL",
+     "standings": {
+      "entries": [
+       {
+        "team": {
+         "id": "2",
+         "displayName": "Buffalo Sabres",
+         "name": "Sabres",
+         "abbreviation": "BUF",
+         "location": "Buffalo",
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/nhl/500/buf.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "clincher",
+          "displayName": "Clincher",
+          "shortDisplayName": "CLINCH",
+          "description": "Clinched Division Title",
+          "abbreviation": "CLINCH",
+          "type": "clincher",
+          "value": 3.0,
+          "displayValue": "y"
+         },
+         {
+          "name": "losses",
+          "displayName": "Losses",
+          "shortDisplayName": "L",
+          "description": "Losses",
+          "abbreviation": "L",
+          "type": "losses",
+          "value": 23.0,
+          "displayValue": "23"
+         },
+         {
+          "name": "playoffSeed",
+          "displayName": "Position",
+          "shortDisplayName": "POS",
+          "description": "Playoff Seed",
+          "abbreviation": "SEED",
+          "type": "playoffseed",
+          "value": 2.0,
+          "displayValue": "2"
+         },
+         {
+          "name": "points",
+          "displayName": "Points",
+          "shortDisplayName": "PTS",
+          "description": "Total Points",
+          "abbreviation": "PTS",
+          "type": "points",
+          "value": 109.0,
+          "displayValue": "109"
+         },
+         {
+          "name": "wins",
+          "displayName": "Wins",
+          "shortDisplayName": "W",
+          "description": "Wins",
+          "abbreviation": "W",
+          "type": "wins",
+          "value": 50.0,
+          "displayValue": "50"
+         },
+         {
+          "id": "0",
+          "name": "overall",
+          "abbreviation": "TOTAL",
+          "displayName": "Team Season Record",
+          "shortDisplayName": "Season",
+          "description": "Overall Record",
+          "type": "total",
+          "summary": "50-23-9",
+          "displayValue": "50-23-9, 109 PTS"
+         }
+        ]
+       },
+       {
+        "team": {
+         "id": "20",
+         "displayName": "Tampa Bay Lightning",
+         "name": "Lightning",
+         "abbreviation": "TB",
+         "location": "Tampa Bay",
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/nhl/500/tb.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "clincher",
+          "displayName": "Clincher",
+          "shortDisplayName": "CLINCH",
+          "description": "Clinched Playoff Berth",
+          "abbreviation": "CLINCH",
+          "type": "clincher",
+          "value": 2.0,
+          "displayValue": "x"
+         },
+         {
+          "name": "losses",
+          "displayName": "Losses",
+          "shortDisplayName": "L",
+          "description": "Losses",
+          "abbreviation": "L",
+          "type": "losses",
+          "value": 26.0,
+          "displayValue": "26"
+         },
+         {
+          "name": "playoffSeed",
+          "displayName": "Position",
+          "shortDisplayName": "POS",
+          "description": "Playoff Seed",
+          "abbreviation": "SEED",
+          "type": "playoffseed",
+          "value": 3.0,
+          "displayValue": "3"
+         },
+         {
+          "name": "points",
+          "displayName": "Points",
+          "shortDisplayName": "PTS",
+          "description": "Total Points",
+          "abbreviation": "PTS",
+          "type": "points",
+          "value": 106.0,
+          "displayValue": "106"
+         },
+         {
+          "name": "wins",
+          "displayName": "Wins",
+          "shortDisplayName": "W",
+          "description": "Wins",
+          "abbreviation": "W",
+          "type": "wins",
+          "value": 50.0,
+          "displayValue": "50"
+         },
+         {
+          "id": "0",
+          "name": "overall",
+          "abbreviation": "TOTAL",
+          "displayName": "Team Season Record",
+          "shortDisplayName": "Season",
+          "description": "Overall Record",
+          "type": "total",
+          "summary": "50-26-6",
+          "displayValue": "50-26-6, 106 PTS"
+         }
+        ]
+       },
+       {
+        "team": {
+         "id": "1",
+         "displayName": "Boston Bruins",
+         "name": "Bruins",
+         "abbreviation": "BOS",
+         "location": "Boston",
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/nhl/500/bos.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "clincher",
+          "displayName": "Clincher",
+          "shortDisplayName": "CLINCH",
+          "description": "Clinched Playoff Berth",
+          "abbreviation": "CLINCH",
+          "type": "clincher",
+          "value": 2.0,
+          "displayValue": "x"
+         },
+         {
+          "name": "losses",
+          "displayName": "Losses",
+          "shortDisplayName": "L",
+          "description": "Losses",
+          "abbreviation": "L",
+          "type": "losses",
+          "value": 27.0,
+          "displayValue": "27"
+         },
+         {
+          "name": "playoffSeed",
+          "displayName": "Position",
+          "shortDisplayName": "POS",
+          "description": "Playoff Seed",
+          "abbreviation": "SEED",
+          "type": "playoffseed",
+          "value": 5.0,
+          "displayValue": "5"
+         },
+         {
+          "name": "points",
+          "displayName": "Points",
+          "shortDisplayName": "PTS",
+          "description": "Total Points",
+          "abbreviation": "PTS",
+          "type": "points",
+          "value": 100.0,
+          "displayValue": "100"
+         },
+         {
+          "name": "wins",
+          "displayName": "Wins",
+          "shortDisplayName": "W",
+          "description": "Wins",
+          "abbreviation": "W",
+          "type": "wins",
+          "value": 45.0,
+          "displayValue": "45"
+         },
+         {
+          "id": "0",
+          "name": "overall",
+          "abbreviation": "TOTAL",
+          "displayName": "Team Season Record",
+          "shortDisplayName": "Season",
+          "description": "Overall Record",
+          "type": "total",
+          "summary": "45-27-10",
+          "displayValue": "45-27-10, 100 PTS"
+         }
+        ]
+       },
+       {
+        "team": {
+         "id": "21",
+         "displayName": "Toronto Maple Leafs",
+         "name": "Maple Leafs",
+         "abbreviation": "TOR",
+         "location": "Toronto",
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/nhl/500/tor.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "clincher",
+          "displayName": "Clincher",
+          "shortDisplayName": "CLINCH",
+          "description": "Eliminated from Playoff Contention",
+          "abbreviation": "CLINCH",
+          "type": "clincher",
+          "value": 5.0,
+          "displayValue": "e"
+         },
+         {
+          "name": "losses",
+          "displayName": "Losses",
+          "shortDisplayName": "L",
+          "description": "Losses",
+          "abbreviation": "L",
+          "type": "losses",
+          "value": 36.0,
+          "displayValue": "36"
+         },
+         {
+          "name": "playoffSeed",
+          "displayName": "Position",
+          "shortDisplayName": "POS",
+          "description": "Playoff Seed",
+          "abbreviation": "SEED",
+          "type": "playoffseed",
+          "value": 15.0,
+          "displayValue": "15"
+         },
+         {
+          "name": "points",
+          "displayName": "Points",
+          "shortDisplayName": "PTS",
+          "description": "Total Points",
+          "abbreviation": "PTS",
+          "type": "points",
+          "value": 78.0,
+          "displayValue": "78"
+         },
+         {
+          "name": "wins",
+          "displayName": "Wins",
+          "shortDisplayName": "W",
+          "description": "Wins",
+          "abbreviation": "W",
+          "type": "wins",
+          "value": 32.0,
+          "displayValue": "32"
+         },
+         {
+          "id": "0",
+          "name": "overall",
+          "abbreviation": "TOTAL",
+          "displayName": "Team Season Record",
+          "shortDisplayName": "Season",
+          "description": "Overall Record",
+          "type": "total",
+          "summary": "32-36-14",
+          "displayValue": "32-36-14, 78 PTS"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "name": "Metropolitan Division",
+     "abbreviation": "MET",
+     "standings": {
+      "entries": [
+       {
+        "team": {
+         "id": "7",
+         "displayName": "Carolina Hurricanes",
+         "name": "Hurricanes",
+         "abbreviation": "CAR",
+         "location": "Carolina",
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/nhl/500/car.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "clincher",
+          "displayName": "Clincher",
+          "shortDisplayName": "CLINCH",
+          "description": "Clinched Best Record in Conference",
+          "abbreviation": "CLINCH",
+          "type": "clincher",
+          "value": 4.0,
+          "displayValue": "z"
+         },
+         {
+          "name": "losses",
+          "displayName": "Losses",
+          "shortDisplayName": "L",
+          "description": "Losses",
+          "abbreviation": "L",
+          "type": "losses",
+          "value": 22.0,
+          "displayValue": "22"
+         },
+         {
+          "name": "playoffSeed",
+          "displayName": "Position",
+          "shortDisplayName": "POS",
+          "description": "Playoff Seed",
+          "abbreviation": "SEED",
+          "type": "playoffseed",
+          "value": 1.0,
+          "displayValue": "1"
+         },
+         {
+          "name": "points",
+          "displayName": "Points",
+          "shortDisplayName": "PTS",
+          "description": "Total Points",
+          "abbreviation": "PTS",
+          "type": "points",
+          "value": 113.0,
+          "displayValue": "113"
+         },
+         {
+          "name": "wins",
+          "displayName": "Wins",
+          "shortDisplayName": "W",
+          "description": "Wins",
+          "abbreviation": "W",
+          "type": "wins",
+          "value": 53.0,
+          "displayValue": "53"
+         },
+         {
+          "id": "0",
+          "name": "overall",
+          "abbreviation": "TOTAL",
+          "displayName": "Team Season Record",
+          "shortDisplayName": "Season",
+          "description": "Overall Record",
+          "type": "total",
+          "summary": "53-22-7",
+          "displayValue": "53-22-7, 113 PTS"
+         }
+        ]
+       },
+       {
+        "team": {
+         "id": "13",
+         "displayName": "New York Rangers",
+         "name": "Rangers",
+         "abbreviation": "NYR",
+         "location": "New York",
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/nhl/500/nyr.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "clincher",
+          "displayName": "Clincher",
+          "shortDisplayName": "CLINCH",
+          "description": "Eliminated from Playoff Contention",
+          "abbreviation": "CLINCH",
+          "type": "clincher",
+          "value": 5.0,
+          "displayValue": "e"
+         },
+         {
+          "name": "losses",
+          "displayName": "Losses",
+          "shortDisplayName": "L",
+          "description": "Losses",
+          "abbreviation": "L",
+          "type": "losses",
+          "value": 39.0,
+          "displayValue": "39"
+         },
+         {
+          "name": "playoffSeed",
+          "displayName": "Position",
+          "shortDisplayName": "POS",
+          "description": "Playoff Seed",
+          "abbreviation": "SEED",
+          "type": "playoffseed",
+          "value": 16.0,
+          "displayValue": "16"
+         },
+         {
+          "name": "points",
+          "displayName": "Points",
+          "shortDisplayName": "PTS",
+          "description": "Total Points",
+          "abbreviation": "PTS",
+          "type": "points",
+          "value": 77.0,
+          "displayValue": "77"
+         },
+         {
+          "name": "wins",
+          "displayName": "Wins",
+          "shortDisplayName": "W",
+          "description": "Wins",
+          "abbreviation": "W",
+          "type": "wins",
+          "value": 34.0,
+          "displayValue": "34"
+         },
+         {
+          "id": "0",
+          "name": "overall",
+          "abbreviation": "TOTAL",
+          "displayName": "Team Season Record",
+          "shortDisplayName": "Season",
+          "description": "Overall Record",
+          "type": "total",
+          "summary": "34-39-9",
+          "displayValue": "34-39-9, 77 PTS"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Western Conference",
+   "abbreviation": "West",
+   "children": [
+    {
+     "name": "Central Division",
+     "abbreviation": "CEN",
+     "standings": {
+      "entries": [
+       {
+        "team": {
+         "id": "17",
+         "displayName": "Colorado Avalanche",
+         "name": "Avalanche",
+         "abbreviation": "COL",
+         "location": "Colorado",
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/nhl/500/col.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "clincher",
+          "displayName": "Clincher",
+          "shortDisplayName": "CLINCH",
+          "description": "Clinched Presidents' Trophy (Best Regular-Season Record)",
+          "abbreviation": "CLINCH",
+          "type": "clincher",
+          "value": 6.0,
+          "displayValue": "*"
+         },
+         {
+          "name": "losses",
+          "displayName": "Losses",
+          "shortDisplayName": "L",
+          "description": "Losses",
+          "abbreviation": "L",
+          "type": "losses",
+          "value": 16.0,
+          "displayValue": "16"
+         },
+         {
+          "name": "playoffSeed",
+          "displayName": "Position",
+          "shortDisplayName": "POS",
+          "description": "Playoff Seed",
+          "abbreviation": "SEED",
+          "type": "playoffseed",
+          "value": 1.0,
+          "displayValue": "1"
+         },
+         {
+          "name": "points",
+          "displayName": "Points",
+          "shortDisplayName": "PTS",
+          "description": "Total Points",
+          "abbreviation": "PTS",
+          "type": "points",
+          "value": 121.0,
+          "displayValue": "121"
+         },
+         {
+          "name": "wins",
+          "displayName": "Wins",
+          "shortDisplayName": "W",
+          "description": "Wins",
+          "abbreviation": "W",
+          "type": "wins",
+          "value": 55.0,
+          "displayValue": "55"
+         },
+         {
+          "id": "0",
+          "name": "overall",
+          "abbreviation": "TOTAL",
+          "displayName": "Team Season Record",
+          "shortDisplayName": "Season",
+          "description": "Overall Record",
+          "type": "total",
+          "summary": "55-16-11",
+          "displayValue": "55-16-11, 121 PTS"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "name": "Pacific Division",
+     "abbreviation": "PAC",
+     "standings": {
+      "entries": []
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,405 @@
+{
+ "content": {
+  "config": {
+   "clinchers": {
+    "e": {
+     "shortDisplayName": "CLINCH",
+     "displayValue": "e",
+     "displayName": "Clincher",
+     "name": "clincher",
+     "description": "Eliminated from Playoff Contention",
+     "type": "clincher",
+     "abbreviation": "CLINCH",
+     "value": "0.0"
+    },
+    "x": {
+     "shortDisplayName": "CLINCH",
+     "displayValue": "x",
+     "displayName": "Clincher",
+     "name": "clincher",
+     "description": "Clinched Playoff Berth",
+     "type": "clincher",
+     "abbreviation": "CLINCH",
+     "value": "0.0"
+    },
+    "z": {
+     "shortDisplayName": "CLINCH",
+     "displayValue": "z",
+     "displayName": "Clincher",
+     "name": "clincher",
+     "description": "Clinched Division",
+     "type": "clincher",
+     "abbreviation": "CLINCH",
+     "value": "0.0"
+    }
+   }
+  },
+  "standings": {
+   "name": "National Football League",
+   "abbreviation": "NFL",
+   "groups": [
+    {
+     "name": "American Football Conference",
+     "abbreviation": "AFC",
+     "groups": [
+      {
+       "name": "AFC East",
+       "abbreviation": "EAST",
+       "standings": {
+        "entries": [
+         {
+          "team": {
+           "id": "2",
+           "displayName": "Buffalo Bills",
+           "name": "Bills",
+           "abbreviation": "BUF",
+           "location": "Buffalo",
+           "seed": "1",
+           "clincher": "z",
+           "logos": [
+            {
+             "href": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png"
+            }
+           ]
+          },
+          "stats": [
+           {
+            "shortDisplayName": "W",
+            "displayValue": "13",
+            "displayName": "Wins",
+            "name": "wins",
+            "description": "Wins",
+            "type": "wins",
+            "abbreviation": "W",
+            "value": "13.0"
+           },
+           {
+            "shortDisplayName": "L",
+            "displayValue": "2",
+            "displayName": "Losses",
+            "name": "losses",
+            "description": "Losses",
+            "type": "losses",
+            "abbreviation": "L",
+            "value": "2.0"
+           },
+           {
+            "shortDisplayName": "T",
+            "displayValue": "0",
+            "displayName": "Ties",
+            "name": "ties",
+            "description": "Ties",
+            "type": "ties",
+            "abbreviation": "T",
+            "value": "0.0"
+           },
+           {
+            "shortDisplayName": "PCT",
+            "displayValue": ".867",
+            "displayName": "Win Percentage",
+            "name": "winPercent",
+            "description": "Winning Percentage",
+            "type": "winpercent",
+            "abbreviation": "PCT",
+            "value": "0.8666667"
+           }
+          ]
+         },
+         {
+          "team": {
+           "id": "20",
+           "displayName": "New York Jets",
+           "name": "Jets",
+           "abbreviation": "NYJ",
+           "location": "New York",
+           "seed": "9",
+           "clincher": "e",
+           "logos": [
+            {
+             "href": "https://a.espncdn.com/i/teamlogos/nfl/500/nyj.png"
+            }
+           ]
+          },
+          "stats": [
+           {
+            "shortDisplayName": "W",
+            "displayValue": "6",
+            "displayName": "Wins",
+            "name": "wins",
+            "description": "Wins",
+            "type": "wins",
+            "abbreviation": "W",
+            "value": "6.0"
+           },
+           {
+            "shortDisplayName": "L",
+            "displayValue": "9",
+            "displayName": "Losses",
+            "name": "losses",
+            "description": "Losses",
+            "type": "losses",
+            "abbreviation": "L",
+            "value": "9.0"
+           },
+           {
+            "shortDisplayName": "T",
+            "displayValue": "0",
+            "displayName": "Ties",
+            "name": "ties",
+            "description": "Ties",
+            "type": "ties",
+            "abbreviation": "T",
+            "value": "0.0"
+           },
+           {
+            "shortDisplayName": "PCT",
+            "displayValue": ".400",
+            "displayName": "Win Percentage",
+            "name": "winPercent",
+            "description": "Winning Percentage",
+            "type": "winpercent",
+            "abbreviation": "PCT",
+            "value": "0.4"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "name": "AFC North",
+       "abbreviation": "NORTH",
+       "standings": {
+        "entries": [
+         {
+          "team": {
+           "id": "4",
+           "displayName": "Cincinnati Bengals",
+           "name": "Bengals",
+           "abbreviation": "CIN",
+           "location": "Cincinnati",
+           "seed": "4",
+           "logos": [
+            {
+             "href": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png"
+            }
+           ]
+          },
+          "stats": [
+           {
+            "shortDisplayName": "W",
+            "displayValue": "10",
+            "displayName": "Wins",
+            "name": "wins",
+            "description": "Wins",
+            "type": "wins",
+            "abbreviation": "W",
+            "value": "10.0"
+           },
+           {
+            "shortDisplayName": "L",
+            "displayValue": "5",
+            "displayName": "Losses",
+            "name": "losses",
+            "description": "Losses",
+            "type": "losses",
+            "abbreviation": "L",
+            "value": "5.0"
+           },
+           {
+            "shortDisplayName": "T",
+            "displayValue": "0",
+            "displayName": "Ties",
+            "name": "ties",
+            "description": "Ties",
+            "type": "ties",
+            "abbreviation": "T",
+            "value": "0.0"
+           },
+           {
+            "shortDisplayName": "PCT",
+            "displayValue": ".667",
+            "displayName": "Win Percentage",
+            "name": "winPercent",
+            "description": "Winning Percentage",
+            "type": "winpercent",
+            "abbreviation": "PCT",
+            "value": "0.6666667"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "name": "AFC South",
+       "abbreviation": "SOUTH",
+       "standings": {
+        "entries": []
+       }
+      },
+      {
+       "name": "AFC West",
+       "abbreviation": "WEST",
+       "standings": {
+        "entries": [
+         {
+          "team": {
+           "id": "7",
+           "displayName": "Denver Broncos",
+           "name": "Broncos",
+           "abbreviation": "DEN",
+           "location": "Denver",
+           "seed": "2",
+           "clincher": "x",
+           "logos": [
+            {
+             "href": "https://a.espncdn.com/i/teamlogos/nfl/500/den.png"
+            }
+           ]
+          },
+          "stats": [
+           {
+            "shortDisplayName": "W",
+            "displayValue": "11",
+            "displayName": "Wins",
+            "name": "wins",
+            "description": "Wins",
+            "type": "wins",
+            "abbreviation": "W",
+            "value": "11.0"
+           },
+           {
+            "shortDisplayName": "L",
+            "displayValue": "4",
+            "displayName": "Losses",
+            "name": "losses",
+            "description": "Losses",
+            "type": "losses",
+            "abbreviation": "L",
+            "value": "4.0"
+           },
+           {
+            "shortDisplayName": "T",
+            "displayValue": "0",
+            "displayName": "Ties",
+            "name": "ties",
+            "description": "Ties",
+            "type": "ties",
+            "abbreviation": "T",
+            "value": "0.0"
+           },
+           {
+            "shortDisplayName": "PCT",
+            "displayValue": ".733",
+            "displayName": "Win Percentage",
+            "name": "winPercent",
+            "description": "Winning Percentage",
+            "type": "winpercent",
+            "abbreviation": "PCT",
+            "value": "0.73333335"
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "National Football Conference",
+     "abbreviation": "NFC",
+     "groups": [
+      {
+       "name": "NFC East",
+       "abbreviation": "EAST",
+       "standings": {
+        "entries": []
+       }
+      },
+      {
+       "name": "NFC North",
+       "abbreviation": "NORTH",
+       "standings": {
+        "entries": []
+       }
+      },
+      {
+       "name": "NFC South",
+       "abbreviation": "SOUTH",
+       "standings": {
+        "entries": []
+       }
+      },
+      {
+       "name": "NFC West",
+       "abbreviation": "WEST",
+       "standings": {
+        "entries": [
+         {
+          "team": {
+           "id": "25",
+           "displayName": "San Francisco 49ers",
+           "name": "49ers",
+           "abbreviation": "SF",
+           "location": "San Francisco",
+           "seed": "1",
+           "clincher": "z",
+           "logos": [
+            {
+             "href": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png"
+            }
+           ]
+          },
+          "stats": [
+           {
+            "shortDisplayName": "W",
+            "displayValue": "13",
+            "displayName": "Wins",
+            "name": "wins",
+            "description": "Wins",
+            "type": "wins",
+            "abbreviation": "W",
+            "value": "13.0"
+           },
+           {
+            "shortDisplayName": "L",
+            "displayValue": "1",
+            "displayName": "Losses",
+            "name": "losses",
+            "description": "Losses",
+            "type": "losses",
+            "abbreviation": "L",
+            "value": "1.0"
+           },
+           {
+            "shortDisplayName": "T",
+            "displayValue": "0",
+            "displayName": "Ties",
+            "name": "ties",
+            "description": "Ties",
+            "type": "ties",
+            "abbreviation": "T",
+            "value": "0.0"
+           },
+           {
+            "shortDisplayName": "PCT",
+            "displayValue": ".929",
+            "displayName": "Win Percentage",
+            "name": "winPercent",
+            "description": "Winning Percentage",
+            "type": "winpercent",
+            "abbreviation": "PCT",
+            "value": "0.9285714"
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

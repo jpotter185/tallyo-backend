@@ -244,6 +244,17 @@ components:
           type: string
         differential:
           type: string
+        playoffStatus:
+          type: string
+          nullable: true
+          enum: [CLINCHED, ELIMINATED]
+          description: >-
+            Whether ESPN says the team has made the playoffs or can't anymore. Null while it's
+            undecided, and always for mls and cfb, where ESPN doesn't say.
+        playoffStatusText:
+          type: string
+          nullable: true
+          description: ESPN's words for playoffStatus, e.g. Clinched Division or Clinched Wild Card
         stats:
           type: object
           additionalProperties:

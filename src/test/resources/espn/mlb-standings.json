@@ -1,0 +1,645 @@
+{
+ "name": "Major League Baseball",
+ "abbreviation": "MLB",
+ "children": [
+  {
+   "name": "American League",
+   "abbreviation": "AL",
+   "children": [
+    {
+     "name": "American League East",
+     "abbreviation": "ALE",
+     "standings": {
+      "entries": [
+       {
+        "team": {
+         "id": "10",
+         "displayName": "New York Yankees",
+         "name": "Yankees",
+         "abbreviation": "NYY",
+         "location": "New York",
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/mlb/500/nyy.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "clincher",
+          "displayName": "Clincher",
+          "shortDisplayName": "CLINCH",
+          "description": "Clinched Wild Card",
+          "abbreviation": "CLINCH",
+          "type": "clincher",
+          "value": 2.0,
+          "displayValue": "y"
+         },
+         {
+          "name": "losses",
+          "displayName": "Losses",
+          "shortDisplayName": "L",
+          "description": "Losses",
+          "abbreviation": "L",
+          "type": "losses",
+          "value": 68.0,
+          "displayValue": "68"
+         },
+         {
+          "name": "playoffSeed",
+          "displayName": "Position",
+          "shortDisplayName": "POS",
+          "description": "Playoff Seed",
+          "abbreviation": "SEED",
+          "type": "playoffseed",
+          "value": 4.0,
+          "displayValue": "4"
+         },
+         {
+          "name": "points",
+          "displayName": "Games Back Points",
+          "shortDisplayName": "GBP",
+          "description": "Relative value from the leader to determine the actual gamesBehind.",
+          "abbreviation": "GBP",
+          "type": "points",
+          "value": 12.5,
+          "displayValue": "12.5"
+         },
+         {
+          "name": "ties",
+          "displayName": "Ties",
+          "shortDisplayName": "T",
+          "description": "Ties",
+          "abbreviation": "T",
+          "type": "ties",
+          "value": 0.0,
+          "displayValue": "0"
+         },
+         {
+          "name": "winPercent",
+          "displayName": "Win Percentage",
+          "shortDisplayName": "PCT",
+          "description": "Winning Percentage",
+          "abbreviation": "PCT",
+          "type": "winpercent",
+          "value": 0.57763976,
+          "displayValue": ".578"
+         },
+         {
+          "name": "wins",
+          "displayName": "Wins",
+          "shortDisplayName": "W",
+          "description": "Wins",
+          "abbreviation": "W",
+          "type": "wins",
+          "value": 93.0,
+          "displayValue": "93"
+         },
+         {
+          "id": "0",
+          "name": "overall",
+          "abbreviation": "Total",
+          "displayName": "Overall",
+          "shortDisplayName": "OVER",
+          "description": "Overall Record",
+          "type": "total",
+          "summary": "93-68",
+          "displayValue": "93-68"
+         }
+        ]
+       },
+       {
+        "team": {
+         "id": "2",
+         "displayName": "Boston Red Sox",
+         "name": "Red Sox",
+         "abbreviation": "BOS",
+         "location": "Boston",
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/mlb/500/bos.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "clincher",
+          "displayName": "Clincher",
+          "shortDisplayName": "CLINCH",
+          "description": "Clinched Wild Card",
+          "abbreviation": "CLINCH",
+          "type": "clincher",
+          "value": 2.0,
+          "displayValue": "y"
+         },
+         {
+          "name": "losses",
+          "displayName": "Losses",
+          "shortDisplayName": "L",
+          "description": "Losses",
+          "abbreviation": "L",
+          "type": "losses",
+          "value": 75.0,
+          "displayValue": "75"
+         },
+         {
+          "name": "playoffSeed",
+          "displayName": "Position",
+          "shortDisplayName": "POS",
+          "description": "Playoff Seed",
+          "abbreviation": "SEED",
+          "type": "playoffseed",
+          "value": 5.0,
+          "displayValue": "5"
+         },
+         {
+          "name": "points",
+          "displayName": "Games Back Points",
+          "shortDisplayName": "GBP",
+          "description": "Relative value from the leader to determine the actual gamesBehind.",
+          "abbreviation": "GBP",
+          "type": "points",
+          "value": 6.0,
+          "displayValue": "6.0"
+         },
+         {
+          "name": "ties",
+          "displayName": "Ties",
+          "shortDisplayName": "T",
+          "description": "Ties",
+          "abbreviation": "T",
+          "type": "ties",
+          "value": 0.0,
+          "displayValue": "0"
+         },
+         {
+          "name": "winPercent",
+          "displayName": "Win Percentage",
+          "shortDisplayName": "PCT",
+          "description": "Winning Percentage",
+          "abbreviation": "PCT",
+          "type": "winpercent",
+          "value": 0.537037,
+          "displayValue": ".537"
+         },
+         {
+          "name": "wins",
+          "displayName": "Wins",
+          "shortDisplayName": "W",
+          "description": "Wins",
+          "abbreviation": "W",
+          "type": "wins",
+          "value": 87.0,
+          "displayValue": "87"
+         },
+         {
+          "id": "0",
+          "name": "overall",
+          "abbreviation": "Total",
+          "displayName": "Overall",
+          "shortDisplayName": "OVER",
+          "description": "Overall Record",
+          "type": "total",
+          "summary": "87-75",
+          "displayValue": "87-75"
+         }
+        ]
+       },
+       {
+        "team": {
+         "id": "30",
+         "displayName": "Tampa Bay Rays",
+         "name": "Rays",
+         "abbreviation": "TB",
+         "location": "Tampa Bay",
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/mlb/500/tb.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "clincher",
+          "displayName": "Clincher",
+          "shortDisplayName": "CLINCH",
+          "description": "Clinched Best League Record",
+          "abbreviation": "CLINCH",
+          "type": "clincher",
+          "value": 5.0,
+          "displayValue": "*"
+         },
+         {
+          "name": "losses",
+          "displayName": "Losses",
+          "shortDisplayName": "L",
+          "description": "Losses",
+          "abbreviation": "L",
+          "type": "losses",
+          "value": 64.0,
+          "displayValue": "64"
+         },
+         {
+          "name": "playoffSeed",
+          "displayName": "Position",
+          "shortDisplayName": "POS",
+          "description": "Playoff Seed",
+          "abbreviation": "SEED",
+          "type": "playoffseed",
+          "value": 1.0,
+          "displayValue": "1"
+         },
+         {
+          "name": "points",
+          "displayName": "Games Back Points",
+          "shortDisplayName": "GBP",
+          "description": "Relative value from the leader to determine the actual gamesBehind.",
+          "abbreviation": "GBP",
+          "type": "points",
+          "value": 17.0,
+          "displayValue": "17.0"
+         },
+         {
+          "name": "ties",
+          "displayName": "Ties",
+          "shortDisplayName": "T",
+          "description": "Ties",
+          "abbreviation": "T",
+          "type": "ties",
+          "value": 0.0,
+          "displayValue": "0"
+         },
+         {
+          "name": "winPercent",
+          "displayName": "Win Percentage",
+          "shortDisplayName": "PCT",
+          "description": "Winning Percentage",
+          "abbreviation": "PCT",
+          "type": "winpercent",
+          "value": 0.60493827,
+          "displayValue": ".605"
+         },
+         {
+          "name": "wins",
+          "displayName": "Wins",
+          "shortDisplayName": "W",
+          "description": "Wins",
+          "abbreviation": "W",
+          "type": "wins",
+          "value": 98.0,
+          "displayValue": "98"
+         },
+         {
+          "id": "0",
+          "name": "overall",
+          "abbreviation": "Total",
+          "displayName": "Overall",
+          "shortDisplayName": "OVER",
+          "description": "Overall Record",
+          "type": "total",
+          "summary": "98-64",
+          "displayValue": "98-64"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "name": "American League Central",
+     "abbreviation": "ALC",
+     "standings": {
+      "entries": []
+     }
+    },
+    {
+     "name": "American League West",
+     "abbreviation": "ALW",
+     "standings": {
+      "entries": []
+     }
+    }
+   ]
+  },
+  {
+   "name": "National League",
+   "abbreviation": "NL",
+   "children": [
+    {
+     "name": "National League East",
+     "abbreviation": "NLE",
+     "standings": {
+      "entries": []
+     }
+    },
+    {
+     "name": "National League Central",
+     "abbreviation": "NLC",
+     "standings": {
+      "entries": [
+       {
+        "team": {
+         "id": "8",
+         "displayName": "Milwaukee Brewers",
+         "name": "Brewers",
+         "abbreviation": "MIL",
+         "location": "Milwaukee",
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/mlb/500/mil.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "clincher",
+          "displayName": "Clincher",
+          "shortDisplayName": "CLINCH",
+          "description": "Clinched Best League Record",
+          "abbreviation": "CLINCH",
+          "type": "clincher",
+          "value": 5.0,
+          "displayValue": "*"
+         },
+         {
+          "name": "losses",
+          "displayName": "Losses",
+          "shortDisplayName": "L",
+          "description": "Losses",
+          "abbreviation": "L",
+          "type": "losses",
+          "value": 59.0,
+          "displayValue": "59"
+         },
+         {
+          "name": "playoffSeed",
+          "displayName": "Position",
+          "shortDisplayName": "POS",
+          "description": "Playoff Seed",
+          "abbreviation": "SEED",
+          "type": "playoffseed",
+          "value": 1.0,
+          "displayValue": "1"
+         },
+         {
+          "name": "points",
+          "displayName": "Games Back Points",
+          "shortDisplayName": "GBP",
+          "description": "Relative value from the leader to determine the actual gamesBehind.",
+          "abbreviation": "GBP",
+          "type": "points",
+          "value": 22.0,
+          "displayValue": "22.0"
+         },
+         {
+          "name": "ties",
+          "displayName": "Ties",
+          "shortDisplayName": "T",
+          "description": "Ties",
+          "abbreviation": "T",
+          "type": "ties",
+          "value": 0.0,
+          "displayValue": "0"
+         },
+         {
+          "name": "winPercent",
+          "displayName": "Win Percentage",
+          "shortDisplayName": "PCT",
+          "description": "Winning Percentage",
+          "abbreviation": "PCT",
+          "type": "winpercent",
+          "value": 0.63580245,
+          "displayValue": ".636"
+         },
+         {
+          "name": "wins",
+          "displayName": "Wins",
+          "shortDisplayName": "W",
+          "description": "Wins",
+          "abbreviation": "W",
+          "type": "wins",
+          "value": 103.0,
+          "displayValue": "103"
+         },
+         {
+          "id": "0",
+          "name": "overall",
+          "abbreviation": "Total",
+          "displayName": "Overall",
+          "shortDisplayName": "OVER",
+          "description": "Overall Record",
+          "type": "total",
+          "summary": "103-59",
+          "displayValue": "103-59"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "name": "National League West",
+     "abbreviation": "NLW",
+     "standings": {
+      "entries": [
+       {
+        "team": {
+         "id": "19",
+         "displayName": "Los Angeles Dodgers",
+         "name": "Dodgers",
+         "abbreviation": "LAD",
+         "location": "Los Angeles",
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/mlb/500/lad.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "clincher",
+          "displayName": "Clincher",
+          "shortDisplayName": "CLINCH",
+          "description": "Clinched Division",
+          "abbreviation": "CLINCH",
+          "type": "clincher",
+          "value": 1.0,
+          "displayValue": "x"
+         },
+         {
+          "name": "losses",
+          "displayName": "Losses",
+          "shortDisplayName": "L",
+          "description": "Losses",
+          "abbreviation": "L",
+          "type": "losses",
+          "value": 62.0,
+          "displayValue": "62"
+         },
+         {
+          "name": "playoffSeed",
+          "displayName": "Position",
+          "shortDisplayName": "POS",
+          "description": "Playoff Seed",
+          "abbreviation": "SEED",
+          "type": "playoffseed",
+          "value": 2.0,
+          "displayValue": "2"
+         },
+         {
+          "name": "points",
+          "displayName": "Games Back Points",
+          "shortDisplayName": "GBP",
+          "description": "Relative value from the leader to determine the actual gamesBehind.",
+          "abbreviation": "GBP",
+          "type": "points",
+          "value": 19.0,
+          "displayValue": "19.0"
+         },
+         {
+          "name": "ties",
+          "displayName": "Ties",
+          "shortDisplayName": "T",
+          "description": "Ties",
+          "abbreviation": "T",
+          "type": "ties",
+          "value": 0.0,
+          "displayValue": "0"
+         },
+         {
+          "name": "winPercent",
+          "displayName": "Win Percentage",
+          "shortDisplayName": "PCT",
+          "description": "Winning Percentage",
+          "abbreviation": "PCT",
+          "type": "winpercent",
+          "value": 0.61728394,
+          "displayValue": ".617"
+         },
+         {
+          "name": "wins",
+          "displayName": "Wins",
+          "shortDisplayName": "W",
+          "description": "Wins",
+          "abbreviation": "W",
+          "type": "wins",
+          "value": 100.0,
+          "displayValue": "100"
+         },
+         {
+          "id": "0",
+          "name": "overall",
+          "abbreviation": "Total",
+          "displayName": "Overall",
+          "shortDisplayName": "OVER",
+          "description": "Overall Record",
+          "type": "total",
+          "summary": "100-62",
+          "displayValue": "100-62"
+         }
+        ]
+       },
+       {
+        "team": {
+         "id": "27",
+         "displayName": "Colorado Rockies",
+         "name": "Rockies",
+         "abbreviation": "COL",
+         "location": "Colorado",
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/mlb/500/col.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "clincher",
+          "displayName": "Clincher",
+          "shortDisplayName": "CLINCH",
+          "description": "Eliminated from Playoff Contention",
+          "abbreviation": "CLINCH",
+          "type": "clincher",
+          "value": 4.0,
+          "displayValue": "e"
+         },
+         {
+          "name": "losses",
+          "displayName": "Losses",
+          "shortDisplayName": "L",
+          "description": "Losses",
+          "abbreviation": "L",
+          "type": "losses",
+          "value": 104.0,
+          "displayValue": "104"
+         },
+         {
+          "name": "playoffSeed",
+          "displayName": "Position",
+          "shortDisplayName": "POS",
+          "description": "Playoff Seed",
+          "abbreviation": "SEED",
+          "type": "playoffseed",
+          "value": 15.0,
+          "displayValue": "15"
+         },
+         {
+          "name": "points",
+          "displayName": "Games Back Points",
+          "shortDisplayName": "GBP",
+          "description": "Relative value from the leader to determine the actual gamesBehind.",
+          "abbreviation": "GBP",
+          "type": "points",
+          "value": -23.0,
+          "displayValue": "-23.0"
+         },
+         {
+          "name": "ties",
+          "displayName": "Ties",
+          "shortDisplayName": "T",
+          "description": "Ties",
+          "abbreviation": "T",
+          "type": "ties",
+          "value": 0.0,
+          "displayValue": "0"
+         },
+         {
+          "name": "winPercent",
+          "displayName": "Win Percentage",
+          "shortDisplayName": "PCT",
+          "description": "Winning Percentage",
+          "abbreviation": "PCT",
+          "type": "winpercent",
+          "value": 0.3580247,
+          "displayValue": ".358"
+         },
+         {
+          "name": "wins",
+          "displayName": "Wins",
+          "shortDisplayName": "W",
+          "description": "Wins",
+          "abbreviation": "W",
+          "type": "wins",
+          "value": 58.0,
+          "displayValue": "58"
+         },
+         {
+          "id": "0",
+          "name": "overall",
+          "abbreviation": "Total",
+          "displayName": "Overall",
+          "shortDisplayName": "OVER",
+          "description": "Overall Record",
+          "type": "total",
+          "summary": "58-104",
+          "displayValue": "58-104"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
