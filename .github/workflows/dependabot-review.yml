@@ -83,8 +83,8 @@ jobs:
           esac
           # GitHub Actions bumps run with deploy.yml's secrets (SSH key, Cloudflare token): always reviewed by hand.
           [ -z "$reason" ] && [ "$ECOSYSTEM" = github_actions ] && reason="GitHub Actions update (actions run with the deploy secrets)"
-          # Hand-review list: the database, migrations, the JVM image, and Spring Boot minors (Hibernate ddl-auto=update
-          # rides on Spring Boot; see CLAUDE.md on the varchar regression).
+          # Hand-review list: the database, migrations, the JVM image, and Spring Boot minors (Hibernate's
+          # schema check at startup rides on Spring Boot).
           if [ -z "$reason" ]; then
             while IFS= read -r dep; do
               dep="${dep// /}"

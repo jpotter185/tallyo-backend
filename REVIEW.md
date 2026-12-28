@@ -5,7 +5,7 @@ Failure in this repo means wrong or stuck scores, lost game stats, a broken depl
 - Any change to an endpoint's params or response shape updates `openapi.yaml` in the same PR.
 - Saving a game without its summary orphan-deletes its stats. Check any change to what `GameWriter`, `LiveGameService`, `ScheduleRefreshService` and `GameRepairService` save or skip.
 - The `/mcp/**` token chain and the `x-api-key` chain must not overlap, and CORS stays locked to `https://tallyo.us`.
-- Every schema change needs a new Liquibase file that works with the previous app version and doesn't edit a deployed file.
+- Every schema change needs a new Liquibase file (without it the deployed app doesn't start) that works with the previous app version and doesn't edit a deployed file.
 - Per-league logic comes from `League` flags, and code that lists leagues uses `League.active()`.
 - The repo is public: no production logs, hostnames beyond *.tallyo.us, or secrets in code, tests or PR text.
 - A claim about behavior needs a file and a line as evidence.

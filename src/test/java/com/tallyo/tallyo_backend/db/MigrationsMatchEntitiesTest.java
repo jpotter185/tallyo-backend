@@ -19,7 +19,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * Starts Hibernate with ddl-auto: validate on a database that db/migrations built from nothing, so an entity change
- * without its migration fails here and not in production. Runs only where TALLYO_MIGRATED_DB is the JDBC URL of such a
+ * without its migration fails here instead of stopping the deployed app from starting. Runs only where TALLYO_MIGRATED_DB is the JDBC URL of such a
  * database (CI sets it after running the migrations).
  */
 @DataJpaTest(properties = {
@@ -37,8 +37,7 @@ class MigrationsMatchEntitiesTest {
     @Autowired
     private JdbcTemplate jdbcTemplate;
 
-    // validate treats varchar(255) and text as the same type, which is how issues #4, #12 and #14 got through. Both ways
-    // round: with text only in the database, ddl-auto: update narrows the column back to varchar(255).
+    // validate treats varchar(255) and text as the same type, which is how issues #4, #12 and #14 got through.
     @Test
     void textColumnsAreTextInBothPlaces() {
         SessionFactoryImplementor factory = entityManager.getEntityManagerFactory()

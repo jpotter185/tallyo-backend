@@ -59,11 +59,12 @@ The app reads configuration from environment variables.
 | `DB_NAME` | Docker | PostgreSQL database name used by `docker-compose.yml`. |
 | `DB_USER` | Docker | PostgreSQL user used by `docker-compose.yml`. |
 | `DB_PASSWORD` | Docker | PostgreSQL password used by `docker-compose.yml`. |
-| `DDL_AUTO` | Docker | Hibernate schema behavior, for example `update`. |
+| `DDL_AUTO_OVERRIDE` | No | Docker only. Overrides Hibernate's `validate`; for emergencies, see `db/README.md`. |
 
 ## Local Development
 
-Start PostgreSQL first. If its database is new, create the tables once:
+Start PostgreSQL first. If its database is new, create the tables. Later, run only the files added since, before
+starting the app:
 
 ```bash
 for f in db/migrations/*.sql; do psql -h localhost -U postgres postgres -v ON_ERROR_STOP=1 -f "$f"; done
@@ -272,6 +273,6 @@ If the frontend deployment URL changes, update `SecurityConfig`.
 
 ## Notes
 
-- The database schema comes from the Liquibase files in `db/migrations/`. Hibernate still runs with `ddl-auto: update`.
+- The database schema comes from the Liquibase files in `db/migrations/`. Hibernate only checks it at startup (`ddl-auto: validate`).
 - ESPN response models are local Java models under `model/espn`.
 - OpenAPI is maintained manually. `OpenApiContractTest` checks its fields, endpoints and params against the code.
