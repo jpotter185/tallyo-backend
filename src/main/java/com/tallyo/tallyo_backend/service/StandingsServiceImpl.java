@@ -33,7 +33,7 @@ public class StandingsServiceImpl implements StandingsService {
     }
 
     @Override
-    @Cacheable(value = "standings", key = "#league.name()", unless = "#result.isEmpty()")
+    @Cacheable(value = "standings", key = "#league.name()")
     public List<StandingsGroupResponse> getStandings(League league) {
         if (!league.supportsStandings()) {
             throw new InvalidRequestException("Standings not supported for league: " + league.getId());
@@ -57,9 +57,8 @@ public class StandingsServiceImpl implements StandingsService {
                 lastError = e;
             }
         }
-        if (lastError != null) {
-            throw lastError;
-        }
-        return List.of();
+        // An empty list would replace the standings on a page that's open; an error leaves them up.
+        throw lastError != null ? lastError
+                : new RestClientException("ESPN sent no standings for " + league);
     }
 }
