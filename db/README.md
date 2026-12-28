@@ -4,9 +4,10 @@ Every schema change goes here, as a Liquibase formatted-SQL file in `migrations/
 stored data. `000-baseline.sql` is production's schema on 2026-12-27. An empty database gets its tables from it.
 Production already had them, so there it only counts as done.
 
-Hibernate still runs with `ddl-auto: update` and would add a missing column itself, which is how schemas drift apart. So
-CI builds an empty database from these files and checks the entities against it (`MigrationsMatchEntitiesTest`). To run
-that check by hand, with an empty Postgres on localhost:5432 (user `tallyo`):
+Hibernate doesn't change the schema. It checks it at startup (`ddl-auto: validate`), and a missing table or column stops
+the app from starting. So CI builds an empty database from these files and checks the entities against it
+(`MigrationsMatchEntitiesTest`, which also compares `text` with `varchar`, since `validate` doesn't). To run that check
+by hand, with an empty Postgres on localhost:5432 (user `tallyo`):
 
 ```bash
 ./.github/scripts/verify-app.sh migrate
@@ -35,3 +36,12 @@ ALTER TABLE games ADD COLUMN IF NOT EXISTS some_column text;
 - Never edit a file after it has been deployed. Liquibase checksums applied changesets and fails the deploy if one
   changes. Add a new file instead.
 - In CI, `.github/scripts/verify-app.sh start` applies the migrations before it starts the app, as a deploy does.
+
+## If the app refuses to start
+
+The log says `Schema validation: missing column [x] in table [y]`. The previous app has already stopped, so the API is down
+until this is fixed. On the server:
+
+1. Add `DDL_AUTO_OVERRIDE=update` to `.env` and run `docker compose up -d app`. Hibernate adds what's missing.
+2. Add the missing migration, with `IF NOT EXISTS`, and deploy it.
+3. Remove the line from `.env` and run `docker compose up -d app` again.

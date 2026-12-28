@@ -28,7 +28,8 @@ spring:
     password: ${SPRING_DATASOURCE_PASSWORD:}
   jpa:
     hibernate:
-      ddl-auto: update
+      # Liquibase (db/migrations) owns the schema. A missing table or column stops the app from starting.
+      ddl-auto: validate
     show-sql: false
     open-in-view: false
     properties:

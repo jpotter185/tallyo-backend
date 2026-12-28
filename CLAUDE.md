@@ -27,7 +27,7 @@ Spring Boot API for the Tallyo sports dashboard. It ingests ESPN data into Postg
 - New MCP tools go in `mcp/TallyoMcpTools`, with `readOnlyHint = true` when they don't write. The admin backfill is deliberately not exposed.
 
 ## Database migrations
-Every schema change, a new column or table included, goes in a new Liquibase SQL file in `db/migrations/` (guide in `db/README.md`), which every deploy applies before restarting the app. `000-baseline.sql` creates the tables on an empty database. Hibernate still runs with `ddl-auto: update`, so it would add a forgotten column itself; `MigrationsMatchEntitiesTest` fails in CI instead.
+Every schema change, a new column or table included, goes in a new Liquibase SQL file in `db/migrations/` (guide in `db/README.md`), which every deploy applies before restarting the app. `000-baseline.sql` creates the tables on an empty database. Hibernate only checks the schema (`ddl-auto: validate`), so a forgotten table or column stops the deployed app from starting. `MigrationsMatchEntitiesTest` catches that in CI.
 - Keep them compatible with the previous app version, which is still running during the migration.
 - Don't edit a file after it has deployed, since Liquibase checksums it.
 
