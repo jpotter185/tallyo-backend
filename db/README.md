@@ -39,9 +39,13 @@ ALTER TABLE games ADD COLUMN IF NOT EXISTS some_column text;
 
 ## If the app refuses to start
 
-The log says `Schema validation: missing column [x] in table [y]`. The previous app has already stopped, so the API is down
-until this is fixed. On the server:
+The log says `Schema validation: missing column [x] in table [y]`, and the API is down, because the previous app has
+already stopped. Either of these fixes it, through a normal deploy:
 
-1. Add `DDL_AUTO_OVERRIDE=update` to `.env` and run `docker compose up -d app`. Hibernate adds what's missing.
-2. Add the missing migration, with `IF NOT EXISTS`, and deploy it.
-3. Remove the line from `.env` and run `docker compose up -d app` again.
+- add the missing migration, or
+- revert the PR that changed the entity.
+
+If a deploy would take too long and the missing column can be null, there is a quicker way on the server: add
+`DDL_AUTO_OVERRIDE=update` to `.env` and run `docker compose up -d app`, and Hibernate adds the column. It can't do that
+for a primitive field (`int`, `boolean`) on a table with rows. Afterwards add the migration, with `IF NOT EXISTS`, and
+take the line out again.

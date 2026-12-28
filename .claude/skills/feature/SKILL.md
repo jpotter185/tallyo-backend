@@ -20,8 +20,8 @@ Write a short plan and show it (or put it at the top of the PR description):
 - What changes for API users: endpoints, params, response fields. Every such change updates `openapi.yaml` in the same
   PR (the frontend generates its types from it).
 - Data: every new or changed table or column needs a
-  new Liquibase file in `db/migrations/` (rules in CLAUDE.md "Database migrations"). An entity change must deploy no
-  later than its migration.
+  new Liquibase file in `db/migrations/` (rules in CLAUDE.md "Database migrations"). Put it in the
+  same PR as the entity change: without it the deployed app doesn't start.
 - ESPN: which endpoint/fields you rely on, and how the mapper handles them being missing (ESPN payloads vary by sport).
 - Leagues: branch on the `League` capability flags, never on hardcoded league names.
 - Tests you will add, and what you will drive in the verify step.

@@ -63,7 +63,8 @@ The app reads configuration from environment variables.
 
 ## Local Development
 
-Start PostgreSQL first. If its database is new, create the tables once:
+Start PostgreSQL first. If its database is new, create the tables. Later, run only the files added since, before
+starting the app:
 
 ```bash
 for f in db/migrations/*.sql; do psql -h localhost -U postgres postgres -v ON_ERROR_STOP=1 -f "$f"; done
