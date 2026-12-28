@@ -1,7 +1,17 @@
 # Database migrations
 
-Hibernate (`ddl-auto: update`) creates new tables and columns. It never widens, retypes, renames or drops existing
-ones, and it doesn't fix data. Those changes, and indexes, go here as Liquibase formatted-SQL files in `migrations/`.
+Every schema change goes here, as a Liquibase formatted-SQL file in `migrations/`: tables, columns, indexes, and fixes to
+stored data. `000-baseline.sql` is production's schema on 2026-12-27. An empty database gets its tables from it.
+Production already had them, so there it only counts as done.
+
+Hibernate still runs with `ddl-auto: update` and would add a missing column itself, which is how schemas drift apart. So
+CI builds an empty database from these files and checks the entities against it (`MigrationsMatchEntitiesTest`). To run
+that check by hand, with an empty Postgres on localhost:5432 (user `tallyo`):
+
+```bash
+./.github/scripts/verify-app.sh migrate
+TALLYO_MIGRATED_DB=jdbc:postgresql://localhost:5432/postgres ./mvnw test -Dtest=MigrationsMatchEntitiesTest
+```
 
 `deploy.sh` runs `docker compose run --rm migrate` on every deploy, after the build and before the app is restarted.
 Liquibase records each applied changeset in the `databasechangelog` table, so a file runs once per database. If a
@@ -15,14 +25,13 @@ Create `migrations/NNN-short-description.sql` with the next number (files run in
 --liquibase formatted sql
 
 --changeset tallyo:NNN-short-description
-ALTER TABLE IF EXISTS games ALTER COLUMN some_column TYPE text;
+ALTER TABLE games ADD COLUMN IF NOT EXISTS some_column text;
 ```
 
-- Guard with `IF EXISTS`. On a brand-new database the migrations run before Hibernate has created any tables.
-  `CREATE INDEX` has no such guard for the table, so use an `onFail:CONTINUE` precondition as in `004-add-indexes.sql`,
-  which skips the changeset until the table exists.
+- The tables always exist by the time a new file runs, because the baseline runs first. The guards for missing tables in
+  001 to 006 are from before the baseline.
 - The previous app version is still running while the migration applies, so keep changes compatible with it
   (widening a column is; renaming or dropping one it still uses is not).
 - Never edit a file after it has been deployed. Liquibase checksums applied changesets and fails the deploy if one
   changes. Add a new file instead.
-- In CI, `.github/scripts/verify-app.sh start` applies the migrations after the app has created the schema.
+- In CI, `.github/scripts/verify-app.sh start` applies the migrations before it starts the app, as a deploy does.

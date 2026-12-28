@@ -5,7 +5,7 @@
 <!-- Endpoints, params or response fields added/changed, and confirmation that openapi.yaml is updated. "None" if none. -->
 
 ## Database
-<!-- New entities/columns (Hibernate adds them) and any new db/migrations/ file. "None" if none. -->
+<!-- New or changed tables and columns, and their db/migrations/ file. "None" if none. -->
 
 ## Tests and verification
 <!-- ./mvnw test result; verify-app.sh / curl output for the endpoints touched (trimmed). -->

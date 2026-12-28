@@ -1,7 +1,7 @@
 VERIFY: test the change end to end, following the `verify` skill's Launch/Drive steps. Postgres 15 is already running on
 localhost:5432 (user tallyo, trust auth), so skip its database setup. Start the app with
-`./.github/scripts/verify-app.sh start` (it waits for the startup refresh, then applies db/migrations,
-fails if a migration fails, and loads the test games), inspect with
+`./.github/scripts/verify-app.sh start` (it applies db/migrations, fails if a migration fails, starts the
+app, waits for the startup refresh, and loads the test games), inspect with
 `./.github/scripts/verify-app.sh logs`, and stop it with `./.github/scripts/verify-app.sh stop`. Exercise the
 endpoints and code paths your fix touches with `./.github/scripts/verify-app.sh get '/api/v1/leagues'` (or
 `post '/path?query'`; it adds the API key and prints the body and HTTP status; there is no direct curl). If the
