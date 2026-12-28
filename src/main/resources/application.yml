@@ -74,7 +74,7 @@ api:
 # Public health check at /actuator/health (no API key; see SecurityConfig). Only the overall
 # status is shown, UP (200) or DOWN (503); it includes a database check but never calls ESPN.
 # Probes are off: their readiness state stays OUT_OF_SERVICE until every startup listener
-# returns (including the NFL injury refresh), which would report DOWN while the API is serving.
+# returns (such as the schema check), which would report DOWN while the API is serving.
 management:
   endpoints:
     web:
