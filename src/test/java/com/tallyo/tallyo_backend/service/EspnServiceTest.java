@@ -262,6 +262,46 @@ class EspnServiceTest {
         return game;
     }
 
+    @Test
+    void liveGameGetsTheDownOfItsLastPlay() {
+        // Between drives, the last play is in the one before.
+        String drives = """
+                {"previous": [{"plays": [
+                   {"id": "70", "text": "Pass incomplete",
+                    "start": {"down": 3, "downDistanceText": "3rd & 1 at BYU 6"}},
+                   {"id": "71", "text": "Pass incomplete",
+                    "start": {"down": 4, "downDistanceText": "4th & 1 at BYU 6"}}]}],
+                 "current": {"plays": [
+                   {"id": "72", "text": "Kneel",
+                    "start": {"down": 1, "downDistanceText": "1st & 10 at BYU 6"}}]}}""";
+
+        assertThat(gameWithLastPlay("71", drives).getLastPlaySituation()).isEqualTo("4th & 1 at BYU 6");
+        assertThat(gameWithLastPlay("72", drives).getLastPlaySituation()).isEqualTo("1st & 10 at BYU 6");
+    }
+
+    @Test
+    void lastPlayWithoutItsOwnDownHasNone() {
+        String kickoff = """
+                {"current": {"plays": [
+                   {"id": "71", "text": "Kickoff", "start": {"down": 0, "downDistanceText": " & Goal at UGA 35"}}]}}""";
+
+        assertThat(gameWithLastPlay("71", kickoff).getLastPlaySituation()).isNull();
+        // The summary can be a play behind the scoreboard.
+        assertThat(gameWithLastPlay("72", kickoff).getLastPlaySituation()).isNull();
+        assertThat(gameWithLastPlay(null, kickoff).getLastPlaySituation()).isNull();
+        // Hockey, soccer and baseball summaries have no drives.
+        assertThat(gameWithLastPlay("71", "null").getLastPlaySituation()).isNull();
+    }
+
+    private Game gameWithLastPlay(String lastPlayId, String drives) {
+        when(restTemplate.getForObject(endsWith("/football/nfl/summary?event=7"), eq(EspnBoxscoreResponse.class)))
+                .thenReturn(new JsonMapper().readValue("{\"drives\": %s}".formatted(drives),
+                        EspnBoxscoreResponse.class));
+        Game game = Game.builder().id(7).gameState(GameState.LIVE).lastPlayId(lastPlayId).build();
+        espnService.attachStatsToGame(game, League.NFL);
+        return game;
+    }
+
     // Two teams' tables, nested and labelled the way ESPN sends them for college football.
     private static EspnBoxscoreResponse boxScoreSummary() {
         return new JsonMapper().readValue("""

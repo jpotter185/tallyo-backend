@@ -56,6 +56,16 @@ class EspnResponsesTest {
     }
 
     @Test
+    void liveCollegeGameHasTheIdThatItsLastPlayHasInTheSummary() {
+        Game game = games("cfb-live", League.CFB).get(401874342);
+
+        assertThat(game.getLastPlayId()).isEqualTo("401874342225");
+        assertThat(game.getLastPlay()).startsWith("(09:56) No Huddle-Shotgun #3 N.Frazier");
+        // The down of the next play.
+        assertThat(game.getCurrentDownAndDistance()).isEqualTo("2nd & 7 at UGA 42");
+    }
+
+    @Test
     void scheduledFootballGame() {
         Game game = games("nfl-live", League.NFL).get(401873147);
 

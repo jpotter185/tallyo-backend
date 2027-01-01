@@ -94,12 +94,9 @@ public class EspnPlayByPlayMapper {
             if (text == null) {
                 continue;
             }
-            JsonNode start = play.path("start");
-            // Kickoffs and the like have down 0 or -1, with a text like " & Goal at CIN 35".
-            Integer down = intOrNull(start.path("down"));
-            String situation = down != null && down > 0 ? textOrNull(start.path("downDistanceText")) : null;
+            String situation = situationBefore(play);
             if (startPosition == null && situation != null) {
-                startPosition = textOrNull(start.path("possessionText"));
+                startPosition = textOrNull(play.path("start").path("possessionText"));
             }
             Matcher snapTime = SNAP_TIME.matcher(text);
             if (plays.isEmpty() && snapTime.find()) {
@@ -132,6 +129,14 @@ public class EspnPlayByPlayMapper {
                 .startPosition(startPosition)
                 .plays(plays)
                 .build();
+    }
+
+    /** The down and where the ball is before a football play. Null for plays without a down. */
+    static String situationBefore(JsonNode play) {
+        JsonNode start = play.path("start");
+        // Kickoffs and the like have down 0 or -1, with a text like " & Goal at CIN 35".
+        Integer down = intOrNull(start.path("down"));
+        return down != null && down > 0 ? textOrNull(start.path("downDistanceText")) : null;
     }
 
     // ESPN lists every pitch too. "Play result" entries say how each at-bat ended and what

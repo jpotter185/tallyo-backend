@@ -32,6 +32,7 @@ public class GameResponseMapper {
                 .channel(game.getChannel())
                 .espnLink(game.getEspnLink())
                 .lastPlay(game.getLastPlay())
+                .lastPlaySituation(game.getLastPlaySituation())
                 .currentDownAndDistance(game.getCurrentDownAndDistance())
                 .down(game.getDown())
                 .ballLocation(game.getBallLocation())

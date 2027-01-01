@@ -133,9 +133,11 @@ public class EspnService {
             if (league.supportsPlayerStats()) {
                 game.addPlayers(espnSummaryDetailsMapper.toPlayers(summary, game.getId()));
             }
-            // Only while it's played: a finished summary still ends on 100% or 0%.
+            // Only while it's played: a finished summary still ends on 100% or 0%, and its
+            // scoreboard has no last play.
             if (game.isLive()) {
                 espnSummaryDetailsMapper.setWinPercentages(summary, game);
+                espnSummaryDetailsMapper.setLastPlaySituation(summary, game);
             }
             return summary;
         } catch (Exception e) {
