@@ -45,6 +45,7 @@ class OpenApiContractTest {
             Map.entry(InjuredPlayerResponse.class, "InjuredPlayer"),
             Map.entry(InjuryReportResponse.class, "InjuryReport"),
             Map.entry(LeagueMetadataResponse.class, "LeagueMetadata"),
+            Map.entry(LiveOddsResponse.class, "LiveOdds"),
             Map.entry(PageResponse.class, "GamesPage"),
             Map.entry(PlayerStatGroupResponse.class, "PlayerStatGroup"),
             Map.entry(PlayerStatLineResponse.class, "PlayerStatLine"),

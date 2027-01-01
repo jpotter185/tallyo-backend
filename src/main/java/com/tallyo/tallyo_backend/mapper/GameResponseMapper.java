@@ -43,9 +43,7 @@ public class GameResponseMapper {
                 .outs(game.getOuts())
                 .winner(game.getWinner() == 0 ? null : String.valueOf(game.getWinner()))
                 .headline(game.getHeadline())
-                .gameOdd(game.getSpreadText() == null ? null : GameOddResponse.builder()
-                        .spreadText(game.getSpreadText())
-                        .build())
+                .gameOdd(toGameOddResponse(game))
                 .gameStatus(game.getGameStatus())
                 .stats(toStatResponse(game))
                 .homeWinPercentage(game.getHomeWinPercentage())
@@ -53,6 +51,27 @@ public class GameResponseMapper {
                 .finalGame(game.getFinalGame())
                 .homeRecordAtTimeOfGame(game.getHomeRecordAtTimeOfGame())
                 .awayRecordAtTimeOfGame(game.getAwayRecordAtTimeOfGame())
+                .build();
+    }
+
+    private static GameOddResponse toGameOddResponse(Game game) {
+        LiveOddsResponse live = toLiveOddsResponse(game);
+        return game.getSpreadText() == null && live == null ? null : GameOddResponse.builder()
+                .spreadText(game.getSpreadText())
+                .live(live)
+                .build();
+    }
+
+    private static LiveOddsResponse toLiveOddsResponse(Game game) {
+        boolean hasOdds = game.getLiveHomeSpread() != null || game.getLiveHomeMoneyLine() != null
+                || game.getLiveOverUnder() != null;
+        return !game.isLive() || !hasOdds ? null : LiveOddsResponse.builder()
+                .homeSpread(game.getLiveHomeSpread())
+                .awaySpread(game.getLiveAwaySpread())
+                .homeMoneyLine(game.getLiveHomeMoneyLine())
+                .awayMoneyLine(game.getLiveAwayMoneyLine())
+                .drawMoneyLine(game.getLiveDrawMoneyLine())
+                .overUnder(game.getLiveOverUnder())
                 .build();
     }
 

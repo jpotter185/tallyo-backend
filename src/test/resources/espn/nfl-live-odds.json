@@ -1,0 +1,104 @@
+{
+ "sports": [
+  {
+   "leagues": [
+    {
+     "events": [
+      {
+       "id": "401873156",
+       "shortName": "BAL @ CIN",
+       "status": "in",
+       "odds": {
+        "details": "CIN -11.5",
+        "pointSpread": {
+         "home": {
+          "open": {
+           "line": "-1.5",
+           "odds": "-115"
+          },
+          "close": {
+           "line": "-11.5",
+           "odds": "-111"
+          },
+          "current": {
+           "line": "-4.5",
+           "odds": "-120"
+          }
+         },
+         "away": {
+          "open": {
+           "line": "+1.5",
+           "odds": "-105"
+          },
+          "close": {
+           "line": "+11.5",
+           "odds": "-108"
+          },
+          "current": {
+           "line": "+4.5",
+           "odds": "-110"
+          }
+         }
+        },
+        "moneyline": {
+         "home": {
+          "open": {
+           "odds": "-130"
+          },
+          "close": {
+           "odds": "-670"
+          },
+          "current": {
+           "odds": "-290"
+          }
+         },
+         "away": {
+          "open": {
+           "odds": "+110"
+          },
+          "close": {
+           "odds": "+486"
+          },
+          "current": {
+           "odds": "+210"
+          }
+         }
+        },
+        "total": {
+         "over": {
+          "open": {
+           "line": "o51.5",
+           "odds": "-110"
+          },
+          "close": {
+           "line": "o52.5",
+           "odds": "-109"
+          },
+          "current": {
+           "line": "o54.5",
+           "odds": "-115"
+          }
+         },
+         "under": {
+          "open": {
+           "line": "u51.5",
+           "odds": "-110"
+          },
+          "close": {
+           "line": "u52.5",
+           "odds": "-110"
+          },
+          "current": {
+           "line": "u54.5",
+           "odds": "-114"
+          }
+         }
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -72,7 +72,7 @@ public class TallyoMcpTools {
 
     @McpTool(name = "get_current_games",
             description = "This week's games (nfl, cfb) or today's games (nhl, mls, mlb) with scores, "
-                    + "status, records and spreads.",
+                    + "status, records and spreads (the line from before the game, also while it is played).",
             annotations = @McpAnnotations(readOnlyHint = true, idempotentHint = true, openWorldHint = false))
     public GameSearchResult getCurrentGames(
             @McpToolParam(description = LEAGUE_DESCRIPTION) String league,

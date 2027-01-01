@@ -41,6 +41,7 @@ espn:
   api:
     base-url: https://site.api.espn.com/apis/site/v2/sports
     core-base-url: https://sports.core.api.espn.com/v2/sports
+    score-strip-url: https://site.web.api.espn.com/apis/v2/scoreboard/header
     scoreboard:
       # ESPN silently falls back to a 25-event default when limit is too large
       # (confirmed: limit=1000 -> 25 events, limit=500 -> full real count) --

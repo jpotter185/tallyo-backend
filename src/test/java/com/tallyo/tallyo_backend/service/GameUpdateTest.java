@@ -48,6 +48,7 @@ class GameUpdateTest {
 
     private final GameRepository gameRepository = mock(GameRepository.class);
     private final EspnService espnService = mock(EspnService.class);
+    private final LiveOddsService liveOddsService = mock(LiveOddsService.class);
     private final TeamRepository teamRepository = mock(TeamRepository.class);
     private final SeasonLeaderService seasonLeaderService = mock(SeasonLeaderService.class);
     private final TransactionTemplate transactionTemplate =
@@ -71,7 +72,8 @@ class GameUpdateTest {
         }
     };
     private final GameWriter gameWriter = new GameWriter(gameRepository, teamRepository, transactionTemplate);
-    private final LiveGameService liveGames = new LiveGameService(gameRepository, espnService, gameWriter, clock);
+    private final LiveGameService liveGames = new LiveGameService(gameRepository, espnService,
+            liveOddsService, gameWriter, clock);
     private final ScheduleRefreshService schedules = new ScheduleRefreshService(gameRepository, espnService,
             seasonLeaderService, new GameRepairService(gameRepository, espnService, liveGames, gameWriter,
             transactionTemplate, clock), gameWriter, clock);
@@ -468,6 +470,32 @@ class GameUpdateTest {
         assertThat(nowFinal.getFinalSince()).isEqualTo(NOW);
     }
 
+    // ESPN's scoreboard drops the line when a game starts.
+    @Test
+    void startedGameKeepsItsLine() {
+        Game stored = game(1, "STATUS_SCHEDULED", false);
+        stored.setSpreadText("CIN -11.5");
+        Game started = game(1, "STATUS_IN_PROGRESS", false);
+        liveJobSees(stored, started);
+
+        liveGames.updateGamesForToday();
+
+        verify(liveOddsService).attachOdds(eq(List.of(started)), eq(League.NFL), any(), any());
+        assertThat(savedGames()).singleElement().extracting(Game::getSpreadText).isEqualTo("CIN -11.5");
+    }
+
+    @Test
+    void finishedGameLosesItsLine() {
+        Game stored = game(1, "STATUS_IN_PROGRESS", false);
+        stored.setSpreadText("CIN -11.5");
+        Game nowFinal = finishedGame(3, "12-3");
+        liveJobSees(stored, nowFinal);
+
+        liveGames.updateGamesForToday();
+
+        assertThat(savedGames()).singleElement().extracting(Game::getSpreadText).isNull();
+    }
+
     @Test
     void settledFinalGameIsLeftAlone() {
         Game stored = finishedGame(3, "12-3");
@@ -671,7 +699,7 @@ class GameUpdateTest {
         when(gameRepository.findAllById(any())).thenReturn(List.of(games));
         when(gameRepository.findStoredGames(any())).thenReturn(java.util.Arrays.stream(games)
                 .map(game -> new StoredGame(game.getId(), game.getGameState(), game.getFinalGame(),
-                        game.getFinalSince(), game.getStats() != null && !game.getStats().isEmpty()))
+                        game.getFinalSince(), game.getSpreadText(), game.getStats() != null && !game.getStats().isEmpty()))
                 .toList());
     }
 

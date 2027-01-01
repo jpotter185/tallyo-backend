@@ -12,6 +12,7 @@ import com.tallyo.tallyo_backend.enums.League;
 import com.tallyo.tallyo_backend.service.EspnService;
 import com.tallyo.tallyo_backend.service.GameWriter;
 import com.tallyo.tallyo_backend.service.LiveGameService;
+import com.tallyo.tallyo_backend.service.LiveOddsService;
 import jakarta.persistence.EntityManager;
 import org.hibernate.Hibernate;
 import org.hibernate.SessionFactory;
@@ -144,7 +145,7 @@ class GameRepositoryOrderTest {
 
         GameWriter writer = new GameWriter(gameRepository, mock(TeamRepository.class),
                 new TransactionTemplate(joinsTestTransaction));
-        new LiveGameService(gameRepository, espn, writer, Clock.systemDefaultZone()).updateGamesForToday();
+        new LiveGameService(gameRepository, espn, mock(LiveOddsService.class), writer, Clock.systemDefaultZone()).updateGamesForToday();
         entityManager.flush();
 
         // The leagues to poll, the stored state, the game and its four kinds of details.
@@ -188,11 +189,13 @@ class GameRepositoryOrderTest {
         Game withStats = game(1, "STATUS_FULL_TIME", true, now);
         withStats.setFinalSince(Instant.parse("2026-12-26T20:00:00Z"));
         withStats.addStats(List.of(GameStat.builder().key(new GameStatKey(1, 1, "shots")).statValue("7").build()));
-        gameRepository.saveAllAndFlush(List.of(withStats, game(2, "STATUS_SCHEDULED", false, now)));
+        Game scheduled = game(2, "STATUS_SCHEDULED", false, now);
+        scheduled.setSpreadText("CLB -0.5");
+        gameRepository.saveAllAndFlush(List.of(withStats, scheduled));
 
         assertThat(gameRepository.findStoredGames(List.of(1, 2, 3))).containsExactlyInAnyOrder(
-                new StoredGame(1, GameState.FINAL, true, Instant.parse("2026-12-26T20:00:00Z"), true),
-                new StoredGame(2, GameState.SCHEDULED, false, null, false));
+                new StoredGame(1, GameState.FINAL, true, Instant.parse("2026-12-26T20:00:00Z"), null, true),
+                new StoredGame(2, GameState.SCHEDULED, false, null, "CLB -0.5", false));
     }
 
     private List<Integer> search(String team) {

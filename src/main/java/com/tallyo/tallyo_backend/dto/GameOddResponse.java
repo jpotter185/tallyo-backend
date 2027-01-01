@@ -9,4 +9,5 @@ import lombok.Getter;
 @AllArgsConstructor
 public class GameOddResponse {
     private String spreadText;
+    private LiveOddsResponse live;
 }

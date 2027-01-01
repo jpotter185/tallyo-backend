@@ -109,7 +109,7 @@ public interface GameRepository extends JpaRepository<Game, Integer> {
                            Pageable pageable);
 
     @Query("SELECT new com.tallyo.tallyo_backend.dto.StoredGame(g.id, g.gameState, g.finalGame, g.finalSince, " +
-            "CASE WHEN EXISTS (SELECT s.statValue FROM GameStat s WHERE s.key.gameId = g.id) THEN true ELSE false END) " +
+            "g.spreadText, CASE WHEN EXISTS (SELECT s.statValue FROM GameStat s WHERE s.key.gameId = g.id) THEN true ELSE false END) " +
             "FROM Game g WHERE g.id IN :ids")
     List<StoredGame> findStoredGames(@Param("ids") Collection<Integer> ids);
 
