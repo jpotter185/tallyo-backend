@@ -1,0 +1,266 @@
+{
+ "sports": [
+  {
+   "leagues": [
+    {
+     "events": [
+      {
+       "id": "401891812",
+       "shortName": "COL @ UTAH",
+       "status": "post",
+       "odds": {
+        "details": "COL -135",
+        "pointSpread": {
+         "home": {
+          "open": {
+           "line": "+1.5",
+           "odds": "-225"
+          },
+          "close": {
+           "line": "+1.5",
+           "odds": "-230"
+          },
+          "current": {
+           "line": "+1.5",
+           "odds": "OFF"
+          }
+         },
+         "away": {
+          "open": {
+           "line": "-1.5",
+           "odds": "+185"
+          },
+          "close": {
+           "line": "-1.5",
+           "odds": "+190"
+          },
+          "current": {
+           "line": "-1.5",
+           "odds": "OFF"
+          }
+         }
+        },
+        "moneyline": {
+         "home": {
+          "open": {
+           "odds": "+110"
+          },
+          "close": {
+           "odds": "+114"
+          },
+          "current": {
+           "odds": "OFF"
+          }
+         },
+         "away": {
+          "open": {
+           "odds": "-130"
+          },
+          "close": {
+           "odds": "-135"
+          },
+          "current": {
+           "odds": "OFF"
+          }
+         }
+        },
+        "total": {
+         "over": {
+          "open": {
+           "line": "o6.5",
+           "odds": "+110"
+          },
+          "close": {
+           "line": "o6.5",
+           "odds": "-115"
+          },
+          "current": {
+           "line": "OFF",
+           "odds": "OFF"
+          }
+         },
+         "under": {
+          "open": {
+           "line": "u6.5",
+           "odds": "-130"
+          },
+          "close": {
+           "line": "u6.5",
+           "odds": "-105"
+          },
+          "current": {
+           "line": "OFF",
+           "odds": "OFF"
+          }
+         }
+        }
+       }
+      },
+      {
+       "id": "401893040",
+       "shortName": "WPG @ CGY",
+       "status": "in",
+       "odds": {
+        "details": "WPG -142",
+        "pointSpread": {
+         "home": {
+          "open": {
+           "line": "+1.5",
+           "odds": "-205"
+          },
+          "close": {
+           "line": "+1.5",
+           "odds": "-218"
+          },
+          "current": {
+           "line": "OFF",
+           "odds": "OFF"
+          }
+         },
+         "away": {
+          "open": {
+           "line": "-1.5",
+           "odds": "+170"
+          },
+          "close": {
+           "line": "-1.5",
+           "odds": "+180"
+          },
+          "current": {
+           "line": "OFF",
+           "odds": "OFF"
+          }
+         }
+        },
+        "moneyline": {
+         "home": {
+          "open": {
+           "odds": "+120"
+          },
+          "close": {
+           "odds": "+120"
+          },
+          "current": {
+           "odds": "OFF"
+          }
+         },
+         "away": {
+          "open": {
+           "odds": "-142"
+          },
+          "close": {
+           "odds": "-142"
+          },
+          "current": {
+           "odds": "OFF"
+          }
+         }
+        },
+        "total": {
+         "over": {
+          "open": {
+           "line": "o6.5",
+           "odds": "+105"
+          },
+          "close": {
+           "line": "o6.5",
+           "odds": "+105"
+          },
+          "current": {
+           "line": "OFF",
+           "odds": "OFF"
+          }
+         },
+         "under": {
+          "open": {
+           "line": "u6.5",
+           "odds": "-125"
+          },
+          "close": {
+           "line": "u6.5",
+           "odds": "-125"
+          },
+          "current": {
+           "line": "OFF",
+           "odds": "OFF"
+          }
+         }
+        }
+       }
+      },
+      {
+       "id": "401893041",
+       "shortName": "NYR @ DAL",
+       "status": "pre",
+       "odds": {
+        "details": "DAL -155",
+        "pointSpread": {
+         "home": {
+          "open": {
+           "line": "-1.5",
+           "odds": "+160"
+          },
+          "close": {
+           "line": "-1.5",
+           "odds": "+164"
+          }
+         },
+         "away": {
+          "open": {
+           "line": "+1.5",
+           "odds": "-192"
+          },
+          "close": {
+           "line": "+1.5",
+           "odds": "-198"
+          }
+         }
+        },
+        "moneyline": {
+         "home": {
+          "open": {
+           "odds": "-162"
+          },
+          "close": {
+           "odds": "-155"
+          }
+         },
+         "away": {
+          "open": {
+           "odds": "+136"
+          },
+          "close": {
+           "odds": "+130"
+          }
+         }
+        },
+        "total": {
+         "over": {
+          "open": {
+           "line": "o5.5",
+           "odds": "-115"
+          },
+          "close": {
+           "line": "o6.5",
+           "odds": "+110"
+          }
+         },
+         "under": {
+          "open": {
+           "line": "u5.5",
+           "odds": "-105"
+          },
+          "close": {
+           "line": "u6.5",
+           "odds": "-130"
+          }
+         }
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

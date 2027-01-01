@@ -36,8 +36,18 @@ public class Game {
             @JoinColumn(name = "away_team_league", referencedColumnName = "league")
     })
     private Team awayTeam;
-    // The betting line as ESPN words it, like "BUF -6.5". Null once ESPN drops it.
+    // The betting line from before the game as ESPN words it, like "BUF -6.5". Null on a
+    // finished game.
     private String spreadText;
+    // The odds while the game is played, as ESPN words them, like "-6.5" and "+273", or "OFF"
+    // while no bets are taken. Null when the game isn't being played or ESPN has no odds.
+    private String liveHomeSpread;
+    private String liveAwaySpread;
+    private String liveHomeMoneyLine;
+    private String liveAwayMoneyLine;
+    // Soccer only.
+    private String liveDrawMoneyLine;
+    private String liveOverUnder;
     @OneToMany(mappedBy = "game", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     @MapKey(name = "key")
     private Map<GameStatKey, GameStat> stats;
@@ -107,6 +117,10 @@ public class Game {
 
     public boolean isFinal() {
         return gameState == GameState.FINAL;
+    }
+
+    public boolean isLive() {
+        return gameState == GameState.LIVE;
     }
 
     public boolean isAwaitingPlay() {

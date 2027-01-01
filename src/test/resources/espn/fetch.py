@@ -3,6 +3,7 @@
 
   fetch.py scoreboard football/nfl 20261225 nfl-scoreboard.json 401873141,401873142
   fetch.py summary football/nfl 401873141 nfl-summary.json
+  fetch.py odds football/nfl 20261231 nfl-live-odds.json 401873156
 
 The third argument is a day or a game id, the last one the games to keep. Values are left as ESPN sent them. Long lists
 are shortened: three players per table, and two of the plays that didn't score. A saved live game can't be fetched
@@ -14,6 +15,7 @@ import sys
 import urllib.request
 
 BASE = "https://site.api.espn.com/apis/site/v2/sports"
+SCORE_STRIP = "https://site.web.api.espn.com/apis/v2/scoreboard/header"
 TEAM = {k: 1 for k in ("id", "displayName", "abbreviation", "location", "logo", "color", "alternateColor")}
 STATUS = {"clock": 1, "displayClock": 1, "period": 1,
           "type": {k: 1 for k in ("id", "name", "state", "completed", "description", "detail", "shortDetail")}}
@@ -29,6 +31,10 @@ EVENT = {
 ATHLETE = {k: 1 for k in ("id", "firstName", "lastName", "fullName", "displayName", "shortName")}
 PLAY = {"id": 1, "text": 1, "homeScore": 1, "awayScore": 1, "period": 1, "clock": 1, "atBatId": 1, "scoringPlay": 1,
         "scoringType": 1, "type": 1, "team": {"id": 1, "abbreviation": 1}}
+LINES = {k: {"line": 1, "odds": 1} for k in ("open", "close", "current")}
+ODDS = {"id": 1, "shortName": 1, "status": 1, "odds": {
+    "details": 1, "pointSpread": {"home": LINES, "away": LINES}, "moneyline": {"home": LINES, "away": LINES},
+    "total": {"over": LINES, "under": LINES}}}
 STAT = {"name": 1, "displayValue": 1, "label": 1}
 SUMMARY = {
     "header": {"id": 1, "competitions": {"status": STATUS}},
@@ -61,13 +67,20 @@ def some_plays(plays):
 def main():
     kind, league, what, name = sys.argv[1:5]
     query = f"scoreboard?limit=500&dates={what}" if kind == "scoreboard" else f"summary?event={what}"
-    with urllib.request.urlopen(f"{BASE}/{league}/{query}", timeout=30) as response:
+    url = f"{BASE}/{league}/{query}"
+    if kind == "odds":
+        url = f"{SCORE_STRIP}?sport={league.replace('/', '&league=')}&dates={what}"
+    with urllib.request.urlopen(url, timeout=30) as response:
         full = json.load(response)
     if kind == "scoreboard":
         ids = sys.argv[5].split(",")
         result = {"events": [keep(event, EVENT) for event in full["events"] if event["id"] in ids]}
         for event in result["events"]:
             event["links"] = event["links"][:1]
+    elif kind == "odds":
+        ids = sys.argv[5].split(",")
+        events = full["sports"][0]["leagues"][0]["events"]
+        result = {"sports": [{"leagues": [{"events": [keep(e, ODDS) for e in events if e["id"] in ids]}]}]}
     else:
         result = keep(full, SUMMARY)
         for key in ("plays", "keyEvents"):

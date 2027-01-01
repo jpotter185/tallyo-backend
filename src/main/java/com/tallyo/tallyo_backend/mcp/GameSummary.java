@@ -9,7 +9,7 @@ import com.tallyo.tallyo_backend.entity.Game;
  * @param id     ESPN game id; pass to get_game_details
  * @param status ESPN status, e.g. STATUS_SCHEDULED, STATUS_IN_PROGRESS, STATUS_FINAL
  * @param clock  short period/clock text, e.g. "Final", "Q3 4:12"
- * @param spread betting line as captured, e.g. "BUF -6.5" (absent once ESPN drops it)
+ * @param spread betting line from before the game, e.g. "BUF -6.5" (absent once the game is over)
  * @param winner winning team's abbreviation when final
  */
 public record GameSummary(

@@ -5,7 +5,6 @@ import com.tallyo.tallyo_backend.entity.Game;
 import com.tallyo.tallyo_backend.entity.GameLeader;
 import com.tallyo.tallyo_backend.entity.GamePlayer;
 import com.tallyo.tallyo_backend.entity.GameStat;
-import com.tallyo.tallyo_backend.enums.GameState;
 import com.tallyo.tallyo_backend.enums.League;
 import com.tallyo.tallyo_backend.mapper.EspnBoxScoreMapper;
 import com.tallyo.tallyo_backend.mapper.EspnGameMapper;
@@ -134,7 +133,7 @@ public class EspnService {
                 game.addPlayers(espnSummaryDetailsMapper.toPlayers(summary, game.getId()));
             }
             // Only while it's played: a finished summary still ends on 100% or 0%.
-            if (game.getGameState() == GameState.LIVE) {
+            if (game.isLive()) {
                 espnSummaryDetailsMapper.setWinPercentages(summary, game);
             }
         } catch (Exception e) {

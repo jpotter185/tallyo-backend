@@ -96,6 +96,35 @@ components:
       properties:
         spreadText:
           type: string
+          description: The line from before the game as ESPN words it, like "BUF -6.5" (a moneyline in hockey, baseball and soccer). None on finished games.
+        live:
+          $ref: '#/components/schemas/LiveOdds'
+    LiveOdds:
+      type: object
+      description: A sportsbook's odds right now, as ESPN words them. Only on games being played. Each is "OFF" while no bets are taken on it, for example after a score, and missing if ESPN doesn't have it.
+      properties:
+        homeSpread:
+          type: string
+          nullable: true
+          description: Like "-6.5"
+        awaySpread:
+          type: string
+          nullable: true
+        homeMoneyLine:
+          type: string
+          nullable: true
+          description: American odds, like "-391" or "+273"
+        awayMoneyLine:
+          type: string
+          nullable: true
+        drawMoneyLine:
+          type: string
+          nullable: true
+          description: Soccer only
+        overUnder:
+          type: string
+          nullable: true
+          description: Like "52.5"
     Game:
       type: object
       required: [id, league, homeTeam, awayTeam, isoDate]

@@ -34,13 +34,15 @@ public class LiveGameService {
 
     private final GameRepository gameRepository;
     private final EspnService espnService;
+    private final LiveOddsService liveOddsService;
     private final GameWriter gameWriter;
     private final Clock clock;
 
     public LiveGameService(GameRepository gameRepository, EspnService espnService,
-                           GameWriter gameWriter, Clock clock) {
+                           LiveOddsService liveOddsService, GameWriter gameWriter, Clock clock) {
         this.gameRepository = gameRepository;
         this.espnService = espnService;
+        this.liveOddsService = liveOddsService;
         this.gameWriter = gameWriter;
         this.clock = clock;
     }
@@ -70,6 +72,7 @@ public class LiveGameService {
         for (League league : leagues) {
             try {
                 List<Game> games = espnService.fetchGames(league, today.minusDays(1), today);
+                liveOddsService.attachOdds(games, league, today.minusDays(1), today);
                 updatedGameCount += gameWriter.withLock(() -> updateLiveGames(league, games));
             } catch (Exception e) {
                 logger.error("Error updating games for league {}:", league, e);
@@ -104,6 +107,7 @@ public class LiveGameService {
         toUpdate.stream()
                 .filter(game -> !game.isAwaitingPlay())
                 .forEach(game -> espnService.attachStatsToGame(game, league));
+        keepPregameLines(toUpdate, stored);
         // A finished game whose summary failed or came back incomplete keeps what's
         // stored; the next run tries again.
         Set<Integer> incomplete = gameWriter.findIncomplete(toUpdate.stream()
@@ -123,6 +127,14 @@ public class LiveGameService {
         gameWriter.keepCurrentTeams(toSave);
         gameWriter.saveGames(toSave);
         return toSave.size();
+    }
+
+    // The scoreboard has no line once a game starts. The live odds come with it, but a game
+    // without them keeps the stored one while it's played.
+    private static void keepPregameLines(List<Game> games, Map<Integer, StoredGame> stored) {
+        games.stream()
+                .filter(game -> game.isLive() && game.getSpreadText() == null && stored.containsKey(game.getId()))
+                .forEach(game -> game.setSpreadText(stored.get(game.getId()).spreadText()));
     }
 
     private static boolean isFinalWithStats(StoredGame game) {
