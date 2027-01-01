@@ -1,0 +1,546 @@
+{
+ "drives": {
+  "current": {
+   "id": "40187315611",
+   "description": "0 plays, 0 yards, 0:00",
+   "team": {
+    "id": "33",
+    "abbreviation": "BAL"
+   },
+   "start": {
+    "period": {
+     "type": "quarter",
+     "number": 2
+    },
+    "clock": {
+     "displayValue": "0:25"
+    },
+    "yardLine": 0,
+    "text": "CIN 0"
+   },
+   "timeElapsed": {
+    "displayValue": "0:00"
+   },
+   "yards": 0,
+   "isScore": false,
+   "offensivePlays": 0,
+   "plays": [
+    {
+     "id": "4018731562002",
+     "type": {
+      "text": "Kickoff"
+     },
+     "text": "E.McPherson kicks 56 yards from CIN 35 to BLT 9. D.Duvernay to BLT 31 for 22 yards (R.Yeast).",
+     "awayScore": 17,
+     "homeScore": 17,
+     "period": {
+      "number": 2
+     },
+     "clock": {
+      "displayValue": "0:25"
+     },
+     "scoringPlay": false,
+     "start": {
+      "down": 0
+     }
+    }
+   ]
+  },
+  "previous": [
+   {
+    "id": "4018731565",
+    "description": "6 plays, 89 yards, 2:41",
+    "team": {
+     "id": "33",
+     "abbreviation": "BAL"
+    },
+    "start": {
+     "period": {
+      "type": "quarter",
+      "number": 1
+     },
+     "clock": {
+      "displayValue": "2:38"
+     },
+     "yardLine": 89,
+     "text": "BAL 11"
+    },
+    "end": {
+     "period": {
+      "type": "quarter",
+      "number": 2
+     },
+     "clock": {
+      "displayValue": "14:57"
+     },
+     "yardLine": 0,
+     "text": "CIN 0"
+    },
+    "timeElapsed": {
+     "displayValue": "2:41"
+    },
+    "yards": 89,
+    "isScore": true,
+    "offensivePlays": 6,
+    "displayResult": "Touchdown",
+    "plays": [
+     {
+      "id": "401873156751",
+      "type": {
+       "text": "Penalty"
+      },
+      "text": "PENALTY on BLT-C.Vinson, False Start, 5 yards, enforced at BLT 11 - No Play.",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "2:38"
+      },
+      "scoringPlay": false,
+      "start": {
+       "down": 1,
+       "downDistanceText": "1st & 10 at BAL 11",
+       "possessionText": "BAL 11"
+      }
+     },
+     {
+      "id": "401873156782",
+      "type": {
+       "text": "Rush"
+      },
+      "text": "(Shotgun) J.Hill left end ran ob at BLT 11 for 5 yards (B.Carter).",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "2:38"
+      },
+      "scoringPlay": false,
+      "start": {
+       "down": 1,
+       "downDistanceText": "1st & 15 at BAL 6",
+       "possessionText": "BAL 6"
+      }
+     },
+     {
+      "id": "401873156814",
+      "type": {
+       "text": "Pass Reception"
+      },
+      "text": "J.Brissett pass short left to M.Hibner pushed ob at BLT 37 for 26 yards (B.Carter).",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "2:05"
+      },
+      "scoringPlay": false,
+      "start": {
+       "down": 2,
+       "downDistanceText": "2nd & 10 at BAL 11",
+       "possessionText": "BAL 11"
+      }
+     },
+     {
+      "id": "401873156844",
+      "type": {
+       "text": "Rush"
+      },
+      "text": "D.Henry left end to BLT 42 for 5 yards (J.Allen).",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "1:30"
+      },
+      "scoringPlay": false,
+      "start": {
+       "down": 1,
+       "downDistanceText": "1st & 10 at BAL 37",
+       "possessionText": "BAL 37"
+      }
+     },
+     {
+      "id": "401873156866",
+      "type": {
+       "text": "Pass Reception"
+      },
+      "text": "J.Brissett pass deep middle to Z.Flowers to CIN 37 for 21 yards (D.Knight).",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "0:51"
+      },
+      "scoringPlay": false,
+      "start": {
+       "down": 2,
+       "downDistanceText": "2nd & 5 at BAL 42",
+       "possessionText": "BAL 42"
+      }
+     },
+     {
+      "id": "401873156891",
+      "type": {
+       "text": "Pass Reception"
+      },
+      "text": "(Shotgun) J.Brissett pass deep right to M.Hibner to CIN 9 for 28 yards (J.Battle).",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "0:10"
+      },
+      "scoringPlay": false,
+      "start": {
+       "down": 1,
+       "downDistanceText": "1st & 10 at CIN 37",
+       "possessionText": "CIN 37"
+      }
+     },
+     {
+      "id": "401873156916",
+      "type": {
+       "text": "End Period"
+      },
+      "text": "END QUARTER 1",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "0:00"
+      },
+      "scoringPlay": false,
+      "start": {
+       "down": 1
+      }
+     },
+     {
+      "id": "401873156936",
+      "type": {
+       "text": "Rushing Touchdown"
+      },
+      "text": "D.Henry right tackle for 9 yards, TOUCHDOWN. CIN-B.Cook was injured during the play. T.Loop extra point is GOOD, Center-N.Moore, Holder-R.Eckley.",
+      "awayScore": 7,
+      "homeScore": 7,
+      "period": {
+       "number": 2
+      },
+      "clock": {
+       "displayValue": "14:57"
+      },
+      "scoringPlay": true,
+      "start": {
+       "down": 1,
+       "downDistanceText": "1st & Goal at CIN 9",
+       "possessionText": "CIN 9"
+      }
+     }
+    ]
+   },
+   {
+    "id": "40187315610",
+    "description": "6 plays, 65 yards, 1:23",
+    "team": {
+     "id": "4",
+     "abbreviation": "CIN"
+    },
+    "start": {
+     "period": {
+      "type": "quarter",
+      "number": 2
+     },
+     "clock": {
+      "displayValue": "1:48"
+     },
+     "yardLine": 35,
+     "text": "CIN 35"
+    },
+    "end": {
+     "period": {
+      "type": "quarter",
+      "number": 2
+     },
+     "clock": {
+      "displayValue": "0:25"
+     },
+     "yardLine": 100,
+     "text": "BAL 0"
+    },
+    "timeElapsed": {
+     "displayValue": "1:23"
+    },
+    "yards": 65,
+    "isScore": true,
+    "offensivePlays": 6,
+    "displayResult": "Touchdown",
+    "plays": [
+     {
+      "id": "4018731561785",
+      "type": {
+       "text": "Kickoff"
+      },
+      "text": "T.Loop kicks 61 yards from BLT 35 to CIN 4. D.Meyers to CIN 30 for 26 yards (E.Burke; K.Rucker). PENALTY on BLT-K.Rucker, Illegal Formation, 5 yards, enforced at CIN 30.",
+      "awayScore": 17,
+      "homeScore": 10,
+      "period": {
+       "number": 2
+      },
+      "clock": {
+       "displayValue": "1:48"
+      },
+      "scoringPlay": false,
+      "start": {
+       "down": 0
+      }
+     },
+     {
+      "id": "4018731561826",
+      "type": {
+       "text": "Pass Reception"
+      },
+      "text": "(Shotgun) J.Burrow pass short left to C.Brown to CIN 41 for 6 yards (T.Buchanan; R.Smith).",
+      "awayScore": 17,
+      "homeScore": 10,
+      "period": {
+       "number": 2
+      },
+      "clock": {
+       "displayValue": "1:42"
+      },
+      "scoringPlay": false,
+      "start": {
+       "down": 1,
+       "downDistanceText": "1st & 10 at CIN 35",
+       "possessionText": "CIN 35"
+      }
+     },
+     {
+      "id": "4018731561851",
+      "type": {
+       "text": "Pass Reception"
+      },
+      "text": " (No Huddle, Shotgun) J.Burrow pass deep right to T.Higgins to BLT 21 for 38 yards (T.Tampa).",
+      "awayScore": 17,
+      "homeScore": 10,
+      "period": {
+       "number": 2
+      },
+      "clock": {
+       "displayValue": "1:21"
+      },
+      "scoringPlay": false,
+      "start": {
+       "down": 2,
+       "downDistanceText": "2nd & 4 at CIN 41",
+       "possessionText": "CIN 41"
+      }
+     },
+     {
+      "id": "4018731561876",
+      "type": {
+       "text": "Pass Reception"
+      },
+      "text": "(No Huddle, Shotgun) J.Burrow pass short right to M.Gesicki pushed ob at BLT 16 for 5 yards (T.Buchanan).",
+      "awayScore": 17,
+      "homeScore": 10,
+      "period": {
+       "number": 2
+      },
+      "clock": {
+       "displayValue": "0:52"
+      },
+      "scoringPlay": false,
+      "start": {
+       "down": 1,
+       "downDistanceText": "1st & 10 at BAL 21",
+       "possessionText": "BAL 21"
+      }
+     },
+     {
+      "id": "4018731561906",
+      "type": {
+       "text": "Pass Incompletion"
+      },
+      "text": "(Shotgun) J.Burrow pass incomplete short left to J.Chase (N.Wiggins).",
+      "awayScore": 17,
+      "homeScore": 10,
+      "period": {
+       "number": 2
+      },
+      "clock": {
+       "displayValue": "0:49"
+      },
+      "scoringPlay": false,
+      "start": {
+       "down": 2,
+       "downDistanceText": "2nd & 5 at BAL 16",
+       "possessionText": "BAL 16"
+      }
+     },
+     {
+      "id": "4018731561929",
+      "type": {
+       "text": "Pass Reception"
+      },
+      "text": "(Shotgun) J.Burrow pass short middle to S.Perine to BLT 7 for 9 yards (R.Smith).",
+      "awayScore": 17,
+      "homeScore": 10,
+      "period": {
+       "number": 2
+      },
+      "clock": {
+       "displayValue": "0:44"
+      },
+      "scoringPlay": false,
+      "start": {
+       "down": 3,
+       "downDistanceText": "3rd & 5 at BAL 16",
+       "possessionText": "BAL 16"
+      }
+     },
+     {
+      "id": "4018731561942",
+      "type": {
+       "text": "Timeout"
+      },
+      "text": "Timeout #2 by CIN at 00:29.",
+      "awayScore": 17,
+      "homeScore": 10,
+      "period": {
+       "number": 2
+      },
+      "clock": {
+       "displayValue": "0:29"
+      },
+      "scoringPlay": false,
+      "start": {
+       "down": 1,
+       "downDistanceText": "1st & 7 at BAL 7",
+       "possessionText": "BAL 7"
+      }
+     },
+     {
+      "id": "4018731561954",
+      "type": {
+       "text": "Passing Touchdown"
+      },
+      "text": "(Shotgun) J.Burrow pass short middle to J.Chase for 7 yards, TOUCHDOWN. E.McPherson extra point is GOOD, Center-W.Wagner, Holder-R.Rehkow.",
+      "awayScore": 17,
+      "homeScore": 17,
+      "period": {
+       "number": 2
+      },
+      "clock": {
+       "displayValue": "0:25"
+      },
+      "scoringPlay": true,
+      "start": {
+       "down": 1,
+       "downDistanceText": "1st & Goal at BAL 7",
+       "possessionText": "BAL 7"
+      }
+     }
+    ]
+   },
+   {
+    "id": "40187315611",
+    "description": "0 plays, 0 yards, 0:00",
+    "team": {
+     "id": "33",
+     "abbreviation": "BAL"
+    },
+    "start": {
+     "period": {
+      "type": "quarter",
+      "number": 2
+     },
+     "clock": {
+      "displayValue": "0:25"
+     },
+     "yardLine": 0,
+     "text": "CIN 0"
+    },
+    "timeElapsed": {
+     "displayValue": "0:00"
+    },
+    "yards": 0,
+    "isScore": false,
+    "offensivePlays": 0,
+    "plays": [
+     {
+      "id": "4018731562002",
+      "type": {
+       "text": "Kickoff"
+      },
+      "text": "E.McPherson kicks 56 yards from CIN 35 to BLT 9. D.Duvernay to BLT 31 for 22 yards (R.Yeast).",
+      "awayScore": 17,
+      "homeScore": 17,
+      "period": {
+       "number": 2
+      },
+      "clock": {
+       "displayValue": "0:25"
+      },
+      "scoringPlay": false,
+      "start": {
+       "down": 0
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "header": {
+  "id": "401873156",
+  "competitions": [
+   {
+    "competitors": [
+     {
+      "homeAway": "home",
+      "team": {
+       "id": "4",
+       "abbreviation": "CIN",
+       "displayName": "Cincinnati Bengals"
+      }
+     },
+     {
+      "homeAway": "away",
+      "team": {
+       "id": "33",
+       "abbreviation": "BAL",
+       "displayName": "Baltimore Ravens"
+      }
+     }
+    ],
+    "status": {
+     "displayClock": "0:25",
+     "period": 2,
+     "type": {
+      "id": "2",
+      "name": "STATUS_IN_PROGRESS",
+      "state": "in",
+      "completed": false,
+      "description": "In Progress",
+      "detail": "0:25 - 2nd Quarter",
+      "shortDetail": "0:25 - 2nd"
+     }
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,596 @@
+{
+ "header": {
+  "id": "401893031",
+  "competitions": [
+   {
+    "competitors": [
+     {
+      "homeAway": "home",
+      "team": {
+       "id": "26",
+       "abbreviation": "FLA",
+       "displayName": "Florida Panthers"
+      }
+     },
+     {
+      "homeAway": "away",
+      "team": {
+       "id": "2",
+       "abbreviation": "BUF",
+       "displayName": "Buffalo Sabres"
+      }
+     }
+    ],
+    "status": {
+     "type": {
+      "id": "3",
+      "name": "STATUS_FINAL",
+      "state": "post",
+      "completed": true,
+      "description": "Final",
+      "detail": "Final/SO",
+      "shortDetail": "Final/SO"
+     }
+    }
+   }
+  ]
+ },
+ "plays": [
+  {
+   "id": "401893031000012530",
+   "type": {
+    "text": "Period Start"
+   },
+   "text": "Start of Overtime",
+   "awayScore": 3,
+   "homeScore": 3,
+   "period": {
+    "number": 4,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "0:00"
+   },
+   "scoringPlay": false
+  },
+  {
+   "id": "401893031000012520",
+   "type": {
+    "text": "Face Off"
+   },
+   "text": "Aleksander Barkov faceoff won against Justin Danforth",
+   "awayScore": 3,
+   "homeScore": 3,
+   "period": {
+    "number": 4,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "0:00"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "26"
+   }
+  },
+  {
+   "id": "401893031000012580",
+   "type": {
+    "text": "Shot"
+   },
+   "text": "Jiri Kulich Snap Shot saved by Jacob Markstrom",
+   "awayScore": 3,
+   "homeScore": 3,
+   "period": {
+    "number": 4,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "1:13"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "2"
+   }
+  },
+  {
+   "id": "401893031000012650",
+   "type": {
+    "text": "Missed"
+   },
+   "text": "Sam Bennett Tip-In Wide Left",
+   "awayScore": 3,
+   "homeScore": 3,
+   "period": {
+    "number": 4,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "2:05"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "26"
+   }
+  },
+  {
+   "id": "401893031000005840",
+   "type": {
+    "text": "Stoppage"
+   },
+   "text": "Puck Frozen - Goalie",
+   "awayScore": 3,
+   "homeScore": 3,
+   "period": {
+    "number": 4,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "3:04"
+   },
+   "scoringPlay": false
+  },
+  {
+   "id": "401893031000012750",
+   "type": {
+    "text": "Face Off"
+   },
+   "text": "Aleksander Barkov faceoff won against Justin Danforth",
+   "awayScore": 3,
+   "homeScore": 3,
+   "period": {
+    "number": 4,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "3:04"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "26"
+   }
+  },
+  {
+   "id": "401893031000012830",
+   "type": {
+    "text": "Missed"
+   },
+   "text": "Sam Reinhart Wrist Shot Wide Right",
+   "awayScore": 3,
+   "homeScore": 3,
+   "period": {
+    "number": 4,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "3:43"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "26"
+   }
+  },
+  {
+   "id": "401893031000012930",
+   "type": {
+    "text": "Blocked"
+   },
+   "text": "Carter Verhaeghe shot blocked by Konsta Helenius",
+   "awayScore": 3,
+   "homeScore": 3,
+   "period": {
+    "number": 4,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "4:43"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "2"
+   }
+  },
+  {
+   "id": "401893031000012940",
+   "type": {
+    "text": "Shot"
+   },
+   "text": "Carter Verhaeghe Backhand saved by Ukko-Pekka Luukkonen",
+   "awayScore": 3,
+   "homeScore": 3,
+   "period": {
+    "number": 4,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "4:55"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "26"
+   }
+  },
+  {
+   "id": "401893031000005850",
+   "type": {
+    "text": "Stoppage"
+   },
+   "text": "Goalie Stopped",
+   "awayScore": 3,
+   "homeScore": 3,
+   "period": {
+    "number": 4,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "4:58"
+   },
+   "scoringPlay": false
+  },
+  {
+   "id": "401893031000012950",
+   "type": {
+    "text": "Face Off"
+   },
+   "text": "Justin Danforth faceoff won against Aleksander Barkov",
+   "awayScore": 3,
+   "homeScore": 3,
+   "period": {
+    "number": 4,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "4:58"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "2"
+   }
+  },
+  {
+   "id": "401893031000012990",
+   "type": {
+    "text": "Blocked"
+   },
+   "text": "Sam Reinhart shot blocked by Justin Danforth",
+   "awayScore": 3,
+   "homeScore": 3,
+   "period": {
+    "number": 4,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "4:59"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "2"
+   }
+  },
+  {
+   "id": "401893031000005860",
+   "type": {
+    "text": "Period End"
+   },
+   "text": "End of OT",
+   "awayScore": 3,
+   "homeScore": 3,
+   "period": {
+    "number": 4,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "5:00"
+   },
+   "scoringPlay": false
+  },
+  {
+   "id": "401893031000005910",
+   "type": {
+    "text": "Period Start"
+   },
+   "text": "Start of Shootout",
+   "awayScore": 2,
+   "homeScore": 3,
+   "period": {
+    "number": 5,
+    "displayValue": "SO"
+   },
+   "clock": {
+    "displayValue": "0:00"
+   },
+   "scoringPlay": false
+  },
+  {
+   "id": "401893031000001520",
+   "type": {
+    "text": "Goal"
+   },
+   "text": "Anton Lundell Goal Wrist Shot",
+   "awayScore": 2,
+   "homeScore": 3,
+   "period": {
+    "number": 5,
+    "displayValue": "SO"
+   },
+   "clock": {
+    "displayValue": "0:00"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "26"
+   }
+  },
+  {
+   "id": "401893031000001530",
+   "type": {
+    "text": "Goal"
+   },
+   "text": "Konsta Helenius Goal Backhand",
+   "awayScore": 2,
+   "homeScore": 3,
+   "period": {
+    "number": 5,
+    "displayValue": "SO"
+   },
+   "clock": {
+    "displayValue": "0:00"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "2"
+   }
+  },
+  {
+   "id": "401893031000001540",
+   "type": {
+    "text": "Shot"
+   },
+   "text": "Aleksander Barkov Wrist Shot saved by Ukko-Pekka Luukkonen",
+   "awayScore": 2,
+   "homeScore": 3,
+   "period": {
+    "number": 5,
+    "displayValue": "SO"
+   },
+   "clock": {
+    "displayValue": "0:00"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "26"
+   }
+  },
+  {
+   "id": "401893031000001550",
+   "type": {
+    "text": "Shot"
+   },
+   "text": "Tage Thompson Wrist Shot saved by Jacob Markstrom",
+   "awayScore": 2,
+   "homeScore": 3,
+   "period": {
+    "number": 5,
+    "displayValue": "SO"
+   },
+   "clock": {
+    "displayValue": "0:00"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "2"
+   }
+  },
+  {
+   "id": "401893031000001560",
+   "type": {
+    "text": "Goal"
+   },
+   "text": "Sam Reinhart Goal Wrist Shot",
+   "awayScore": 2,
+   "homeScore": 3,
+   "period": {
+    "number": 5,
+    "displayValue": "SO"
+   },
+   "clock": {
+    "displayValue": "0:00"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "26"
+   }
+  },
+  {
+   "id": "401893031000001570",
+   "type": {
+    "text": "Goal"
+   },
+   "text": "Zach Benson Goal Wrist Shot",
+   "awayScore": 2,
+   "homeScore": 3,
+   "period": {
+    "number": 5,
+    "displayValue": "SO"
+   },
+   "clock": {
+    "displayValue": "0:00"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "2"
+   }
+  },
+  {
+   "id": "401893031000001580",
+   "type": {
+    "text": "Shot"
+   },
+   "text": "Brad Marchand Wrist Shot saved by Ukko-Pekka Luukkonen",
+   "awayScore": 2,
+   "homeScore": 3,
+   "period": {
+    "number": 5,
+    "displayValue": "SO"
+   },
+   "clock": {
+    "displayValue": "0:00"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "26"
+   }
+  },
+  {
+   "id": "401893031000001590",
+   "type": {
+    "text": "Shot"
+   },
+   "text": "Jiri Kulich Backhand saved by Jacob Markstrom",
+   "awayScore": 2,
+   "homeScore": 3,
+   "period": {
+    "number": 5,
+    "displayValue": "SO"
+   },
+   "clock": {
+    "displayValue": "0:00"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "2"
+   }
+  },
+  {
+   "id": "401893031000001600",
+   "type": {
+    "text": "Shot"
+   },
+   "text": "Lars Eller Wrist Shot saved by Ukko-Pekka Luukkonen",
+   "awayScore": 2,
+   "homeScore": 3,
+   "period": {
+    "number": 5,
+    "displayValue": "SO"
+   },
+   "clock": {
+    "displayValue": "0:00"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "26"
+   }
+  },
+  {
+   "id": "401893031000001610",
+   "type": {
+    "text": "Missed"
+   },
+   "text": "Rasmus Dahlin Wrist Shot Hit Left Post",
+   "awayScore": 2,
+   "homeScore": 3,
+   "period": {
+    "number": 5,
+    "displayValue": "SO"
+   },
+   "clock": {
+    "displayValue": "0:00"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "2"
+   }
+  },
+  {
+   "id": "401893031000001620",
+   "type": {
+    "text": "Goal"
+   },
+   "text": "Matthew Tkachuk Goal Wrist Shot",
+   "awayScore": 2,
+   "homeScore": 3,
+   "period": {
+    "number": 5,
+    "displayValue": "SO"
+   },
+   "clock": {
+    "displayValue": "0:00"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "26"
+   }
+  },
+  {
+   "id": "401893031000001630",
+   "type": {
+    "text": "Shot"
+   },
+   "text": "Justin Danforth Wrist Shot saved by Jacob Markstrom",
+   "awayScore": 2,
+   "homeScore": 3,
+   "period": {
+    "number": 5,
+    "displayValue": "SO"
+   },
+   "clock": {
+    "displayValue": "0:00"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "2"
+   }
+  },
+  {
+   "id": "401893031000005960",
+   "type": {
+    "text": "Shootout End"
+   },
+   "text": "End of Shootout",
+   "awayScore": 2,
+   "homeScore": 3,
+   "period": {
+    "number": 5,
+    "displayValue": "SO"
+   },
+   "clock": {
+    "displayValue": "0:00"
+   },
+   "scoringPlay": false
+  },
+  {
+   "id": "401893031000005920",
+   "type": {
+    "text": "Period End"
+   },
+   "text": "End of SO",
+   "awayScore": 2,
+   "homeScore": 3,
+   "period": {
+    "number": 5,
+    "displayValue": "SO"
+   },
+   "clock": {
+    "displayValue": "0:00"
+   },
+   "scoringPlay": false
+  },
+  {
+   "id": "401893031000005970",
+   "type": {
+    "text": "End of Game"
+   },
+   "text": "Game End",
+   "awayScore": 2,
+   "homeScore": 3,
+   "period": {
+    "number": 5,
+    "displayValue": "SO"
+   },
+   "clock": {
+    "displayValue": "0:00"
+   },
+   "scoringPlay": false
+  }
+ ]
+}

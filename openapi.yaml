@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Tallyo Backend API
-  version: 1.6.0
+  version: 1.7.0
   description: Contract for Tallyo UI <-> Spring backend integration.
 servers:
   - url: https://api.tallyo.us
@@ -408,6 +408,96 @@ components:
           type: integer
         clock:
           type: string
+    PlayByPlay:
+      type: object
+      description: A game's plays in the order they happened. No periods until it starts, or if ESPN has no plays for it.
+      required: [gameId, periods]
+      properties:
+        gameId:
+          type: string
+        periods:
+          type: array
+          items:
+            $ref: '#/components/schemas/PlayPeriod'
+    PlayPeriod:
+      type: object
+      required: [number, label, groups]
+      properties:
+        number:
+          type: integer
+        label:
+          type: string
+          description: Short, as on a scoreboard. "1st", "OT", "SO", or "7" for an inning.
+        groups:
+          type: array
+          items:
+            $ref: '#/components/schemas/PlayGroup'
+    PlayGroup:
+      type: object
+      description: >-
+        A drive in football, half an inning in baseball, or the whole period in hockey and soccer,
+        which has only an id and plays. A drive that runs into the next quarter is in both periods,
+        with all its plays.
+      required: [id, plays]
+      properties:
+        id:
+          type: string
+        teamId:
+          type: string
+          description: The team with the ball or at bat.
+        teamName:
+          type: string
+          description: The team's abbreviation.
+        title:
+          type: string
+          description: Baseball only. "Top" or "Bottom".
+        description:
+          type: string
+          description: Like "6 plays, 74 yards, 2:55" for a drive or "2 runs" for half an inning.
+        result:
+          type: string
+          description: Football only. How the drive ended, like "Touchdown". Left out while it goes on.
+        scored:
+          type: boolean
+          description: Whether it put points or runs on the board.
+        startPeriod:
+          type: integer
+        startClock:
+          type: string
+        startPosition:
+          type: string
+          description: Football only. Where the first play from scrimmage started, like "BAL 26".
+        plays:
+          type: array
+          items:
+            $ref: '#/components/schemas/Play'
+    Play:
+      type: object
+      required: [id, text, scoringPlay]
+      properties:
+        id:
+          type: string
+        teamId:
+          type: string
+          description: Hockey and soccer only. In football and baseball the group has the team.
+        text:
+          type: string
+        period:
+          type: integer
+        clock:
+          type: string
+        situation:
+          type: string
+          description: >-
+            The down and where the ball is before the play, like "3rd & 4 at CIN 42", or the outs
+            after it in baseball, like "2 outs".
+        scoringPlay:
+          type: boolean
+        homeScore:
+          type: integer
+          description: The score after the play. Left out in soccer.
+        awayScore:
+          type: integer
     PlayerStatLine:
       type: object
       required: [playerId, stats]
@@ -771,6 +861,43 @@ paths:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: Game not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+  /api/v1/games/{gameId}/plays:
+    get:
+      description: >-
+        Every play of a live or finished game, by period and drive or half inning. Read from ESPN
+        and kept in memory, never stored. A live game's plays are as old as its score. If ESPN fails,
+        older plays are sent when there are any, and a 502 when there are none.
+      parameters:
+        - in: path
+          name: gameId
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: The game's play by play
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlayByPlay'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: Game not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '502':
+          description: Upstream provider failure
           content:
             application/json:
               schema:

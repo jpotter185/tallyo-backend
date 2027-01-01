@@ -117,11 +117,12 @@ public class EspnService {
 
     // Fetches the game's ESPN summary (one request) and attaches its stats,
     // leaders, scoring plays and player lines. Failures are logged, not thrown.
-    public void attachStatsToGame(Game game, League league) {
+    // Returns the summary, or null if it couldn't be read.
+    public EspnBoxscoreResponse attachStatsToGame(Game game, League league) {
         try {
             EspnBoxscoreResponse summary = fetchSummaryForGame(game.getId(), league);
             if (summary == null) {
-                return;
+                return null;
             }
             game.addStats(toGameStats(summary, game.getId()));
             // The summary can lag the scoreboard at the start of a game (or be fetched before
@@ -136,9 +137,11 @@ public class EspnService {
             if (game.isLive()) {
                 espnSummaryDetailsMapper.setWinPercentages(summary, game);
             }
+            return summary;
         } catch (Exception e) {
             logger.warn("Could not fetch stats for game {}: {}",
                     game.getId(), e.getMessage());
+            return null;
         }
     }
 
@@ -163,7 +166,8 @@ public class EspnService {
         return summary != null ? espnSummaryDetailsMapper.toPlayers(summary, gameId) : null;
     }
 
-    private EspnBoxscoreResponse fetchSummaryForGame(int gameId, League league) {
+    /** A game's ESPN summary (one request), or null if it couldn't be read. */
+    public EspnBoxscoreResponse fetchSummaryForGame(int gameId, League league) {
         try {
             return restTemplate.getForObject(leagueUrl(league) + "/summary?event=" + gameId, EspnBoxscoreResponse.class);
         } catch (Exception e) {

@@ -4,6 +4,7 @@ import com.tallyo.tallyo_backend.dto.CurrentContext;
 import com.tallyo.tallyo_backend.dto.GameDetailsResponse;
 import com.tallyo.tallyo_backend.dto.GameResponse;
 import com.tallyo.tallyo_backend.dto.PageResponse;
+import com.tallyo.tallyo_backend.dto.PlayByPlayResponse;
 import com.tallyo.tallyo_backend.dto.UpdateResponse;
 import com.tallyo.tallyo_backend.entity.Game;
 import com.tallyo.tallyo_backend.enums.League;
@@ -11,6 +12,7 @@ import com.tallyo.tallyo_backend.exception.InvalidRequestException;
 import com.tallyo.tallyo_backend.mapper.GameResponseMapper;
 import com.tallyo.tallyo_backend.service.CalendarService;
 import com.tallyo.tallyo_backend.service.GameService;
+import com.tallyo.tallyo_backend.service.PlayByPlayService;
 import com.tallyo.tallyo_backend.service.ScheduleRefreshService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -29,15 +31,18 @@ public class GameController {
     private final GameService gameService;
     private final ScheduleRefreshService scheduleRefreshService;
     private final CalendarService calendarService;
+    private final PlayByPlayService playByPlayService;
     private final GameResponseMapper gameResponseMapper;
 
     public GameController(GameService gameService,
                           ScheduleRefreshService scheduleRefreshService,
                           CalendarService calendarService,
+                          PlayByPlayService playByPlayService,
                           GameResponseMapper gameResponseMapper) {
         this.gameService = gameService;
         this.scheduleRefreshService = scheduleRefreshService;
         this.calendarService = calendarService;
+        this.playByPlayService = playByPlayService;
         this.gameResponseMapper = gameResponseMapper;
     }
 
@@ -100,6 +105,11 @@ public class GameController {
     @GetMapping("/{gameId}/details")
     public GameDetailsResponse getGameDetails(@PathVariable int gameId) {
         return gameService.getGameDetails(gameId);
+    }
+
+    @GetMapping("/{gameId}/plays")
+    public PlayByPlayResponse getPlays(@PathVariable int gameId) {
+        return playByPlayService.getPlays(gameId);
     }
 
     @PostMapping
