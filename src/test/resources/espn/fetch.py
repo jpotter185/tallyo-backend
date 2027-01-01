@@ -29,7 +29,7 @@ EVENT = {
         "odds": {"details": 1},
         "situation": {**{k: 1 for k in ("possession", "downDistanceText", "shortDownDistanceText", "possessionText",
                                         "homeTimeouts", "awayTimeouts", "balls", "strikes", "outs")},
-                      "lastPlay": {"text": 1}},
+                      "lastPlay": {"id": 1, "text": 1}},
         "competitors": {"id": 1, "homeAway": 1, "winner": 1, "score": 1, "records": 1, "curatedRank": 1, "team": TEAM}}}
 ATHLETE = {k: 1 for k in ("id", "firstName", "lastName", "fullName", "displayName", "shortName")}
 PLAY = {"id": 1, "text": 1, "homeScore": 1, "awayScore": 1, "period": 1, "clock": 1, "atBatId": 1, "scoringPlay": 1,

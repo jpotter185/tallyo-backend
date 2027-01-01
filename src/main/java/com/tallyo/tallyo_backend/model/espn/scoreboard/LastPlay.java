@@ -11,5 +11,6 @@ import lombok.Setter;
 @AllArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class LastPlay {
+    private String id;
     private String text;
 }

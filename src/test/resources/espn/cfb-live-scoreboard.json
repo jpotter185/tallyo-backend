@@ -1,0 +1,157 @@
+{
+ "events": [
+  {
+   "id": "401874342",
+   "date": "2027-01-01T21:00Z",
+   "name": "BYU Cougars at Georgia Bulldogs",
+   "season": {
+    "year": 2026,
+    "type": 3,
+    "slug": "post-season"
+   },
+   "week": {
+    "number": 1
+   },
+   "competitions": [
+    {
+     "id": "401874342",
+     "venue": {
+      "fullName": "Mercedes-Benz Stadium",
+      "address": {
+       "city": "Atlanta",
+       "state": "GA",
+       "country": "USA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "61",
+       "homeAway": "home",
+       "team": {
+        "id": "61",
+        "location": "Georgia",
+        "abbreviation": "UGA",
+        "displayName": "Georgia Bulldogs",
+        "color": "ba0c2f",
+        "alternateColor": "2c2a29",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/61.png"
+       },
+       "score": "7",
+       "curatedRank": {
+        "current": 1
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "overall",
+         "type": "total",
+         "summary": "12-1"
+        },
+        {
+         "name": "Home",
+         "abbreviation": "Home",
+         "type": "homerecord",
+         "summary": "6-1"
+        },
+        {
+         "name": "Away",
+         "abbreviation": "Away",
+         "type": "awayrecord",
+         "summary": "4-0"
+        },
+        {
+         "name": "vs. Conf.",
+         "abbreviation": "CONF",
+         "type": "vsconf",
+         "summary": "8-1"
+        }
+       ]
+      },
+      {
+       "id": "252",
+       "homeAway": "away",
+       "team": {
+        "id": "252",
+        "location": "BYU",
+        "abbreviation": "BYU",
+        "displayName": "BYU Cougars",
+        "color": "0047ba",
+        "alternateColor": "002e5d",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/252.png"
+       },
+       "score": "0",
+       "curatedRank": {
+        "current": 8
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "overall",
+         "type": "total",
+         "summary": "11-2"
+        },
+        {
+         "name": "Home",
+         "abbreviation": "Home",
+         "type": "homerecord",
+         "summary": "8-0"
+        },
+        {
+         "name": "Away",
+         "abbreviation": "Away",
+         "type": "awayrecord",
+         "summary": "3-2"
+        },
+        {
+         "name": "vs. Conf.",
+         "abbreviation": "CONF",
+         "type": "vsconf",
+         "summary": "7-2"
+        }
+       ]
+      }
+     ],
+     "notes": [
+      {
+       "type": "event",
+       "headline": "College Football Playoff Quarterfinal at the Chick-fil-A Peach Bowl"
+      }
+     ],
+     "situation": {
+      "lastPlay": {
+       "id": "401874342225",
+       "text": "(09:56) No Huddle-Shotgun #3 N.Frazier rush middle for 3 yards gain to the UGA42 (#21 M.Hall; #94 A.Purcell)"
+      },
+      "downDistanceText": "2nd & 7 at UGA 42",
+      "shortDownDistanceText": "2nd & 7",
+      "possessionText": "UGA 42",
+      "homeTimeouts": 3,
+      "awayTimeouts": 2,
+      "possession": "61"
+     },
+     "status": {
+      "clock": 563.0,
+      "displayClock": "9:23",
+      "period": 2,
+      "type": {
+       "id": "2",
+       "name": "STATUS_IN_PROGRESS",
+       "state": "in",
+       "completed": false,
+       "description": "In Progress",
+       "detail": "9:23 - 2nd Quarter",
+       "shortDetail": "9:23 - 2nd"
+      }
+     },
+     "startDate": "2027-01-01T21:00Z",
+     "broadcast": "ABC/ESPN"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://www.espn.com/college-football/game?gameId=401874342"
+    }
+   ]
+  }
+ ]
+}

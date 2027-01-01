@@ -159,6 +159,13 @@ components:
           type: string
         lastPlay:
           type: string
+        lastPlaySituation:
+          type: string
+          nullable: true
+          description: >-
+            The down and where the ball was before the last play, like "4th & 1 at BYU 6". For the
+            next play, see currentDownAndDistance. Football only, while the game is played, and null
+            after plays without a down, like kickoffs.
         currentDownAndDistance:
           type: string
         down:

@@ -79,6 +79,13 @@ public class Game {
     private String espnLink;
     @Column(columnDefinition = "text")
     private String lastPlay;
+    // ESPN's id of the last play, to find it in the game's summary. Only on a game just read
+    // from the scoreboard.
+    @Transient
+    private String lastPlayId;
+    // The down and where the ball was before the last play, like "4th & 1 at BYU 6". Football
+    // only, while the game is played. Null on plays without a down, like kickoffs.
+    private String lastPlaySituation;
     @Column(columnDefinition = "text")
     private String currentDownAndDistance;
     private String down;

@@ -22,6 +22,7 @@ public class GameResponse {
     private String channel;
     private String espnLink;
     private String lastPlay;
+    private String lastPlaySituation;
     private String currentDownAndDistance;
     private String down;
     private String ballLocation;

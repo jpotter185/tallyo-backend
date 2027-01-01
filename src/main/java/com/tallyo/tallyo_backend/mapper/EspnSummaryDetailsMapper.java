@@ -63,6 +63,28 @@ public class EspnSummaryDetailsMapper {
         game.setAwayWinPercentage(formatChance(away));
     }
 
+    /**
+     * Sets the down and where the ball was before the game's last play. The scoreboard, which has
+     * the last play, leaves them out. Football only, since other summaries have no drives. The
+     * summary can be a play or two behind, and then there is none until the next time it's read.
+     */
+    public void setLastPlaySituation(EspnBoxscoreResponse summary, Game game) {
+        if (summary.getDrives() == null || game.getLastPlayId() == null) {
+            return;
+        }
+        List<JsonNode> drives = new ArrayList<>();
+        drives.add(summary.getDrives().path("current"));
+        summary.getDrives().path("previous").forEach(drives::add);
+        for (JsonNode drive : drives) {
+            for (JsonNode play : drive.path("plays")) {
+                if (game.getLastPlayId().equals(textOrNull(play.path("id")))) {
+                    game.setLastPlaySituation(EspnPlayByPlayMapper.situationBefore(play));
+                    return;
+                }
+            }
+        }
+    }
+
     // Four decimals, like ESPN's. Double.toString turns a very small chance into "5.0E-4".
     private static String formatChance(double chance) {
         return String.format(Locale.ROOT, "%.4f", chance);
