@@ -4,8 +4,11 @@
   fetch.py scoreboard football/nfl 20261225 nfl-scoreboard.json 401873141,401873142
   fetch.py summary football/nfl 401873141 nfl-summary.json
   fetch.py odds football/nfl 20261231 nfl-live-odds.json 401873156
+  fetch.py plays football/nfl 401873156 nfl-live-plays.json 4,9,10
+  fetch.py plays baseball/mlb 401816533 mlb-plays.json 2
 
-The third argument is a day or a game id, the last one the games to keep. Values are left as ESPN sent them. Long lists
+The third argument is a day or a game id, the last one the games to keep. For plays, the last one
+is the drives to keep in football, counted from 0, and the periods in the other sports. Values are left as ESPN sent them. Long lists
 are shortened: three players per table, and two of the plays that didn't score. A saved live game can't be fetched
 again once it ends, so give a new one its own file.
 """
@@ -49,6 +52,18 @@ SUMMARY = {
                                    "athletes": {"athlete": ATHLETE, "stats": 1, "starter": 1, "batOrder": 1,
                                                 "position": {"abbreviation": 1}}}}}}
 
+PLAY_BY_PLAY = {k: 1 for k in ("id", "text", "homeScore", "awayScore", "period", "clock", "scoringPlay", "outs",
+                               "summaryType")}
+PLAY_BY_PLAY |= {"type": {"text": 1, "type": 1}, "team": {"id": 1, "displayName": 1},
+                 "start": {"down": 1, "downDistanceText": 1, "possessionText": 1}}
+DRIVE = {k: 1 for k in ("id", "description", "start", "end", "timeElapsed", "yards", "isScore", "offensivePlays",
+                        "displayResult")} | {"team": {"id": 1, "abbreviation": 1}, "plays": PLAY_BY_PLAY}
+PLAYS = {
+    "header": {"id": 1, "competitions": {"status": STATUS, "competitors": {
+        "homeAway": 1, "team": {"id": 1, "abbreviation": 1, "displayName": 1}}}},
+    "drives": {"previous": DRIVE, "current": DRIVE}, "plays": PLAY_BY_PLAY, "keyEvents": PLAY_BY_PLAY,
+    "commentary": {"sequence": 1, "time": 1, "text": 1, "play": PLAY_BY_PLAY}}
+
 
 def keep(value, shape):
     if isinstance(value, list):
@@ -62,6 +77,17 @@ def some_plays(plays):
     scoring = [play for play in plays if play.get("scoringPlay")]
     others = [play for play in plays if not play.get("scoringPlay")][:2]
     return others + scoring
+
+
+def some_periods(plays, periods):
+    """The plays of these periods, and the ones without a period that come between them."""
+    kept, wanted = [], False
+    for play in plays:
+        period = play.get("play", play).get("period")
+        wanted = period["number"] in periods if period else wanted
+        if wanted:
+            kept.append(play)
+    return kept
 
 
 def main():
@@ -81,6 +107,14 @@ def main():
         ids = sys.argv[5].split(",")
         events = full["sports"][0]["leagues"][0]["events"]
         result = {"sports": [{"leagues": [{"events": [keep(e, ODDS) for e in events if e["id"] in ids]}]}]}
+    elif kind == "plays":
+        result = keep(full, PLAYS)
+        wanted = [int(number) for number in sys.argv[5].split(",")]
+        for key in ("plays", "keyEvents", "commentary"):
+            if key in result:
+                result[key] = some_periods(result[key], wanted)
+        if "drives" in result:
+            result["drives"]["previous"] = [result["drives"]["previous"][index] for index in wanted]
     else:
         result = keep(full, SUMMARY)
         for key in ("plays", "keyEvents"):

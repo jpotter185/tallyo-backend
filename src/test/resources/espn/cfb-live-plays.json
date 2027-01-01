@@ -1,0 +1,297 @@
+{
+ "drives": {
+  "current": {
+   "id": "40187443121",
+   "description": "3 plays, 12 yards, 1:20",
+   "team": {
+    "id": "239",
+    "abbreviation": "BAY"
+   },
+   "start": {
+    "period": {
+     "type": "quarter",
+     "number": 3
+    },
+    "yardLine": 22,
+    "text": "MIZ 22"
+   },
+   "timeElapsed": {
+    "displayValue": "1:20"
+   },
+   "yards": 12,
+   "isScore": false,
+   "offensivePlays": 3,
+   "plays": [
+    {
+     "id": "401874431405",
+     "type": {
+      "text": "Rush"
+     },
+     "text": "(11:54) No Huddle-Shotgun #23 M.Turner rush middle for 1 yard gain to the Mizzou21 (#22 E.Dotson; #8 D.Simpson)",
+     "awayScore": 10,
+     "homeScore": 21,
+     "period": {
+      "number": 3
+     },
+     "clock": {
+      "displayValue": "11:48"
+     },
+     "scoringPlay": false,
+     "start": {
+      "down": 1,
+      "downDistanceText": "1st & 10 at MIZ 22",
+      "possessionText": "MIZ 22"
+     }
+    },
+    {
+     "id": "401874431409",
+     "type": {
+      "text": "Pass Reception"
+     },
+     "text": "(11:24) No Huddle-Shotgun #12 N.Bennett pass complete short left to #23 M.Turner caught at Mizzou22, for 4 yards to the Mizzou17 (#22 E.Dotson; #10 D.Hopkins)",
+     "awayScore": 10,
+     "homeScore": 21,
+     "period": {
+      "number": 3
+     },
+     "clock": {
+      "displayValue": "11:14"
+     },
+     "scoringPlay": false,
+     "start": {
+      "down": 2,
+      "downDistanceText": "2nd & 9 at MIZ 21",
+      "possessionText": "MIZ 21"
+     }
+    },
+    {
+     "id": "401874431414",
+     "type": {
+      "text": "Pass Reception"
+     },
+     "text": "(10:48) No Huddle-Shotgun #12 N.Bennett pass complete short middle to #23 M.Turner caught at Mizzou11, for 7 yards to the Mizzou10 (#5 N.Rodriguez), 1ST DOWN",
+     "awayScore": 10,
+     "homeScore": 21,
+     "period": {
+      "number": 3
+     },
+     "clock": {
+      "displayValue": "10:40"
+     },
+     "scoringPlay": false,
+     "start": {
+      "down": 3,
+      "downDistanceText": "3rd & 5 at MIZ 17",
+      "possessionText": "MIZ 17"
+     }
+    }
+   ]
+  },
+  "previous": [
+   {
+    "id": "40187443120",
+    "description": "1 play, -3 yards, 0:06",
+    "team": {
+     "id": "142",
+     "abbreviation": "MIZ"
+    },
+    "start": {
+     "period": {
+      "type": "quarter",
+      "number": 3
+     },
+     "clock": {
+      "displayValue": "12:06"
+     },
+     "yardLine": 0,
+     "text": "MIZ 0"
+    },
+    "end": {
+     "period": {
+      "type": "quarter",
+      "number": 3
+     },
+     "clock": {
+      "displayValue": "12:00"
+     },
+     "yardLine": 22,
+     "text": "MIZ 22"
+    },
+    "timeElapsed": {
+     "displayValue": "0:06"
+    },
+    "yards": -3,
+    "isScore": false,
+    "offensivePlays": 1,
+    "displayResult": "Fumble",
+    "plays": [
+     {
+      "id": "401874431395",
+      "type": {
+       "text": "Kickoff"
+      },
+      "text": "(12:06) #96 R.Sullivan kickoff 63 yards to the Mizzou02 fair catch by #3 D.Fowlkes at Mizzou02",
+      "awayScore": 10,
+      "homeScore": 21,
+      "period": {
+       "number": 3
+      },
+      "clock": {
+       "displayValue": "12:06"
+      },
+      "scoringPlay": false,
+      "start": {
+       "down": 1
+      }
+     },
+     {
+      "id": "401874431398",
+      "type": {
+       "text": "Fumble Recovery (Opponent)"
+      },
+      "text": "(12:00) No Huddle-Shotgun #5 M.Zollers sacked for loss of 3 yards to the Mizzou22 (#41 K.Burns), fumble by #5 M.Zollers recovered by Baylor #40 K.Jordan at Mizzou22, End Of Play",
+      "awayScore": 10,
+      "homeScore": 21,
+      "period": {
+       "number": 3
+      },
+      "clock": {
+       "displayValue": "12:00"
+      },
+      "scoringPlay": false,
+      "start": {
+       "down": 1,
+       "downDistanceText": "1st & 10 at MIZ 25",
+       "possessionText": "MIZ 25"
+      }
+     }
+    ]
+   },
+   {
+    "id": "40187443121",
+    "description": "3 plays, 12 yards, 1:20",
+    "team": {
+     "id": "239",
+     "abbreviation": "BAY"
+    },
+    "start": {
+     "period": {
+      "type": "quarter",
+      "number": 3
+     },
+     "yardLine": 22,
+     "text": "MIZ 22"
+    },
+    "timeElapsed": {
+     "displayValue": "1:20"
+    },
+    "yards": 12,
+    "isScore": false,
+    "offensivePlays": 3,
+    "plays": [
+     {
+      "id": "401874431405",
+      "type": {
+       "text": "Rush"
+      },
+      "text": "(11:54) No Huddle-Shotgun #23 M.Turner rush middle for 1 yard gain to the Mizzou21 (#22 E.Dotson; #8 D.Simpson)",
+      "awayScore": 10,
+      "homeScore": 21,
+      "period": {
+       "number": 3
+      },
+      "clock": {
+       "displayValue": "11:48"
+      },
+      "scoringPlay": false,
+      "start": {
+       "down": 1,
+       "downDistanceText": "1st & 10 at MIZ 22",
+       "possessionText": "MIZ 22"
+      }
+     },
+     {
+      "id": "401874431409",
+      "type": {
+       "text": "Pass Reception"
+      },
+      "text": "(11:24) No Huddle-Shotgun #12 N.Bennett pass complete short left to #23 M.Turner caught at Mizzou22, for 4 yards to the Mizzou17 (#22 E.Dotson; #10 D.Hopkins)",
+      "awayScore": 10,
+      "homeScore": 21,
+      "period": {
+       "number": 3
+      },
+      "clock": {
+       "displayValue": "11:14"
+      },
+      "scoringPlay": false,
+      "start": {
+       "down": 2,
+       "downDistanceText": "2nd & 9 at MIZ 21",
+       "possessionText": "MIZ 21"
+      }
+     },
+     {
+      "id": "401874431414",
+      "type": {
+       "text": "Pass Reception"
+      },
+      "text": "(10:48) No Huddle-Shotgun #12 N.Bennett pass complete short middle to #23 M.Turner caught at Mizzou11, for 7 yards to the Mizzou10 (#5 N.Rodriguez), 1ST DOWN",
+      "awayScore": 10,
+      "homeScore": 21,
+      "period": {
+       "number": 3
+      },
+      "clock": {
+       "displayValue": "10:40"
+      },
+      "scoringPlay": false,
+      "start": {
+       "down": 3,
+       "downDistanceText": "3rd & 5 at MIZ 17",
+       "possessionText": "MIZ 17"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "header": {
+  "id": "401874431",
+  "competitions": [
+   {
+    "competitors": [
+     {
+      "homeAway": "home",
+      "team": {
+       "id": "142",
+       "abbreviation": "MIZ",
+       "displayName": "Missouri Tigers"
+      }
+     },
+     {
+      "homeAway": "away",
+      "team": {
+       "id": "239",
+       "abbreviation": "BAY",
+       "displayName": "Baylor Bears"
+      }
+     }
+    ],
+    "status": {
+     "displayClock": "10:40",
+     "period": 3,
+     "type": {
+      "id": "2",
+      "name": "STATUS_IN_PROGRESS",
+      "state": "in",
+      "completed": false,
+      "description": "In Progress",
+      "detail": "10:40 - 3rd Quarter",
+      "shortDetail": "10:40 - 3rd"
+     }
+    }
+   }
+  ]
+ }
+}

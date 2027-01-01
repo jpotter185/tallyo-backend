@@ -13,6 +13,7 @@ import com.tallyo.tallyo_backend.service.EspnService;
 import com.tallyo.tallyo_backend.service.GameWriter;
 import com.tallyo.tallyo_backend.service.LiveGameService;
 import com.tallyo.tallyo_backend.service.LiveOddsService;
+import com.tallyo.tallyo_backend.service.PlayByPlayService;
 import jakarta.persistence.EntityManager;
 import org.hibernate.Hibernate;
 import org.hibernate.SessionFactory;
@@ -145,7 +146,8 @@ class GameRepositoryOrderTest {
 
         GameWriter writer = new GameWriter(gameRepository, mock(TeamRepository.class),
                 new TransactionTemplate(joinsTestTransaction));
-        new LiveGameService(gameRepository, espn, mock(LiveOddsService.class), writer, Clock.systemDefaultZone()).updateGamesForToday();
+        new LiveGameService(gameRepository, espn, mock(LiveOddsService.class), mock(PlayByPlayService.class), writer,
+                Clock.systemDefaultZone()).updateGamesForToday();
         entityManager.flush();
 
         // The leagues to poll, the stored state, the game and its four kinds of details.

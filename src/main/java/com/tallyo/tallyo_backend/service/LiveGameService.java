@@ -35,14 +35,17 @@ public class LiveGameService {
     private final GameRepository gameRepository;
     private final EspnService espnService;
     private final LiveOddsService liveOddsService;
+    private final PlayByPlayService playByPlayService;
     private final GameWriter gameWriter;
     private final Clock clock;
 
     public LiveGameService(GameRepository gameRepository, EspnService espnService,
-                           LiveOddsService liveOddsService, GameWriter gameWriter, Clock clock) {
+                           LiveOddsService liveOddsService, PlayByPlayService playByPlayService,
+                           GameWriter gameWriter, Clock clock) {
         this.gameRepository = gameRepository;
         this.espnService = espnService;
         this.liveOddsService = liveOddsService;
+        this.playByPlayService = playByPlayService;
         this.gameWriter = gameWriter;
         this.clock = clock;
     }
@@ -106,7 +109,7 @@ public class LiveGameService {
                 .toList();
         toUpdate.stream()
                 .filter(game -> !game.isAwaitingPlay())
-                .forEach(game -> espnService.attachStatsToGame(game, league));
+                .forEach(game -> playByPlayService.keep(game, league, espnService.attachStatsToGame(game, league)));
         keepPregameLines(toUpdate, stored);
         // A finished game whose summary failed or came back incomplete keeps what's
         // stored; the next run tries again.

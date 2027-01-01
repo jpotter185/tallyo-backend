@@ -1,0 +1,2186 @@
+{
+ "header": {
+  "id": "761716",
+  "competitions": [
+   {
+    "competitors": [
+     {
+      "homeAway": "home",
+      "team": {
+       "id": "18986",
+       "abbreviation": "NSH",
+       "displayName": "Nashville SC"
+      }
+     },
+     {
+      "homeAway": "away",
+      "team": {
+       "id": "20232",
+       "abbreviation": "MIA",
+       "displayName": "Inter Miami CF"
+      }
+     }
+    ],
+    "status": {
+     "type": {
+      "id": "28",
+      "name": "STATUS_FULL_TIME",
+      "state": "post",
+      "completed": true,
+      "description": "Full Time",
+      "detail": "FT",
+      "shortDetail": "FT"
+     }
+    }
+   }
+  ]
+ },
+ "keyEvents": [
+  {
+   "id": "50949756",
+   "type": {
+    "text": "Start 2nd Half",
+    "type": "start-2nd-half"
+   },
+   "text": "Second Half begins Nashville SC 1, Inter Miami CF 1.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 2700.0,
+    "displayValue": "45'"
+   },
+   "scoringPlay": false
+  },
+  {
+   "id": "50950113",
+   "type": {
+    "text": "Yellow Card",
+    "type": "yellow-card"
+   },
+   "text": "Casemiro (Inter Miami CF) is shown the yellow card for a bad foul.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 2818.0,
+    "displayValue": "47'"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "20232",
+    "displayName": "Inter Miami CF"
+   }
+  },
+  {
+   "id": "50950131",
+   "type": {
+    "text": "Goal",
+    "type": "goal"
+   },
+   "text": "Goal! Nashville SC 2, Inter Miami CF 1. Hany Mukhtar (Nashville SC) left footed shot from the left side of the box to the bottom right corner. Assisted by Elias Saad.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 2887.0,
+    "displayValue": "49'"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "18986",
+    "displayName": "Nashville SC"
+   }
+  },
+  {
+   "id": "50950916",
+   "type": {
+    "text": "Goal",
+    "type": "goal"
+   },
+   "text": "Goal! Nashville SC 3, Inter Miami CF 1. Sam Surridge (Nashville SC) right footed shot from very close range to the bottom right corner. Assisted by Cristian Espinoza.Goal confirmed following VAR Review.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 3355.0,
+    "displayValue": "56'"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "18986",
+    "displayName": "Nashville SC"
+   }
+  },
+  {
+   "id": "50950998",
+   "type": {
+    "text": "Start Delay",
+    "type": "start-delay"
+   },
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 3357.0,
+    "displayValue": "56'"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "18986",
+    "displayName": "Nashville SC"
+   }
+  },
+  {
+   "id": "50950999",
+   "type": {
+    "text": "End Delay",
+    "type": "end-delay"
+   },
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 3487.0,
+    "displayValue": "59'"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "18986",
+    "displayName": "Nashville SC"
+   }
+  },
+  {
+   "id": "50951096",
+   "type": {
+    "text": "Yellow Card",
+    "type": "yellow-card"
+   },
+   "text": "Lionel Messi (Inter Miami CF) is shown the yellow card.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 3488.0,
+    "displayValue": "59'"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "20232",
+    "displayName": "Inter Miami CF"
+   }
+  },
+  {
+   "id": "50951457",
+   "type": {
+    "text": "Goal",
+    "type": "goal"
+   },
+   "text": "Goal! Nashville SC 4, Inter Miami CF 1. Hany Mukhtar (Nashville SC) right footed shot from the centre of the box to the centre of the goal. Assisted by Brian Schwake following a fast break.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 3771.0,
+    "displayValue": "63'"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "18986",
+    "displayName": "Nashville SC"
+   }
+  },
+  {
+   "id": "50952052",
+   "type": {
+    "text": "Start Delay",
+    "type": "start-delay"
+   },
+   "text": "Delay in match because of an injury Jeisson Palacios (Nashville SC).",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 4214.0,
+    "displayValue": "71'"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "18986",
+    "displayName": "Nashville SC"
+   }
+  },
+  {
+   "id": "50952053",
+   "type": {
+    "text": "Start Delay",
+    "type": "start-delay"
+   },
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 4214.0,
+    "displayValue": "71'"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "20232",
+    "displayName": "Inter Miami CF"
+   }
+  },
+  {
+   "id": "50952150",
+   "type": {
+    "text": "End Delay",
+    "type": "end-delay"
+   },
+   "text": "Delay over. They are ready to continue.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 4246.0,
+    "displayValue": "71'"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "18986",
+    "displayName": "Nashville SC"
+   }
+  },
+  {
+   "id": "50952054",
+   "type": {
+    "text": "End Delay",
+    "type": "end-delay"
+   },
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 4246.0,
+    "displayValue": "71'"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "20232",
+    "displayName": "Inter Miami CF"
+   }
+  },
+  {
+   "id": "50952081",
+   "type": {
+    "text": "Substitution",
+    "type": "substitution"
+   },
+   "text": "Substitution, Nashville SC. Jack Maher replaces Jeisson Palacios because of an injury.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 4270.0,
+    "displayValue": "72'"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "18986",
+    "displayName": "Nashville SC"
+   }
+  },
+  {
+   "id": "50952082",
+   "type": {
+    "text": "Substitution",
+    "type": "substitution"
+   },
+   "text": "Substitution, Nashville SC. Alex Muyl replaces Elias Saad.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 4272.0,
+    "displayValue": "72'"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "18986",
+    "displayName": "Nashville SC"
+   }
+  },
+  {
+   "id": "50952080",
+   "type": {
+    "text": "Substitution",
+    "type": "substitution"
+   },
+   "text": "Substitution, Nashville SC. Shak Mohammed replaces Cristian Espinoza.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 4274.0,
+    "displayValue": "72'"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "18986",
+    "displayName": "Nashville SC"
+   }
+  },
+  {
+   "id": "50952265",
+   "type": {
+    "text": "Start Delay",
+    "type": "start-delay"
+   },
+   "text": "Delay in match for a drinks break.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 4386.0,
+    "displayValue": "74'"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "20232",
+    "displayName": "Inter Miami CF"
+   }
+  },
+  {
+   "id": "50952266",
+   "type": {
+    "text": "Start Delay",
+    "type": "start-delay"
+   },
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 4386.0,
+    "displayValue": "74'"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "18986",
+    "displayName": "Nashville SC"
+   }
+  },
+  {
+   "id": "50952308",
+   "type": {
+    "text": "Substitution",
+    "type": "substitution"
+   },
+   "text": "Substitution, Inter Miami CF. Noah Allen replaces Sergio Reguilón.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 4470.0,
+    "displayValue": "75'"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "20232",
+    "displayName": "Inter Miami CF"
+   }
+  },
+  {
+   "id": "50952309",
+   "type": {
+    "text": "Substitution",
+    "type": "substitution"
+   },
+   "text": "Substitution, Inter Miami CF. David Ruíz replaces Ian Fray.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 4471.0,
+    "displayValue": "75'"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "20232",
+    "displayName": "Inter Miami CF"
+   }
+  },
+  {
+   "id": "50952303",
+   "type": {
+    "text": "End Delay",
+    "type": "end-delay"
+   },
+   "text": "Delay over. They are ready to continue.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 4473.0,
+    "displayValue": "75'"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "20232",
+    "displayName": "Inter Miami CF"
+   }
+  },
+  {
+   "id": "50952304",
+   "type": {
+    "text": "End Delay",
+    "type": "end-delay"
+   },
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 4473.0,
+    "displayValue": "75'"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "18986",
+    "displayName": "Nashville SC"
+   }
+  },
+  {
+   "id": "50952726",
+   "type": {
+    "text": "Yellow Card",
+    "type": "yellow-card"
+   },
+   "text": "David Ruíz (Inter Miami CF) is shown the yellow card for a bad foul.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 4678.0,
+    "displayValue": "78'"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "20232",
+    "displayName": "Inter Miami CF"
+   }
+  },
+  {
+   "id": "50953022",
+   "type": {
+    "text": "Substitution",
+    "type": "substitution"
+   },
+   "text": "Substitution, Nashville SC. Daniel Lovitz replaces Andy Nájar.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 4990.0,
+    "displayValue": "84'"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "18986",
+    "displayName": "Nashville SC"
+   }
+  },
+  {
+   "id": "50953135",
+   "type": {
+    "text": "Substitution",
+    "type": "substitution"
+   },
+   "text": "Substitution, Inter Miami CF. Lovend's Delinois replaces Telasco Segovia.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 5134.0,
+    "displayValue": "86'"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "20232",
+    "displayName": "Inter Miami CF"
+   }
+  },
+  {
+   "id": "50953227",
+   "type": {
+    "text": "Substitution",
+    "type": "substitution"
+   },
+   "text": "Substitution, Nashville SC. Josh Bauer replaces Reed Baker-Whiting.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 5209.0,
+    "displayValue": "87'"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "18986",
+    "displayName": "Nashville SC"
+   }
+  },
+  {
+   "id": "50954153",
+   "type": {
+    "text": "End Regular Time",
+    "type": "end-regular-time"
+   },
+   "text": "Second Half ends, Nashville SC 4, Inter Miami CF 1.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 5400.0,
+    "displayValue": "90'+10'"
+   },
+   "scoringPlay": false
+  }
+ ],
+ "commentary": [
+  {
+   "sequence": 64,
+   "time": {
+    "value": 2700.0,
+    "displayValue": "45'"
+   },
+   "text": "Second Half begins Nashville SC 1, Inter Miami CF 1.",
+   "play": {
+    "id": "50949756",
+    "type": {
+     "text": "Start 2nd Half",
+     "type": "start-2nd-half"
+    },
+    "text": "Second Half begins Nashville SC 1, Inter Miami CF 1.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 2700.0,
+     "displayValue": "45'"
+    }
+   }
+  },
+  {
+   "sequence": 65,
+   "time": {
+    "value": 2793.0,
+    "displayValue": "47'"
+   },
+   "text": "Attempt saved. Lionel Messi (Inter Miami CF) left footed shot from the centre of the box is saved in the centre of the goal by Brian Schwake (Nashville SC). Assisted by Yannick Bright.",
+   "play": {
+    "id": "50949895",
+    "type": {
+     "text": "Shot On Target",
+     "type": "shot-on-target"
+    },
+    "text": "Attempt saved. Lionel Messi (Inter Miami CF) left footed shot from the centre of the box is saved in the centre of the goal by Brian Schwake (Nashville SC). Assisted by Yannick Bright.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 2793.0,
+     "displayValue": "47'"
+    },
+    "team": {
+     "displayName": "Inter Miami CF"
+    }
+   }
+  },
+  {
+   "sequence": 66,
+   "time": {
+    "value": 2814.0,
+    "displayValue": "47'"
+   },
+   "text": "Sam Surridge (Nashville SC) wins a free kick in the defensive half.",
+   "play": {
+    "id": "50950112",
+    "type": {
+     "text": "Foul",
+     "type": "foul"
+    },
+    "text": "Foul by Casemiro (Inter Miami CF).",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 2814.0,
+     "displayValue": "47'"
+    },
+    "team": {
+     "displayName": "Inter Miami CF"
+    }
+   }
+  },
+  {
+   "sequence": 67,
+   "time": {
+    "value": 2814.0,
+    "displayValue": "47'"
+   },
+   "text": "Foul by Casemiro (Inter Miami CF).",
+   "play": {
+    "id": "50950112",
+    "type": {
+     "text": "Foul",
+     "type": "foul"
+    },
+    "text": "Foul by Casemiro (Inter Miami CF).",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 2814.0,
+     "displayValue": "47'"
+    },
+    "team": {
+     "displayName": "Inter Miami CF"
+    }
+   }
+  },
+  {
+   "sequence": 68,
+   "time": {
+    "value": 2818.0,
+    "displayValue": "47'"
+   },
+   "text": "Casemiro (Inter Miami CF) is shown the yellow card for a bad foul.",
+   "play": {
+    "id": "50950113",
+    "type": {
+     "text": "Yellow Card",
+     "type": "yellow-card"
+    },
+    "text": "Casemiro (Inter Miami CF) is shown the yellow card for a bad foul.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 2818.0,
+     "displayValue": "47'"
+    },
+    "team": {
+     "displayName": "Inter Miami CF"
+    }
+   }
+  },
+  {
+   "sequence": 69,
+   "time": {
+    "value": 2887.0,
+    "displayValue": "49'"
+   },
+   "text": "Goal! Nashville SC 2, Inter Miami CF 1. Hany Mukhtar (Nashville SC) left footed shot from the left side of the box to the bottom right corner. Assisted by Elias Saad.",
+   "play": {
+    "id": "50950131",
+    "type": {
+     "text": "Goal",
+     "type": "goal"
+    },
+    "text": "Goal! Nashville SC 2, Inter Miami CF 1. Hany Mukhtar (Nashville SC) left footed shot from the left side of the box to the bottom right corner. Assisted by Elias Saad.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 2887.0,
+     "displayValue": "49'"
+    },
+    "team": {
+     "displayName": "Nashville SC"
+    }
+   }
+  },
+  {
+   "sequence": 70,
+   "time": {
+    "value": 2972.0,
+    "displayValue": "50'"
+   },
+   "text": "Foul by Matthew Corcoran (Nashville SC).",
+   "play": {
+    "id": "50950347",
+    "type": {
+     "text": "Foul",
+     "type": "foul"
+    },
+    "text": "Luis Suárez (Inter Miami CF) wins a free kick in the defensive half.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 2972.0,
+     "displayValue": "50'"
+    },
+    "team": {
+     "displayName": "Nashville SC"
+    }
+   }
+  },
+  {
+   "sequence": 71,
+   "time": {
+    "value": 2972.0,
+    "displayValue": "50'"
+   },
+   "text": "Luis Suárez (Inter Miami CF) wins a free kick in the defensive half.",
+   "play": {
+    "id": "50950347",
+    "type": {
+     "text": "Foul",
+     "type": "foul"
+    },
+    "text": "Luis Suárez (Inter Miami CF) wins a free kick in the defensive half.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 2972.0,
+     "displayValue": "50'"
+    },
+    "team": {
+     "displayName": "Nashville SC"
+    }
+   }
+  },
+  {
+   "sequence": 72,
+   "time": {
+    "value": 3065.0,
+    "displayValue": "52'"
+   },
+   "text": "Attempt missed. Lionel Messi (Inter Miami CF) left footed shot from the centre of the box is too high. Assisted by Rodrigo De Paul.",
+   "play": {
+    "id": "50950403",
+    "type": {
+     "text": "Shot Off Target",
+     "type": "shot-off-target"
+    },
+    "text": "Attempt missed. Lionel Messi (Inter Miami CF) left footed shot from the centre of the box is too high. Assisted by Rodrigo De Paul.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 3065.0,
+     "displayValue": "52'"
+    },
+    "team": {
+     "displayName": "Inter Miami CF"
+    }
+   }
+  },
+  {
+   "sequence": 73,
+   "time": {
+    "value": 3105.0,
+    "displayValue": "52'"
+   },
+   "text": "Elias Saad (Nashville SC) wins a free kick in the defensive half.",
+   "play": {
+    "id": "50950477",
+    "type": {
+     "text": "Foul",
+     "type": "foul"
+    },
+    "text": "Foul by Yannick Bright (Inter Miami CF).",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 3105.0,
+     "displayValue": "52'"
+    },
+    "team": {
+     "displayName": "Inter Miami CF"
+    }
+   }
+  },
+  {
+   "sequence": 74,
+   "time": {
+    "value": 3105.0,
+    "displayValue": "52'"
+   },
+   "text": "Foul by Yannick Bright (Inter Miami CF).",
+   "play": {
+    "id": "50950477",
+    "type": {
+     "text": "Foul",
+     "type": "foul"
+    },
+    "text": "Foul by Yannick Bright (Inter Miami CF).",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 3105.0,
+     "displayValue": "52'"
+    },
+    "team": {
+     "displayName": "Inter Miami CF"
+    }
+   }
+  },
+  {
+   "sequence": 75,
+   "time": {
+    "value": 3250.0,
+    "displayValue": "55'"
+   },
+   "text": "Corner, Inter Miami CF. Conceded by Andy Nájar.",
+   "play": {
+    "id": "50950831",
+    "type": {
+     "text": "Corner Awarded",
+     "type": "corner-awarded"
+    },
+    "text": "Corner, Inter Miami CF. Conceded by Andy Nájar.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 3250.0,
+     "displayValue": "55'"
+    },
+    "team": {
+     "displayName": "Inter Miami CF"
+    }
+   }
+  },
+  {
+   "sequence": 76,
+   "time": {
+    "value": 3355.0,
+    "displayValue": "56'"
+   },
+   "text": "Goal! Nashville SC 3, Inter Miami CF 1. Sam Surridge (Nashville SC) right footed shot from very close range to the bottom right corner. Assisted by Cristian Espinoza.Goal confirmed following VAR Review.",
+   "play": {
+    "id": "50950916",
+    "type": {
+     "text": "Goal",
+     "type": "goal"
+    },
+    "text": "Goal! Nashville SC 3, Inter Miami CF 1. Sam Surridge (Nashville SC) right footed shot from very close range to the bottom right corner. Assisted by Cristian Espinoza.Goal confirmed following VAR Review.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 3355.0,
+     "displayValue": "56'"
+    },
+    "team": {
+     "displayName": "Nashville SC"
+    }
+   }
+  },
+  {
+   "sequence": 77,
+   "time": {
+    "value": 3488.0,
+    "displayValue": "59'"
+   },
+   "text": "Lionel Messi (Inter Miami CF) is shown the yellow card.",
+   "play": {
+    "id": "50951096",
+    "type": {
+     "text": "Yellow Card",
+     "type": "yellow-card"
+    },
+    "text": "Lionel Messi (Inter Miami CF) is shown the yellow card.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 3488.0,
+     "displayValue": "59'"
+    },
+    "team": {
+     "displayName": "Inter Miami CF"
+    }
+   }
+  },
+  {
+   "sequence": 78,
+   "time": {
+    "value": 3543.0,
+    "displayValue": "60'"
+   },
+   "text": "Attempt blocked. Cristian Espinoza (Nashville SC) left footed shot from outside the box is blocked.",
+   "play": {
+    "id": "50951172",
+    "type": {
+     "text": "Shot Blocked",
+     "type": "shot-blocked"
+    },
+    "text": "Attempt blocked. Cristian Espinoza (Nashville SC) left footed shot from outside the box is blocked.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 3543.0,
+     "displayValue": "60'"
+    },
+    "team": {
+     "displayName": "Nashville SC"
+    }
+   }
+  },
+  {
+   "sequence": 79,
+   "time": {
+    "value": 3557.0,
+    "displayValue": "60'"
+   },
+   "text": "Corner, Nashville SC. Conceded by Yannick Bright.",
+   "play": {
+    "id": "50951202",
+    "type": {
+     "text": "Corner Awarded",
+     "type": "corner-awarded"
+    },
+    "text": "Corner, Nashville SC. Conceded by Yannick Bright.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 3557.0,
+     "displayValue": "60'"
+    },
+    "team": {
+     "displayName": "Nashville SC"
+    }
+   }
+  },
+  {
+   "sequence": 80,
+   "time": {
+    "value": 3746.0,
+    "displayValue": "63'"
+   },
+   "text": "Foul by Elias Saad (Nashville SC).",
+   "play": {
+    "id": "50951454",
+    "type": {
+     "text": "Foul",
+     "type": "foul"
+    },
+    "text": "Ian Fray (Inter Miami CF) wins a free kick on the right wing.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 3746.0,
+     "displayValue": "63'"
+    },
+    "team": {
+     "displayName": "Nashville SC"
+    }
+   }
+  },
+  {
+   "sequence": 81,
+   "time": {
+    "value": 3746.0,
+    "displayValue": "63'"
+   },
+   "text": "Ian Fray (Inter Miami CF) wins a free kick on the right wing.",
+   "play": {
+    "id": "50951454",
+    "type": {
+     "text": "Foul",
+     "type": "foul"
+    },
+    "text": "Ian Fray (Inter Miami CF) wins a free kick on the right wing.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 3746.0,
+     "displayValue": "63'"
+    },
+    "team": {
+     "displayName": "Nashville SC"
+    }
+   }
+  },
+  {
+   "sequence": 82,
+   "time": {
+    "value": 3771.0,
+    "displayValue": "63'"
+   },
+   "text": "Goal! Nashville SC 4, Inter Miami CF 1. Hany Mukhtar (Nashville SC) right footed shot from the centre of the box to the centre of the goal. Assisted by Brian Schwake following a fast break.",
+   "play": {
+    "id": "50951457",
+    "type": {
+     "text": "Goal",
+     "type": "goal"
+    },
+    "text": "Goal! Nashville SC 4, Inter Miami CF 1. Hany Mukhtar (Nashville SC) right footed shot from the centre of the box to the centre of the goal. Assisted by Brian Schwake following a fast break.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 3771.0,
+     "displayValue": "63'"
+    },
+    "team": {
+     "displayName": "Nashville SC"
+    }
+   }
+  },
+  {
+   "sequence": 83,
+   "time": {
+    "value": 3955.0,
+    "displayValue": "66'"
+   },
+   "text": "Lionel Messi (Inter Miami CF) wins a free kick in the attacking half.",
+   "play": {
+    "id": "50953038",
+    "type": {
+     "text": "Foul",
+     "type": "foul"
+    },
+    "text": "Foul by Jeisson Palacios (Nashville SC).",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 3955.0,
+     "displayValue": "66'"
+    },
+    "team": {
+     "displayName": "Nashville SC"
+    }
+   }
+  },
+  {
+   "sequence": 84,
+   "time": {
+    "value": 3955.0,
+    "displayValue": "66'"
+   },
+   "text": "Foul by Jeisson Palacios (Nashville SC).",
+   "play": {
+    "id": "50953038",
+    "type": {
+     "text": "Foul",
+     "type": "foul"
+    },
+    "text": "Foul by Jeisson Palacios (Nashville SC).",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 3955.0,
+     "displayValue": "66'"
+    },
+    "team": {
+     "displayName": "Nashville SC"
+    }
+   }
+  },
+  {
+   "sequence": 85,
+   "time": {
+    "value": 4047.0,
+    "displayValue": "68'"
+   },
+   "text": "Attempt blocked. Lionel Messi (Inter Miami CF) left footed shot from outside the box is blocked.",
+   "play": {
+    "id": "50951714",
+    "type": {
+     "text": "Shot Blocked",
+     "type": "shot-blocked"
+    },
+    "text": "Attempt blocked. Lionel Messi (Inter Miami CF) left footed shot from outside the box is blocked.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 4047.0,
+     "displayValue": "68'"
+    },
+    "team": {
+     "displayName": "Inter Miami CF"
+    }
+   }
+  },
+  {
+   "sequence": 86,
+   "time": {
+    "value": 4049.0,
+    "displayValue": "68'"
+   },
+   "text": "Attempt blocked. Lionel Messi (Inter Miami CF) left footed shot from outside the box is blocked.",
+   "play": {
+    "id": "50951716",
+    "type": {
+     "text": "Shot Blocked",
+     "type": "shot-blocked"
+    },
+    "text": "Attempt blocked. Lionel Messi (Inter Miami CF) left footed shot from outside the box is blocked.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 4049.0,
+     "displayValue": "68'"
+    },
+    "team": {
+     "displayName": "Inter Miami CF"
+    }
+   }
+  },
+  {
+   "sequence": 87,
+   "time": {
+    "value": 4123.0,
+    "displayValue": "69'"
+   },
+   "text": "Attempt saved. Lionel Messi (Inter Miami CF) left footed shot from outside the box is saved in the bottom left corner by Brian Schwake (Nashville SC). Assisted by Casemiro.",
+   "play": {
+    "id": "50951821",
+    "type": {
+     "text": "Shot On Target",
+     "type": "shot-on-target"
+    },
+    "text": "Attempt saved. Lionel Messi (Inter Miami CF) left footed shot from outside the box is saved in the bottom left corner by Brian Schwake (Nashville SC). Assisted by Casemiro.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 4123.0,
+     "displayValue": "69'"
+    },
+    "team": {
+     "displayName": "Inter Miami CF"
+    }
+   }
+  },
+  {
+   "sequence": 88,
+   "time": {
+    "value": 4172.0,
+    "displayValue": "70'"
+   },
+   "text": "Attempt blocked. Lionel Messi (Inter Miami CF) left footed shot from the centre of the box is blocked.",
+   "play": {
+    "id": "50952036",
+    "type": {
+     "text": "Shot Blocked",
+     "type": "shot-blocked"
+    },
+    "text": "Attempt blocked. Lionel Messi (Inter Miami CF) left footed shot from the centre of the box is blocked.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 4172.0,
+     "displayValue": "70'"
+    },
+    "team": {
+     "displayName": "Inter Miami CF"
+    }
+   }
+  },
+  {
+   "sequence": 89,
+   "time": {
+    "value": 4173.0,
+    "displayValue": "70'"
+   },
+   "text": "Corner, Inter Miami CF. Conceded by Jeisson Palacios.",
+   "play": {
+    "id": "50952038",
+    "type": {
+     "text": "Corner Awarded",
+     "type": "corner-awarded"
+    },
+    "text": "Corner, Inter Miami CF. Conceded by Jeisson Palacios.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 4173.0,
+     "displayValue": "70'"
+    },
+    "team": {
+     "displayName": "Inter Miami CF"
+    }
+   }
+  },
+  {
+   "sequence": 90,
+   "time": {
+    "value": 4214.0,
+    "displayValue": "71'"
+   },
+   "text": "Delay in match because of an injury Jeisson Palacios (Nashville SC).",
+   "play": {
+    "id": "50952052",
+    "type": {
+     "text": "Start Delay",
+     "type": "start-delay"
+    },
+    "text": "Delay in match because of an injury Jeisson Palacios (Nashville SC).",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 4214.0,
+     "displayValue": "71'"
+    },
+    "team": {
+     "displayName": "Nashville SC"
+    }
+   }
+  },
+  {
+   "sequence": 91,
+   "time": {
+    "value": 4246.0,
+    "displayValue": "71'"
+   },
+   "text": "Delay over. They are ready to continue.",
+   "play": {
+    "id": "50952150",
+    "type": {
+     "text": "End Delay",
+     "type": "end-delay"
+    },
+    "text": "Delay over. They are ready to continue.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 4246.0,
+     "displayValue": "71'"
+    },
+    "team": {
+     "displayName": "Nashville SC"
+    }
+   }
+  },
+  {
+   "sequence": 92,
+   "time": {
+    "value": 4270.0,
+    "displayValue": "72'"
+   },
+   "text": "Substitution, Nashville SC. Jack Maher replaces Jeisson Palacios because of an injury.",
+   "play": {
+    "id": "50952081",
+    "type": {
+     "text": "Substitution",
+     "type": "substitution"
+    },
+    "text": "Substitution, Nashville SC. Jack Maher replaces Jeisson Palacios because of an injury.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 4270.0,
+     "displayValue": "72'"
+    },
+    "team": {
+     "displayName": "Nashville SC"
+    }
+   }
+  },
+  {
+   "sequence": 93,
+   "time": {
+    "value": 4272.0,
+    "displayValue": "72'"
+   },
+   "text": "Substitution, Nashville SC. Alex Muyl replaces Elias Saad.",
+   "play": {
+    "id": "50952082",
+    "type": {
+     "text": "Substitution",
+     "type": "substitution"
+    },
+    "text": "Substitution, Nashville SC. Alex Muyl replaces Elias Saad.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 4272.0,
+     "displayValue": "72'"
+    },
+    "team": {
+     "displayName": "Nashville SC"
+    }
+   }
+  },
+  {
+   "sequence": 94,
+   "time": {
+    "value": 4274.0,
+    "displayValue": "72'"
+   },
+   "text": "Substitution, Nashville SC. Shak Mohammed replaces Cristian Espinoza.",
+   "play": {
+    "id": "50952080",
+    "type": {
+     "text": "Substitution",
+     "type": "substitution"
+    },
+    "text": "Substitution, Nashville SC. Shak Mohammed replaces Cristian Espinoza.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 4274.0,
+     "displayValue": "72'"
+    },
+    "team": {
+     "displayName": "Nashville SC"
+    }
+   }
+  },
+  {
+   "sequence": 95,
+   "time": {
+    "value": 4308.0,
+    "displayValue": "72'"
+   },
+   "text": "Corner, Inter Miami CF. Conceded by Brian Schwake.",
+   "play": {
+    "id": "50952154",
+    "type": {
+     "text": "Corner Awarded",
+     "type": "corner-awarded"
+    },
+    "text": "Corner, Inter Miami CF. Conceded by Brian Schwake.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 4308.0,
+     "displayValue": "72'"
+    },
+    "team": {
+     "displayName": "Inter Miami CF"
+    }
+   }
+  },
+  {
+   "sequence": 96,
+   "time": {
+    "value": 4330.0,
+    "displayValue": "73'"
+   },
+   "text": "Casemiro (Inter Miami CF) hits the right post with a header from the centre of the box. Assisted by Rodrigo De Paul with a cross following a corner.",
+   "play": {
+    "id": "50952157",
+    "type": {
+     "text": "Shot Hit Woodwork",
+     "type": "shot-hit-woodwork"
+    },
+    "text": "Casemiro (Inter Miami CF) hits the right post with a header from the centre of the box. Assisted by Rodrigo De Paul with a cross following a corner.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 4330.0,
+     "displayValue": "73'"
+    },
+    "team": {
+     "displayName": "Inter Miami CF"
+    }
+   }
+  },
+  {
+   "sequence": 97,
+   "time": {
+    "value": 4332.0,
+    "displayValue": "73'"
+   },
+   "text": "Attempt blocked. Ian Fray (Inter Miami CF) right footed shot from a difficult angle on the right is blocked.",
+   "play": {
+    "id": "50952159",
+    "type": {
+     "text": "Shot Blocked",
+     "type": "shot-blocked"
+    },
+    "text": "Attempt blocked. Ian Fray (Inter Miami CF) right footed shot from a difficult angle on the right is blocked.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 4332.0,
+     "displayValue": "73'"
+    },
+    "team": {
+     "displayName": "Inter Miami CF"
+    }
+   }
+  },
+  {
+   "sequence": 98,
+   "time": {
+    "value": 4386.0,
+    "displayValue": "74'"
+   },
+   "text": "Delay in match for a drinks break.",
+   "play": {
+    "id": "50952265",
+    "type": {
+     "text": "Start Delay",
+     "type": "start-delay"
+    },
+    "text": "Delay in match for a drinks break.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 4386.0,
+     "displayValue": "74'"
+    },
+    "team": {
+     "displayName": "Inter Miami CF"
+    }
+   }
+  },
+  {
+   "sequence": 99,
+   "time": {
+    "value": 4470.0,
+    "displayValue": "75'"
+   },
+   "text": "Substitution, Inter Miami CF. Noah Allen replaces Sergio Reguilón.",
+   "play": {
+    "id": "50952308",
+    "type": {
+     "text": "Substitution",
+     "type": "substitution"
+    },
+    "text": "Substitution, Inter Miami CF. Noah Allen replaces Sergio Reguilón.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 4470.0,
+     "displayValue": "75'"
+    },
+    "team": {
+     "displayName": "Inter Miami CF"
+    }
+   }
+  },
+  {
+   "sequence": 100,
+   "time": {
+    "value": 4471.0,
+    "displayValue": "75'"
+   },
+   "text": "Substitution, Inter Miami CF. David Ruíz replaces Ian Fray.",
+   "play": {
+    "id": "50952309",
+    "type": {
+     "text": "Substitution",
+     "type": "substitution"
+    },
+    "text": "Substitution, Inter Miami CF. David Ruíz replaces Ian Fray.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 4471.0,
+     "displayValue": "75'"
+    },
+    "team": {
+     "displayName": "Inter Miami CF"
+    }
+   }
+  },
+  {
+   "sequence": 101,
+   "time": {
+    "value": 4473.0,
+    "displayValue": "75'"
+   },
+   "text": "Delay over. They are ready to continue.",
+   "play": {
+    "id": "50952303",
+    "type": {
+     "text": "End Delay",
+     "type": "end-delay"
+    },
+    "text": "Delay over. They are ready to continue.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 4473.0,
+     "displayValue": "75'"
+    },
+    "team": {
+     "displayName": "Inter Miami CF"
+    }
+   }
+  },
+  {
+   "sequence": 102,
+   "time": {
+    "value": 4676.0,
+    "displayValue": "78'"
+   },
+   "text": "Attempt blocked. Sam Surridge (Nashville SC) right footed shot from the centre of the box is blocked. Assisted by Shak Mohammed with a cross.",
+   "play": {
+    "id": "50952618",
+    "type": {
+     "text": "Shot Blocked",
+     "type": "shot-blocked"
+    },
+    "text": "Attempt blocked. Sam Surridge (Nashville SC) right footed shot from the centre of the box is blocked. Assisted by Shak Mohammed with a cross.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 4676.0,
+     "displayValue": "78'"
+    },
+    "team": {
+     "displayName": "Nashville SC"
+    }
+   }
+  },
+  {
+   "sequence": 103,
+   "time": {
+    "value": 4677.0,
+    "displayValue": "78'"
+   },
+   "text": "Corner, Nashville SC. Conceded by Maximiliano Falcón.",
+   "play": {
+    "id": "50952621",
+    "type": {
+     "text": "Corner Awarded",
+     "type": "corner-awarded"
+    },
+    "text": "Corner, Nashville SC. Conceded by Maximiliano Falcón.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 4677.0,
+     "displayValue": "78'"
+    },
+    "team": {
+     "displayName": "Nashville SC"
+    }
+   }
+  },
+  {
+   "sequence": 104,
+   "time": {
+    "value": 4678.0,
+    "displayValue": "78'"
+   },
+   "text": "David Ruíz (Inter Miami CF) is shown the yellow card for a bad foul.",
+   "play": {
+    "id": "50952726",
+    "type": {
+     "text": "Yellow Card",
+     "type": "yellow-card"
+    },
+    "text": "David Ruíz (Inter Miami CF) is shown the yellow card for a bad foul.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 4678.0,
+     "displayValue": "78'"
+    },
+    "team": {
+     "displayName": "Inter Miami CF"
+    }
+   }
+  },
+  {
+   "sequence": 105,
+   "time": {
+    "value": 4804.0,
+    "displayValue": "81'"
+   },
+   "text": "Attempt saved. Telasco Segovia (Inter Miami CF) left footed shot from the centre of the box is saved in the centre of the goal by Brian Schwake (Nashville SC). Assisted by Luis Suárez.",
+   "play": {
+    "id": "50952801",
+    "type": {
+     "text": "Shot On Target",
+     "type": "shot-on-target"
+    },
+    "text": "Attempt saved. Telasco Segovia (Inter Miami CF) left footed shot from the centre of the box is saved in the centre of the goal by Brian Schwake (Nashville SC). Assisted by Luis Suárez.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 4804.0,
+     "displayValue": "81'"
+    },
+    "team": {
+     "displayName": "Inter Miami CF"
+    }
+   }
+  },
+  {
+   "sequence": 106,
+   "time": {
+    "value": 4859.0,
+    "displayValue": "81'"
+   },
+   "text": "Corner, Inter Miami CF. Conceded by Jack Maher.",
+   "play": {
+    "id": "50952932",
+    "type": {
+     "text": "Corner Awarded",
+     "type": "corner-awarded"
+    },
+    "text": "Corner, Inter Miami CF. Conceded by Jack Maher.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 4859.0,
+     "displayValue": "81'"
+    },
+    "team": {
+     "displayName": "Inter Miami CF"
+    }
+   }
+  },
+  {
+   "sequence": 107,
+   "time": {
+    "value": 4975.0,
+    "displayValue": "83'"
+   },
+   "text": "Foul by Matthew Corcoran (Nashville SC).",
+   "play": {
+    "id": "50953020",
+    "type": {
+     "text": "Foul",
+     "type": "foul"
+    },
+    "text": "Rodrigo De Paul (Inter Miami CF) wins a free kick in the defensive half.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 4975.0,
+     "displayValue": "83'"
+    },
+    "team": {
+     "displayName": "Nashville SC"
+    }
+   }
+  },
+  {
+   "sequence": 108,
+   "time": {
+    "value": 4975.0,
+    "displayValue": "83'"
+   },
+   "text": "Rodrigo De Paul (Inter Miami CF) wins a free kick in the defensive half.",
+   "play": {
+    "id": "50953020",
+    "type": {
+     "text": "Foul",
+     "type": "foul"
+    },
+    "text": "Rodrigo De Paul (Inter Miami CF) wins a free kick in the defensive half.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 4975.0,
+     "displayValue": "83'"
+    },
+    "team": {
+     "displayName": "Nashville SC"
+    }
+   }
+  },
+  {
+   "sequence": 109,
+   "time": {
+    "value": 4990.0,
+    "displayValue": "84'"
+   },
+   "text": "Substitution, Nashville SC. Daniel Lovitz replaces Andy Nájar.",
+   "play": {
+    "id": "50953022",
+    "type": {
+     "text": "Substitution",
+     "type": "substitution"
+    },
+    "text": "Substitution, Nashville SC. Daniel Lovitz replaces Andy Nájar.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 4990.0,
+     "displayValue": "84'"
+    },
+    "team": {
+     "displayName": "Nashville SC"
+    }
+   }
+  },
+  {
+   "sequence": 110,
+   "time": {
+    "value": 5026.0,
+    "displayValue": "84'"
+   },
+   "text": "Offside, Inter Miami CF. Luis Suárez is caught offside.",
+   "play": {
+    "id": "50953039",
+    "type": {
+     "text": "Offside",
+     "type": "offside"
+    },
+    "text": "Offside, Inter Miami CF. Luis Suárez is caught offside.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 5026.0,
+     "displayValue": "84'"
+    },
+    "team": {
+     "displayName": "Inter Miami CF"
+    }
+   }
+  },
+  {
+   "sequence": 111,
+   "time": {
+    "value": 5121.0,
+    "displayValue": "86'"
+   },
+   "text": "Foul by Daniel Lovitz (Nashville SC).",
+   "play": {
+    "id": "50953062",
+    "type": {
+     "text": "Foul",
+     "type": "foul"
+    },
+    "text": "Rodrigo De Paul (Inter Miami CF) wins a free kick in the defensive half.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 5121.0,
+     "displayValue": "86'"
+    },
+    "team": {
+     "displayName": "Nashville SC"
+    }
+   }
+  },
+  {
+   "sequence": 112,
+   "time": {
+    "value": 5121.0,
+    "displayValue": "86'"
+   },
+   "text": "Rodrigo De Paul (Inter Miami CF) wins a free kick in the defensive half.",
+   "play": {
+    "id": "50953062",
+    "type": {
+     "text": "Foul",
+     "type": "foul"
+    },
+    "text": "Rodrigo De Paul (Inter Miami CF) wins a free kick in the defensive half.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 5121.0,
+     "displayValue": "86'"
+    },
+    "team": {
+     "displayName": "Nashville SC"
+    }
+   }
+  },
+  {
+   "sequence": 113,
+   "time": {
+    "value": 5134.0,
+    "displayValue": "86'"
+   },
+   "text": "Substitution, Inter Miami CF. Lovend's Delinois replaces Telasco Segovia.",
+   "play": {
+    "id": "50953135",
+    "type": {
+     "text": "Substitution",
+     "type": "substitution"
+    },
+    "text": "Substitution, Inter Miami CF. Lovend's Delinois replaces Telasco Segovia.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 5134.0,
+     "displayValue": "86'"
+    },
+    "team": {
+     "displayName": "Inter Miami CF"
+    }
+   }
+  },
+  {
+   "sequence": 114,
+   "time": {
+    "value": 5187.0,
+    "displayValue": "87'"
+   },
+   "text": "Foul by Maxwell Woledzi (Nashville SC).",
+   "play": {
+    "id": "50953128",
+    "type": {
+     "text": "Foul",
+     "type": "foul"
+    },
+    "text": "Lionel Messi (Inter Miami CF) wins a free kick in the attacking half.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 5187.0,
+     "displayValue": "87'"
+    },
+    "team": {
+     "displayName": "Nashville SC"
+    }
+   }
+  },
+  {
+   "sequence": 115,
+   "time": {
+    "value": 5187.0,
+    "displayValue": "87'"
+   },
+   "text": "Lionel Messi (Inter Miami CF) wins a free kick in the attacking half.",
+   "play": {
+    "id": "50953128",
+    "type": {
+     "text": "Foul",
+     "type": "foul"
+    },
+    "text": "Lionel Messi (Inter Miami CF) wins a free kick in the attacking half.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 5187.0,
+     "displayValue": "87'"
+    },
+    "team": {
+     "displayName": "Nashville SC"
+    }
+   }
+  },
+  {
+   "sequence": 116,
+   "time": {
+    "value": 5209.0,
+    "displayValue": "87'"
+   },
+   "text": "Substitution, Nashville SC. Josh Bauer replaces Reed Baker-Whiting.",
+   "play": {
+    "id": "50953227",
+    "type": {
+     "text": "Substitution",
+     "type": "substitution"
+    },
+    "text": "Substitution, Nashville SC. Josh Bauer replaces Reed Baker-Whiting.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 5209.0,
+     "displayValue": "87'"
+    },
+    "team": {
+     "displayName": "Nashville SC"
+    }
+   }
+  },
+  {
+   "sequence": 117,
+   "time": {
+    "value": 5239.0,
+    "displayValue": "88'"
+   },
+   "text": "Attempt missed. Lionel Messi (Inter Miami CF) left footed shot from outside the box is high and wide to the right from a direct free kick.",
+   "play": {
+    "id": "50953207",
+    "type": {
+     "text": "Shot Off Target",
+     "type": "shot-off-target"
+    },
+    "text": "Attempt missed. Lionel Messi (Inter Miami CF) left footed shot from outside the box is high and wide to the right from a direct free kick.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 5239.0,
+     "displayValue": "88'"
+    },
+    "team": {
+     "displayName": "Inter Miami CF"
+    }
+   }
+  },
+  {
+   "sequence": 118,
+   "time": {
+    "value": 5283.0,
+    "displayValue": "89'"
+   },
+   "text": "Offside, Inter Miami CF. Luis Suárez is caught offside.",
+   "play": {
+    "id": "50953224",
+    "type": {
+     "text": "Offside",
+     "type": "offside"
+    },
+    "text": "Offside, Inter Miami CF. Luis Suárez is caught offside.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 5283.0,
+     "displayValue": "89'"
+    },
+    "team": {
+     "displayName": "Inter Miami CF"
+    }
+   }
+  },
+  {
+   "sequence": 119,
+   "time": {
+    "value": 5400.0,
+    "displayValue": "90'"
+   },
+   "text": "Fourth official has announced 9 minutes of added time."
+  },
+  {
+   "sequence": 120,
+   "time": {
+    "value": 5483.0,
+    "displayValue": "90'+2'"
+   },
+   "text": "Attempt missed. Sam Surridge (Nashville SC) right footed shot from the left side of the box is too high. Assisted by Hany Mukhtar following a fast break.",
+   "play": {
+    "id": "50953453",
+    "type": {
+     "text": "Shot Off Target",
+     "type": "shot-off-target"
+    },
+    "text": "Attempt missed. Sam Surridge (Nashville SC) right footed shot from the left side of the box is too high. Assisted by Hany Mukhtar following a fast break.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 5400.0,
+     "displayValue": "90'+2'"
+    },
+    "team": {
+     "displayName": "Nashville SC"
+    }
+   }
+  },
+  {
+   "sequence": 121,
+   "time": {
+    "value": 5527.0,
+    "displayValue": "90'+3'"
+   },
+   "text": "Attempt blocked. Lovend's Delinois (Inter Miami CF) right footed shot from the left side of the box is blocked. Assisted by Yannick Bright.",
+   "play": {
+    "id": "50953512",
+    "type": {
+     "text": "Shot Blocked",
+     "type": "shot-blocked"
+    },
+    "text": "Attempt blocked. Lovend's Delinois (Inter Miami CF) right footed shot from the left side of the box is blocked. Assisted by Yannick Bright.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 5400.0,
+     "displayValue": "90'+3'"
+    },
+    "team": {
+     "displayName": "Inter Miami CF"
+    }
+   }
+  },
+  {
+   "sequence": 122,
+   "time": {
+    "value": 5579.0,
+    "displayValue": "90'+3'"
+   },
+   "text": "Lionel Messi (Inter Miami CF) hits the right post with a left footed shot from the centre of the box. Assisted by Luis Suárez.",
+   "play": {
+    "id": "50953531",
+    "type": {
+     "text": "Shot Hit Woodwork",
+     "type": "shot-hit-woodwork"
+    },
+    "text": "Lionel Messi (Inter Miami CF) hits the right post with a left footed shot from the centre of the box. Assisted by Luis Suárez.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 5400.0,
+     "displayValue": "90'+3'"
+    },
+    "team": {
+     "displayName": "Inter Miami CF"
+    }
+   }
+  },
+  {
+   "sequence": 123,
+   "time": {
+    "value": 5581.0,
+    "displayValue": "90'+4'"
+   },
+   "text": "Lionel Messi (Inter Miami CF) hits the left post with a left footed shot from the centre of the box.",
+   "play": {
+    "id": "50953533",
+    "type": {
+     "text": "Shot Hit Woodwork",
+     "type": "shot-hit-woodwork"
+    },
+    "text": "Lionel Messi (Inter Miami CF) hits the left post with a left footed shot from the centre of the box.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 5400.0,
+     "displayValue": "90'+4'"
+    },
+    "team": {
+     "displayName": "Inter Miami CF"
+    }
+   }
+  },
+  {
+   "sequence": 124,
+   "time": {
+    "value": 5676.0,
+    "displayValue": "90'+5'"
+   },
+   "text": "Offside, Inter Miami CF. Lionel Messi is caught offside.",
+   "play": {
+    "id": "50953725",
+    "type": {
+     "text": "Offside",
+     "type": "offside"
+    },
+    "text": "Offside, Inter Miami CF. Lionel Messi is caught offside.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 5400.0,
+     "displayValue": "90'+5'"
+    },
+    "team": {
+     "displayName": "Inter Miami CF"
+    }
+   }
+  },
+  {
+   "sequence": 125,
+   "time": {
+    "value": 5848.0,
+    "displayValue": "90'+8'"
+   },
+   "text": "Attempt blocked. Lionel Messi (Inter Miami CF) left footed shot from outside the box is blocked. Assisted by Yannick Bright.",
+   "play": {
+    "id": "50953965",
+    "type": {
+     "text": "Shot Blocked",
+     "type": "shot-blocked"
+    },
+    "text": "Attempt blocked. Lionel Messi (Inter Miami CF) left footed shot from outside the box is blocked. Assisted by Yannick Bright.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 5400.0,
+     "displayValue": "90'+8'"
+    },
+    "team": {
+     "displayName": "Inter Miami CF"
+    }
+   }
+  },
+  {
+   "sequence": 126,
+   "time": {
+    "value": 5901.0,
+    "displayValue": "90'+9'"
+   },
+   "text": "(Nashville SC) wins a free kick in the defensive half."
+  },
+  {
+   "sequence": 127,
+   "time": {
+    "value": 5901.0,
+    "displayValue": "90'+9'"
+   },
+   "text": "(Inter Miami CF)."
+  },
+  {
+   "sequence": 128,
+   "time": {
+    "value": 5943.0,
+    "displayValue": "90'+10'"
+   },
+   "text": "Second Half ends, Nashville SC 4, Inter Miami CF 1.",
+   "play": {
+    "id": "50954153",
+    "type": {
+     "text": "End Regular Time",
+     "type": "end-regular-time"
+    },
+    "text": "Second Half ends, Nashville SC 4, Inter Miami CF 1.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 5400.0,
+     "displayValue": "90'+10'"
+    }
+   }
+  },
+  {
+   "sequence": 129,
+   "time": {
+    "value": 0.0,
+    "displayValue": ""
+   },
+   "text": "Match ends, Nashville SC 4, Inter Miami CF 1."
+  }
+ ]
+}

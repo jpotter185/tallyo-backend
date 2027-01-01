@@ -6,6 +6,7 @@ import com.tallyo.tallyo_backend.exception.GlobalExceptionHandler;
 import com.tallyo.tallyo_backend.mapper.GameResponseMapper;
 import com.tallyo.tallyo_backend.service.CalendarService;
 import com.tallyo.tallyo_backend.service.GameService;
+import com.tallyo.tallyo_backend.service.PlayByPlayService;
 import com.tallyo.tallyo_backend.service.ScheduleRefreshService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -15,6 +16,7 @@ import org.springframework.format.support.DefaultFormattingConversionService;
 import org.springframework.format.support.FormattingConversionService;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.springframework.web.client.RestClientException;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
@@ -32,10 +34,11 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 class GameControllerTest {
 
     private final GameService gameService = mock(GameService.class);
+    private final PlayByPlayService playByPlayService = mock(PlayByPlayService.class);
     private final FormattingConversionService conversion = new DefaultFormattingConversionService();
     private final MockMvc mvc = MockMvcBuilders
             .standaloneSetup(new GameController(gameService, mock(ScheduleRefreshService.class),
-                    mock(CalendarService.class), new GameResponseMapper()))
+                    mock(CalendarService.class), playByPlayService, new GameResponseMapper()))
             .setControllerAdvice(new GlobalExceptionHandler())
             .setConversionService(conversion)
             .build();
@@ -72,6 +75,15 @@ class GameControllerTest {
                     .andExpect(jsonPath("$.message").value("league is required"));
         }
         verifyNoInteractions(gameService);
+    }
+
+    @Test
+    void playsThatCannotBeReadAreAnUpstreamError() throws Exception {
+        when(playByPlayService.getPlays(7)).thenThrow(new RestClientException("timeout"));
+
+        mvc.perform(get("/api/v1/games/7/plays"))
+                .andExpect(status().isBadGateway())
+                .andExpect(jsonPath("$.code").value("UPSTREAM_SERVICE_UNAVAILABLE"));
     }
 
     @Test

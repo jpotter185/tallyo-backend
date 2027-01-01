@@ -15,6 +15,7 @@ import com.tallyo.tallyo_backend.enums.GameState;
 import com.tallyo.tallyo_backend.enums.League;
 import com.tallyo.tallyo_backend.entity.Team;
 import com.tallyo.tallyo_backend.entity.TeamKey;
+import com.tallyo.tallyo_backend.model.espn.box_score.EspnBoxscoreResponse;
 import com.tallyo.tallyo_backend.repository.GameRepository;
 import com.tallyo.tallyo_backend.repository.TeamRepository;
 import org.junit.jupiter.api.Test;
@@ -49,6 +50,7 @@ class GameUpdateTest {
     private final GameRepository gameRepository = mock(GameRepository.class);
     private final EspnService espnService = mock(EspnService.class);
     private final LiveOddsService liveOddsService = mock(LiveOddsService.class);
+    private final PlayByPlayService playByPlayService = mock(PlayByPlayService.class);
     private final TeamRepository teamRepository = mock(TeamRepository.class);
     private final SeasonLeaderService seasonLeaderService = mock(SeasonLeaderService.class);
     private final TransactionTemplate transactionTemplate =
@@ -73,7 +75,7 @@ class GameUpdateTest {
     };
     private final GameWriter gameWriter = new GameWriter(gameRepository, teamRepository, transactionTemplate);
     private final LiveGameService liveGames = new LiveGameService(gameRepository, espnService,
-            liveOddsService, gameWriter, clock);
+            liveOddsService, playByPlayService, gameWriter, clock);
     private final ScheduleRefreshService schedules = new ScheduleRefreshService(gameRepository, espnService,
             seasonLeaderService, new GameRepairService(gameRepository, espnService, liveGames, gameWriter,
             transactionTemplate, clock), gameWriter, clock);
@@ -184,6 +186,8 @@ class GameUpdateTest {
         Game storedFinal = game(3, "STATUS_FINAL", true);
         storedFinal.addStats(List.of(GameStat.builder()
                 .key(new GameStatKey(3, 10, "hits")).statValue("8").build()));
+        EspnBoxscoreResponse liveSummary = new EspnBoxscoreResponse();
+        when(espnService.attachStatsToGame(live, League.MLB)).thenReturn(liveSummary);
         when(gameRepository.findLeaguesNeedingUpdate()).thenReturn(List.of("MLB"));
         when(espnService.fetchGames(eq(League.MLB), any(), any()))
                 .thenReturn(List.of(live, justFinished, alreadyFinal, scheduled, finalWithoutStats));
@@ -197,6 +201,7 @@ class GameUpdateTest {
         liveGames.updateGamesForToday();
 
         verify(espnService).attachStatsToGame(live, League.MLB);
+        verify(playByPlayService).keep(live, League.MLB, liveSummary);
         verify(espnService).attachStatsToGame(justFinished, League.MLB);
         verify(espnService, never()).attachStatsToGame(alreadyFinal, League.MLB);
         verify(espnService, never()).attachStatsToGame(scheduled, League.MLB);
