@@ -74,10 +74,16 @@ public class PlayByPlayService {
     public PlayByPlayResponse getPlays(int gameId) {
         Kept entry = find(gameId);
         if (!isFresh(entry)) {
+            Game game = gameRepository.findById(gameId)
+                    .orElseThrow(() -> new ResourceNotFoundException("Game not found: " + gameId));
+            if (game.getLeague() != null && game.getLeague().loadsDetailsOnDemand()) {
+                // Before the lock, which games of other leagues share.
+                return openedGameService.getPlays(game);
+            }
             synchronized (fetchLocks.get(Math.floorMod(gameId, fetchLocks.size()))) {
                 entry = find(gameId);
                 if (!isFresh(entry)) {
-                    entry = load(gameId, entry);
+                    entry = load(game, entry);
                 }
             }
         }
@@ -105,12 +111,8 @@ public class PlayByPlayService {
         }
     }
 
-    private Kept load(int gameId, Kept old) {
-        Game game = gameRepository.findById(gameId)
-                .orElseThrow(() -> new ResourceNotFoundException("Game not found: " + gameId));
-        if (game.getLeague() != null && game.getLeague().loadsDetailsOnDemand()) {
-            return new Kept(openedGameService.getPlays(game), clock.instant());
-        }
+    private Kept load(Game game, Kept old) {
+        int gameId = game.getId();
         if (game.isAwaitingPlay()) {
             return new Kept(new PlayByPlayResponse(String.valueOf(gameId), List.of()), clock.instant());
         }

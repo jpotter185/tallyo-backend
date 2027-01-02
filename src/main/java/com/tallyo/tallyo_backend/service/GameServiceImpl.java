@@ -29,7 +29,7 @@ public class GameServiceImpl implements GameService {
     private final SeasonLeaderService seasonLeaderService;
     private final GameDetailsMapper gameDetailsMapper;
     private final OpenedGameService openedGameService;
-    private final TransactionTemplate transactionTemplate;
+    private final TransactionTemplate readOnlyTransaction;
 
     public GameServiceImpl(GameRepository gameRepository, SeasonLeaderService seasonLeaderService,
                            GameDetailsMapper gameDetailsMapper, OpenedGameService openedGameService,
@@ -38,7 +38,9 @@ public class GameServiceImpl implements GameService {
         this.seasonLeaderService = seasonLeaderService;
         this.gameDetailsMapper = gameDetailsMapper;
         this.openedGameService = openedGameService;
-        this.transactionTemplate = transactionTemplate;
+        // A copy, because the shared template's settings are everyone's.
+        readOnlyTransaction = new TransactionTemplate(transactionTemplate.getTransactionManager());
+        readOnlyTransaction.setReadOnly(true);
     }
 
     @Override
@@ -77,7 +79,7 @@ public class GameServiceImpl implements GameService {
 
     @Override
     public GameDetailsResponse getGameDetails(int gameId) {
-        Game game = transactionTemplate.execute(status -> {
+        Game game = readOnlyTransaction.execute(status -> {
             Game stored = gameRepository.findById(gameId)
                     .orElseThrow(() -> new ResourceNotFoundException("Game not found: " + gameId));
             if (!loadsDetailsOnDemand(stored)) {

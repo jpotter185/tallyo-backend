@@ -20,6 +20,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.IntStream;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -200,6 +201,30 @@ class PlayByPlayServiceTest {
 
         assertThat(service.getPlays(1).getPeriods()).isEmpty();
         verifyNoInteractions(espnService);
+    }
+
+    // Games 1 and 65 would share a lock.
+    @Test
+    void slowPlaysOfALeagueWithDetailsOnDemandHoldUpNoOtherLeague() throws Exception {
+        Game basketball = Game.builder().id(1).league(League.CBB).gameState(GameState.LIVE).build();
+        when(gameRepository.findById(1)).thenReturn(Optional.of(basketball));
+        CountDownLatch asked = new CountDownLatch(1);
+        CountDownLatch answer = new CountDownLatch(1);
+        when(openedGameService.getPlays(basketball)).thenAnswer(invocation -> {
+            asked.countDown();
+            answer.await();
+            return new PlayByPlayResponse("1", List.of());
+        });
+        stored(65, GameState.FINAL);
+        when(espnService.fetchSummaryForGame(65, League.NHL)).thenReturn(summary("Game End"));
+        CompletableFuture<PlayByPlayResponse> slow = CompletableFuture.supplyAsync(() -> service.getPlays(1));
+        asked.await();
+
+        assertThat(CompletableFuture.supplyAsync(() -> texts(65)).get(5, TimeUnit.SECONDS))
+                .containsExactly("Game End");
+
+        answer.countDown();
+        slow.join();
     }
 
     @Test

@@ -122,7 +122,7 @@ public class TallyoMcpTools {
             description = "Box score for one game: stat leaders, scoring plays, and per-player stat groups. "
                     + "Before the game starts, seasonLeaders has each team's season stat leaders instead. "
                     + "Use the game id from find_games or get_current_games.",
-            annotations = @McpAnnotations(readOnlyHint = true, idempotentHint = true, openWorldHint = false))
+            annotations = @McpAnnotations(readOnlyHint = true, idempotentHint = true, openWorldHint = true))
     public GameDetailsResponse getGameDetails(@McpToolParam(description = "ESPN game id") String gameId) {
         try {
             return gameService.getGameDetails(Integer.parseInt(gameId.trim()));

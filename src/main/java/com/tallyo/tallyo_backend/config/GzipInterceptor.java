@@ -76,7 +76,14 @@ class GzipInterceptor implements ClientHttpRequestInterceptor {
 
         @Override
         public void close() {
-            packed.close();
+            // Frees what unpacking uses outside Java's memory, which closing the packed answer doesn't.
+            try (ClientHttpResponse ignored = packed) {
+                if (body != null) {
+                    body.close();
+                }
+            } catch (IOException e) {
+                // The answer has been read, or given up on, by now.
+            }
         }
     }
 }

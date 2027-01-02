@@ -30,6 +30,7 @@ import java.time.Instant;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.IntStream;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -52,10 +53,14 @@ class OpenedGameServiceTest {
     private final RestTemplate restTemplate = mock(RestTemplate.class);
     private final Clock clock = mock(Clock.class);
     private Instant now = Instant.parse("2027-01-02T20:00:00Z");
-    private final OpenedGameService service = new OpenedGameService(
-            new EspnService(restTemplate, new EspnApiProperties(), new EspnGameMapper(), new EspnBoxScoreMapper(),
-                    new EspnSummaryDetailsMapper()),
-            new EspnPlayByPlayMapper(), new GameDetailsMapper(), clock);
+    private final OpenedGameService service = service(new GameDetailsMapper());
+
+    private OpenedGameService service(GameDetailsMapper detailsMapper) {
+        return new OpenedGameService(
+                new EspnService(restTemplate, new EspnApiProperties(), new EspnGameMapper(), new EspnBoxScoreMapper(),
+                        new EspnSummaryDetailsMapper()),
+                new EspnPlayByPlayMapper(), detailsMapper, clock);
+    }
 
     @BeforeEach
     void setClock() {
@@ -159,6 +164,8 @@ class OpenedGameServiceTest {
 
         now = now.plus(LiveGameService.FINAL_SETTLE_WINDOW).plusSeconds(1);
         readAgainAfter(justFinal, OpenedGameService.FINAL_LIFETIME);
+
+        readAgainAfter(game(GameState.CANCELED), OpenedGameService.SCHEDULED_LIFETIME);
     }
 
     private void readAgainAfter(Game game, Duration lifetime) {
@@ -204,6 +211,44 @@ class OpenedGameServiceTest {
 
         assertThatThrownBy(() -> service.getDetails(game(GameState.LIVE))).isInstanceOf(RestClientException.class);
         assertThatThrownBy(() -> service.getPlays(game(GameState.LIVE))).isInstanceOf(RestClientException.class);
+
+        verifyRequests(1);
+    }
+
+    // Otherwise a slow ESPN holds up a request for everyone with a game open, and football is served by the same threads.
+    @Test
+    void whileOneRequestReadsNewDetailsTheOthersGetTheOlderOnes() throws Exception {
+        espnAnswers(summary("cbb"));
+        GameDetailsResponse older = service.getDetails(game(GameState.LIVE));
+        now = now.plus(OpenedGameService.LIVE_LIFETIME);
+        CountDownLatch asked = new CountDownLatch(1);
+        CountDownLatch answer = new CountDownLatch(1);
+        org.mockito.Mockito.doAnswer(invocation -> {
+            asked.countDown();
+            answer.await();
+            return JSON.treeToValue(summary("cbb"), EspnBoxscoreResponse.class);
+        }).when(restTemplate).getForObject(anyString(), any());
+        CompletableFuture<GameDetailsResponse> first =
+                CompletableFuture.supplyAsync(() -> service.getDetails(game(GameState.LIVE)));
+        asked.await();
+
+        assertThat(CompletableFuture.supplyAsync(() -> service.getDetails(game(GameState.LIVE)))
+                .get(5, TimeUnit.SECONDS)).isSameAs(older);
+
+        answer.countDown();
+        assertThat(first.join()).isNotSameAs(older);
+        verifyRequests(2);
+    }
+
+    @Test
+    void answerThatCannotBeUsedLeavesEspnAloneForAWhileToo() {
+        espnAnswers(summary("cbb"));
+        GameDetailsMapper failing = mock(GameDetailsMapper.class);
+        when(failing.toResponse(any(), any())).thenThrow(new IllegalStateException("unexpected"));
+        OpenedGameService service = service(failing);
+
+        assertThatThrownBy(() -> service.getDetails(game(GameState.LIVE))).isInstanceOf(RestClientException.class);
+        assertThatThrownBy(() -> service.getDetails(game(GameState.LIVE))).isInstanceOf(RestClientException.class);
 
         verifyRequests(1);
     }

@@ -8,6 +8,8 @@ import com.tallyo.tallyo_backend.enums.GameState;
 import com.tallyo.tallyo_backend.mapper.EspnPlayByPlayMapper;
 import com.tallyo.tallyo_backend.mapper.GameDetailsMapper;
 import com.tallyo.tallyo_backend.model.espn.box_score.EspnBoxscoreResponse;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClientException;
 
@@ -17,6 +19,7 @@ import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.locks.ReentrantLock;
 import java.util.stream.IntStream;
 
 /**
@@ -35,7 +38,11 @@ public class OpenedGameService {
     static final Duration FINAL_LIFETIME = Duration.ofHours(6);
     /** How long to leave ESPN alone after it failed. */
     static final Duration RETRY_AFTER = Duration.ofSeconds(20);
+    /** How old details can be for the others who ask while one request reads the new ones. */
+    static final Duration STALE_LIMIT = Duration.ofMinutes(1);
     static final int MAX_GAMES = 100;
+
+    private static final Logger logger = LoggerFactory.getLogger(OpenedGameService.class);
 
     private final EspnService espnService;
     private final EspnPlayByPlayMapper playByPlayMapper;
@@ -50,7 +57,7 @@ public class OpenedGameService {
         }
     };
     // One of these is held while asking ESPN, so requests for the same game share one call.
-    private final List<Object> fetchLocks = IntStream.range(0, 64).mapToObj(i -> new Object()).toList();
+    private final List<ReentrantLock> fetchLocks = IntStream.range(0, 64).mapToObj(i -> new ReentrantLock()).toList();
 
     /**
      * @param state   the game's state when it was read, because what there is to show changes with it
@@ -80,7 +87,16 @@ public class OpenedGameService {
     private Opened open(Game game) {
         Opened entry = find(game);
         if (!isFresh(entry, game)) {
-            synchronized (fetchLocks.get(Math.floorMod(game.getId(), fetchLocks.size()))) {
+            ReentrantLock lock = fetchLocks.get(Math.floorMod(game.getId(), fetchLocks.size()));
+            if (isUsableMeanwhile(entry, game)) {
+                // A slow ESPN must not pile up the requests of everyone with a game open.
+                if (!lock.tryLock()) {
+                    return entry;
+                }
+            } else {
+                lock.lock();
+            }
+            try {
                 entry = find(game);
                 if (!isFresh(entry, game)) {
                     entry = load(game, entry);
@@ -88,6 +104,8 @@ public class OpenedGameService {
                         entries.put(game.getId(), entry);
                     }
                 }
+            } finally {
+                lock.unlock();
             }
         }
         if (entry.details() == null) {
@@ -102,11 +120,20 @@ public class OpenedGameService {
                 .year(game.getYear()).seasonType(game.getSeasonType())
                 .homeTeam(game.getHomeTeam()).awayTeam(game.getAwayTeam()).build();
         EspnBoxscoreResponse summary = espnService.attachStatsToGame(read, game.getLeague());
-        if (summary == null) {
-            // Late details are better than none, as with the scores while ESPN is down.
-            return new Opened(game.getGameState(), old == null ? null : old.details(), old == null ? null : old.plays(),
-                    clock.instant().plus(RETRY_AFTER));
+        if (summary != null) {
+            try {
+                return toOpened(game, read, summary, old);
+            } catch (RuntimeException e) {
+                // Kept like a failed request, or everyone who has the game open would ask ESPN again at once.
+                logger.warn("Could not read the details of game {}: {}", game.getId(), e.getMessage());
+            }
         }
+        // Late details are better than none, as with the scores while ESPN is down.
+        return new Opened(game.getGameState(), old == null ? null : old.details(), old == null ? null : old.plays(),
+                clock.instant().plus(RETRY_AFTER));
+    }
+
+    private Opened toOpened(Game game, Game read, EspnBoxscoreResponse summary, Opened old) {
         if (espnService.isPregame(summary)) {
             // Season averages until the game starts, which can be a little later here than on the scoreboard.
             read.setStats(null);
@@ -127,7 +154,7 @@ public class OpenedGameService {
     }
 
     private Duration lifetime(Game game, boolean hasBoxScore) {
-        if (game.isAwaitingPlay()) {
+        if (game.isAwaitingPlay() || game.getGameState() == GameState.CANCELED) {
             return SCHEDULED_LIFETIME;
         }
         if (!game.isFinal()) {
@@ -154,6 +181,11 @@ public class OpenedGameService {
         synchronized (entries) {
             return entries.get(game.getId());
         }
+    }
+
+    private boolean isUsableMeanwhile(Opened entry, Game game) {
+        return entry != null && entry.details() != null && entry.state() == game.getGameState()
+                && clock.instant().isBefore(entry.freshUntil().plus(STALE_LIMIT));
     }
 
     private boolean isFresh(Opened entry, Game game) {
