@@ -12,6 +12,7 @@ import org.springframework.transaction.support.TransactionTemplate;
 
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -29,11 +30,13 @@ public class GameWriter {
     private final GameRepository gameRepository;
     private final TeamRepository teamRepository;
     private final TransactionTemplate transactionTemplate;
-    // The live job and the schedule refresh run on different threads and both save games: a
+    // The live jobs and the schedule refresh run on different threads and both save games: a
     // schedule-only save racing a live save could overwrite a just-started game with its bare
     // scheduled copy (orphan-deleting its stats). Only the read-check-save steps are locked,
     // not the ESPN schedule fetches, so a long schedule refresh doesn't stall live updates.
-    private final ReentrantLock lock = new ReentrantLock();
+    // One lock per league, since leagues share no rows: a big save of one never holds up another.
+    private final Map<League, ReentrantLock> locks = Arrays.stream(League.values())
+            .collect(Collectors.toUnmodifiableMap(league -> league, league -> new ReentrantLock()));
 
     public GameWriter(GameRepository gameRepository, TeamRepository teamRepository,
                       TransactionTemplate transactionTemplate) {
@@ -42,7 +45,9 @@ public class GameWriter {
         this.transactionTemplate = transactionTemplate;
     }
 
-    <T> T withLock(Supplier<T> work) {
+    /** @param league the league of every game that the work saves */
+    <T> T withLock(League league, Supplier<T> work) {
+        ReentrantLock lock = locks.get(league);
         lock.lock();
         try {
             return work.get();

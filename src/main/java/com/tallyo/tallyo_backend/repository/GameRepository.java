@@ -142,7 +142,7 @@ public interface GameRepository extends JpaRepository<Game, Integer> {
                                 @Param("now") Instant now,
                                 @Param("liveSince") Instant liveSince);
 
-    // Leagues (enum names) the live-update job should poll: a game has started
+    // Games the live-update jobs should poll: a game has started
     // and isn't final yet, or its start time has passed but it's still marked
     // scheduled, or it went final in the last 15 minutes (ESPN can post the winner,
     // records and last stats after that; keep the interval equal to
@@ -151,9 +151,7 @@ public interface GameRepository extends JpaRepository<Game, Integer> {
     // version; being polled gives it one. The scheduled
     // window is short so a postponed/moved game ESPN never flips to live can't
     // keep polling going all night; the daily schedule refresh picks it up.
-    @Query(value = "SELECT DISTINCT league " +
-            "FROM games " +
-            "WHERE (" +
+    String NEEDS_UPDATE = "((" +
             "  (game_state = 'LIVE' OR game_state IS NULL) " +
             "  AND iso_date <= NOW() AND iso_date >= NOW() - INTERVAL '24 hours'" +
             ") OR (" +
@@ -163,8 +161,16 @@ public interface GameRepository extends JpaRepository<Game, Integer> {
             "  game_state = 'FINAL' " +
             "  AND final_since >= NOW() - INTERVAL '15 minutes' " +
             "  AND iso_date <= NOW() AND iso_date >= NOW() - INTERVAL '24 hours'" +
-            ")", nativeQuery = true)
+            "))";
+
+    // Enum names of the leagues with such a game.
+    @Query(value = "SELECT DISTINCT league FROM games WHERE " + NEEDS_UPDATE, nativeQuery = true)
     List<String> findLeaguesNeedingUpdate();
+
+    // When a league's games of that kind started.
+    @Query(value = "SELECT DISTINCT iso_date FROM games WHERE league = :league AND " + NEEDS_UPDATE,
+            nativeQuery = true)
+    List<Instant> findStartsNeedingUpdate(@Param("league") String league);
 
     // Games that started in [after, before) but are still stored as live:
     // the live job stopped polling before ESPN marked them completed. The

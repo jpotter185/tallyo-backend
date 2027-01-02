@@ -133,7 +133,7 @@ components:
           type: string
         league:
           type: string
-          enum: [nfl, cfb, nhl, mls, mlb]
+          enum: [nfl, cfb, nhl, mls, mlb, cbb]
         homeTeam:
           $ref: '#/components/schemas/Team'
         awayTeam:
@@ -202,7 +202,7 @@ components:
           $ref: '#/components/schemas/TeamStats'
         homeWinPercentage:
           type: string
-          description: ESPN's chance of the home team winning, from 0 to 1 (football and baseball, live games only)
+          description: ESPN's chance of the home team winning, from 0 to 1 (football and baseball, live games only). For cbb it's in GameDetails.
         awayWinPercentage:
           type: string
           description: ESPN's chance of the away team winning, from 0 to 1. The two can add up to less than 1, since a game can end in a tie.
@@ -246,7 +246,7 @@ components:
           type: boolean
         statsProfile:
           type: string
-          enum: [football, hockey, soccer, baseball]
+          enum: [football, hockey, soccer, baseball, basketball]
         teamOrder:
           type: string
           enum: [away-left, home-left]
@@ -286,7 +286,7 @@ components:
           enum: [CLINCHED, ELIMINATED]
           description: >-
             Whether ESPN says the team has made the playoffs or can't anymore. Null while it's
-            undecided, and always for mls and cfb, where ESPN doesn't say.
+            undecided, and always for mls, cfb and cbb, where ESPN doesn't say.
         playoffStatusText:
           type: string
           nullable: true
@@ -442,7 +442,7 @@ components:
     PlayGroup:
       type: object
       description: >-
-        A drive in football, half an inning in baseball, or the whole period in hockey and soccer,
+        A drive in football, half an inning in baseball, or the whole period in hockey, basketball and soccer,
         which has only an id and plays. A drive that runs into the next quarter is in both periods,
         with all its plays.
       required: [id, plays]
@@ -486,7 +486,7 @@ components:
           type: string
         teamId:
           type: string
-          description: Hockey and soccer only. In football and baseball the group has the team.
+          description: Hockey, basketball and soccer only. In football and baseball the group has the team.
         text:
           type: string
         period:
@@ -556,6 +556,9 @@ components:
             type: string
     GameDetails:
       type: object
+      description: >-
+        For cbb all of this is read from ESPN when someone opens a game, so it also has the stats and
+        chances to win that the other leagues have in Game. Those three are null for the other leagues.
       required: [gameId, leaders, seasonLeaders, scoringPlays, players]
       properties:
         gameId:
@@ -582,6 +585,16 @@ components:
           description: Per-player stat tables; empty unless the league supports player stats
           items:
             $ref: '#/components/schemas/PlayerStatGroup'
+        stats:
+          $ref: '#/components/schemas/TeamStats'
+        homeWinPercentage:
+          type: string
+          nullable: true
+          description: cbb only, as in Game for the other leagues. ESPN's chance of the home team winning, live games only.
+        awayWinPercentage:
+          type: string
+          nullable: true
+          description: cbb only, as in Game for the other leagues.
     WhoamiResponse:
       type: object
       required: [subject, groups, scopes]
@@ -753,7 +766,7 @@ paths:
           required: true
           schema:
             type: string
-            enum: [nfl, cfb, nhl, mls, mlb]
+            enum: [nfl, cfb, nhl, mls, mlb, cbb]
         - in: query
           name: year
           schema:
@@ -815,7 +828,7 @@ paths:
           required: true
           schema:
             type: string
-            enum: [nfl, cfb, nhl, mls, mlb]
+            enum: [nfl, cfb, nhl, mls, mlb, cbb]
         - in: query
           name: year
           schema:
@@ -823,6 +836,7 @@ paths:
             default: 0
         - in: query
           name: shouldFetchStats
+          description: Does nothing for cbb, whose stats aren't stored.
           schema:
             type: boolean
             default: false
@@ -917,7 +931,7 @@ paths:
           required: true
           schema:
             type: string
-            enum: [nfl, cfb, nhl, mls, mlb]
+            enum: [nfl, cfb, nhl, mls, mlb, cbb]
       responses:
         '200':
           description: Standings groups for the league
@@ -956,7 +970,7 @@ paths:
           required: true
           schema:
             type: string
-            enum: [nfl, cfb, nhl, mls, mlb]
+            enum: [nfl, cfb, nhl, mls, mlb, cbb]
       responses:
         '200':
           description: Injury report for the league
@@ -984,7 +998,7 @@ paths:
           required: true
           schema:
             type: string
-            enum: [nfl, cfb, nhl, mls, mlb]
+            enum: [nfl, cfb, nhl, mls, mlb, cbb]
         - in: query
           name: userTimeZone
           schema:
@@ -1041,7 +1055,7 @@ paths:
           required: true
           schema:
             type: string
-            enum: [nfl, cfb, nhl, mls, mlb]
+            enum: [nfl, cfb, nhl, mls, mlb, cbb]
         - in: query
           name: userTimeZone
           schema:
@@ -1073,7 +1087,7 @@ paths:
           required: true
           schema:
             type: string
-            enum: [nfl, cfb, nhl, mls, mlb]
+            enum: [nfl, cfb, nhl, mls, mlb, cbb]
         - in: query
           name: userTimeZone
           schema:

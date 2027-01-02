@@ -76,8 +76,10 @@ class GameUpdateTest {
     private final GameWriter gameWriter = new GameWriter(gameRepository, teamRepository, transactionTemplate);
     private final LiveGameService liveGames = new LiveGameService(gameRepository, espnService,
             liveOddsService, playByPlayService, gameWriter, clock);
+    private final ScoreUpdateService scores =
+            new ScoreUpdateService(gameRepository, espnService, liveOddsService, gameWriter, clock);
     private final ScheduleRefreshService schedules = new ScheduleRefreshService(gameRepository, espnService,
-            seasonLeaderService, new GameRepairService(gameRepository, espnService, liveGames, gameWriter,
+            seasonLeaderService, new GameRepairService(gameRepository, espnService, liveGames, scores, gameWriter,
             transactionTemplate, clock), gameWriter, clock);
 
     @Test
@@ -436,9 +438,10 @@ class GameUpdateTest {
         scheduleJob.start();
 
         verify(espnService, org.mockito.Mockito.timeout(5000))
-                .fetchScheduleForRange(eq(League.active().get(0)), any(), any());
+                .fetchScheduleForRange(eq(League.MLB), any(), any());
         Thread.sleep(200);
-        assertThat(scheduleSaves.get()).isZero();
+        // The leagues before it didn't have to wait, since each has a lock of its own.
+        assertThat(scheduleSaves.get()).isEqualTo(League.active().indexOf(League.MLB));
 
         releaseLive.countDown();
         liveJob.join(5000);
@@ -569,6 +572,50 @@ class GameUpdateTest {
         // Nothing before Oct 9, 2026 needs the one-time repair.
         verify(gameRepository).findUnconfirmedFinals(Instant.parse("2026-10-09T00:00:00Z"),
                 NOW.minus(Duration.ofHours(6)), NOW.minus(Duration.ofMinutes(15)));
+    }
+
+    // One scoreboard covers a day of college basketball. A summary for each game would be over 100 requests.
+    @Test
+    void dailyRefreshChecksBasketballResultsWithoutReadingSummaries() {
+        Game stored = bareFinishedGame(0, "11-3");
+        Game fetched = bareFinishedGame(3, "12-3");
+        dailyRefreshSees(stored, fetched);
+        when(gameRepository.findUnconfirmedFinals(any(), any(), any()))
+                .thenReturn(List.of(new UnconfirmedFinal(1, League.CBB, KICKOFF)));
+        whenDayIsFetched(League.CBB, "2026-12-25").thenReturn(List.of(fetched));
+
+        schedules.refreshDaily();
+
+        assertThat(savedGames()).containsExactly(fetched);
+        assertThat(fetched.getFinalConfirmed()).isTrue();
+        verify(espnService, never()).attachStatsToGame(any(), any());
+    }
+
+    @Test
+    void stuckBasketballGameIsFinishedWithoutReadingItsSummary() {
+        Game stuck = Game.builder().id(1).league(League.CBB).gameState(GameState.LIVE).isoDate(KICKOFF).build();
+        Game fetched = bareFinishedGame(3, "12-3");
+        dailyRefreshSees(stuck, fetched);
+        when(gameRepository.findUnconfirmedFinals(any(), any(), any())).thenReturn(List.of());
+        when(gameRepository.findUnfinishedStartedGames(any(), any())).thenReturn(List.of(stuck));
+        whenDayIsFetched(League.CBB, "2026-12-25").thenReturn(List.of(fetched));
+
+        schedules.refreshDaily();
+
+        assertThat(savedGames()).containsExactly(fetched);
+        verify(espnService, never()).attachStatsToGame(any(), any());
+    }
+
+    @Test
+    void seasonLeadersOfBasketballTeamsAreNotReadAhead() {
+        List<Game> games = List.of(game(1, "STATUS_SCHEDULED", false));
+        when(espnService.fetchScheduleForRange(any(League.class), any(), any()))
+                .thenReturn(new EspnService.RangeFetchResult(games, List.of()));
+
+        schedules.refreshDaily();
+
+        verify(seasonLeaderService).refresh(eq(League.NHL), any(), any());
+        verify(seasonLeaderService, never()).refresh(eq(League.CBB), any(), any());
     }
 
     @Test

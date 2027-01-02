@@ -55,16 +55,19 @@ public class GameRepairService {
     private final GameRepository gameRepository;
     private final EspnService espnService;
     private final LiveGameService liveGameService;
+    private final ScoreUpdateService scoreUpdateService;
     private final GameWriter gameWriter;
     private final TransactionTemplate transactionTemplate;
     private final Clock clock;
 
     public GameRepairService(GameRepository gameRepository, EspnService espnService,
-                             LiveGameService liveGameService, GameWriter gameWriter,
+                             LiveGameService liveGameService, ScoreUpdateService scoreUpdateService,
+                             GameWriter gameWriter,
                              TransactionTemplate transactionTemplate, Clock clock) {
         this.gameRepository = gameRepository;
         this.espnService = espnService;
         this.liveGameService = liveGameService;
+        this.scoreUpdateService = scoreUpdateService;
         this.gameWriter = gameWriter;
         this.transactionTemplate = transactionTemplate;
         this.clock = clock;
@@ -116,7 +119,9 @@ public class GameRepairService {
                     List<Game> refetched = espnService.fetchGames(league, day, day).stream()
                             .filter(game -> dayEntry.getValue().contains(game.getId()))
                             .toList();
-                    gameWriter.withLock(() -> liveGameService.updateLiveGames(league, refetched));
+                    gameWriter.withLock(league, () -> league.loadsDetailsOnDemand()
+                            ? scoreUpdateService.saveScores(refetched)
+                            : liveGameService.updateLiveGames(league, refetched));
                     repaired += (int) refetched.stream().filter(Game::isFinal).count();
                 } catch (Exception e) {
                     logger.error("Could not re-fetch unfinished {} games for {}: {}",
@@ -248,8 +253,9 @@ public class GameRepairService {
                             .filter(game -> dayEntry.getValue().contains(game.getId()))
                             .filter(Game::isFinal)
                             .toList();
-                    List<Game> complete = new ArrayList<>();
-                    for (Game game : refetched) {
+                    // With details on demand there's nothing more to read than the scoreboard.
+                    List<Game> complete = new ArrayList<>(league.loadsDetailsOnDemand() ? refetched : List.of());
+                    for (Game game : league.loadsDetailsOnDemand() ? List.<Game>of() : refetched) {
                         if (failuresInARow >= FINAL_CONFIRM_MAX_FAILURES) {
                             break;
                         }
@@ -263,7 +269,7 @@ public class GameRepairService {
                         }
                     }
                     if (!complete.isEmpty()) {
-                        confirmed += gameWriter.withLock(() -> saveConfirmedGames(complete, corrected));
+                        confirmed += gameWriter.withLock(league, () -> saveConfirmedGames(complete, corrected));
                     }
                 } catch (Exception e) {
                     failuresInARow++;

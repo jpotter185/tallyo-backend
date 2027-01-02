@@ -1,0 +1,1474 @@
+{
+ "plays": [
+  {
+   "id": "401917387123716867",
+   "type": {
+    "text": "Substitution"
+   },
+   "text": "Tom Beattie subbing out for UC San Diego",
+   "awayScore": 87,
+   "homeScore": 87,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "5:00"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "28"
+   }
+  },
+  {
+   "id": "401917387123716868",
+   "type": {
+    "text": "Substitution"
+   },
+   "text": "Jordan Johnson subbing in for UC San Diego",
+   "awayScore": 87,
+   "homeScore": 87,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "5:00"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "28"
+   }
+  },
+  {
+   "id": "401917387123716930",
+   "type": {
+    "text": "JumpShot"
+   },
+   "text": "Kayde Dotson misses 24-foot three point jumper",
+   "awayScore": 87,
+   "homeScore": 87,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "4:40"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "28"
+   }
+  },
+  {
+   "id": "401917387123716931",
+   "type": {
+    "text": "Defensive Rebound"
+   },
+   "text": "Joshua Ward Defensive Rebound.",
+   "awayScore": 87,
+   "homeScore": 87,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "4:36"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "2239"
+   }
+  },
+  {
+   "id": "401917387123716971",
+   "type": {
+    "text": "LayUpShot"
+   },
+   "text": "Joshua Ward misses layup",
+   "awayScore": 87,
+   "homeScore": 87,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "4:14"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "2239"
+   }
+  },
+  {
+   "id": "401917387123716972",
+   "type": {
+    "text": "Defensive Rebound"
+   },
+   "text": "Leo Beath Defensive Rebound.",
+   "awayScore": 87,
+   "homeScore": 87,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "4:12"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "28"
+   }
+  },
+  {
+   "id": "401917387123716979",
+   "type": {
+    "text": "LayUpShot"
+   },
+   "text": "Kayde Dotson makes layup (Alex Chaikin assists)",
+   "awayScore": 89,
+   "homeScore": 87,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "4:07"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "28"
+   }
+  },
+  {
+   "id": "401917387123717015",
+   "type": {
+    "text": "LayUpShot"
+   },
+   "text": "Joshua Ward makes layup (Kendrick De Luna assists)",
+   "awayScore": 89,
+   "homeScore": 89,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "3:43"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "2239"
+   }
+  },
+  {
+   "id": "401917387123717069",
+   "type": {
+    "text": "JumpShot"
+   },
+   "text": "Alex Chaikin makes 22-foot three point jumper (Jordan Johnson assists)",
+   "awayScore": 92,
+   "homeScore": 89,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "3:29"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "28"
+   }
+  },
+  {
+   "id": "401917387123717087",
+   "type": {
+    "text": "JumpShot"
+   },
+   "text": "Bailey Nunn misses 8-foot step back jumpshot",
+   "awayScore": 92,
+   "homeScore": 89,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "3:07"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "2239"
+   }
+  },
+  {
+   "id": "401917387123717088",
+   "type": {
+    "text": "Defensive Rebound"
+   },
+   "text": "Jaden Vance Defensive Rebound.",
+   "awayScore": 92,
+   "homeScore": 89,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "3:03"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "28"
+   }
+  },
+  {
+   "id": "401917387123717100",
+   "type": {
+    "text": "JumpShot"
+   },
+   "text": "Jaden Vance misses 23-foot three point jumper",
+   "awayScore": 92,
+   "homeScore": 89,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "2:50"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "28"
+   }
+  },
+  {
+   "id": "401917387123717101",
+   "type": {
+    "text": "Defensive Rebound"
+   },
+   "text": "Cal State Fullerton Defensive Rebound.",
+   "awayScore": 92,
+   "homeScore": 89,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "2:48"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "2239"
+   }
+  },
+  {
+   "id": "401917387123717112",
+   "type": {
+    "text": "Substitution"
+   },
+   "text": "Anthony Ponga subbing out for Cal State Fullerton",
+   "awayScore": 92,
+   "homeScore": 89,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "2:48"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "2239"
+   }
+  },
+  {
+   "id": "401917387123717113",
+   "type": {
+    "text": "Substitution"
+   },
+   "text": "Tiernan Stynes subbing in for Cal State Fullerton",
+   "awayScore": 92,
+   "homeScore": 89,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "2:48"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "2239"
+   }
+  },
+  {
+   "id": "401917387123717130",
+   "type": {
+    "text": "JumpShot"
+   },
+   "text": "Tiernan Stynes misses 24-foot three point jumper",
+   "awayScore": 92,
+   "homeScore": 89,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "2:25"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "2239"
+   }
+  },
+  {
+   "id": "401917387123717142",
+   "type": {
+    "text": "Dead Ball Rebound"
+   },
+   "text": "UC San Diego Deadball Team Rebound.",
+   "awayScore": 92,
+   "homeScore": 89,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "2:22"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "28"
+   }
+  },
+  {
+   "id": "401917387123717151",
+   "type": {
+    "text": "PersonalFoul"
+   },
+   "text": "Foul on Kendrick De Luna.",
+   "awayScore": 92,
+   "homeScore": 89,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "2:22"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "2239"
+   }
+  },
+  {
+   "id": "401917387123717178",
+   "type": {
+    "text": "MadeFreeThrow"
+   },
+   "text": "Jordan Johnson makes free throw 1 of 2",
+   "awayScore": 93,
+   "homeScore": 89,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "2:22"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "28"
+   }
+  },
+  {
+   "id": "401917387123717213",
+   "type": {
+    "text": "MadeFreeThrow"
+   },
+   "text": "Jordan Johnson makes free throw 2 of 2",
+   "awayScore": 94,
+   "homeScore": 89,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "2:22"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "28"
+   }
+  },
+  {
+   "id": "401917387123717214",
+   "type": {
+    "text": "Substitution"
+   },
+   "text": "Jordan Johnson subbing out for UC San Diego",
+   "awayScore": 94,
+   "homeScore": 89,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "2:22"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "28"
+   }
+  },
+  {
+   "id": "401917387123717215",
+   "type": {
+    "text": "Substitution"
+   },
+   "text": "Tom Beattie subbing in for UC San Diego",
+   "awayScore": 94,
+   "homeScore": 89,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "2:22"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "28"
+   }
+  },
+  {
+   "id": "401917387123717242",
+   "type": {
+    "text": "PersonalFoul"
+   },
+   "text": "Foul on Tom Beattie.",
+   "awayScore": 94,
+   "homeScore": 89,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "2:08"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "28"
+   }
+  },
+  {
+   "id": "401917387123717269",
+   "type": {
+    "text": "MadeFreeThrow"
+   },
+   "text": "Kendrick De Luna misses free throw 1 of 2",
+   "awayScore": 94,
+   "homeScore": 89,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "2:08"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "2239"
+   }
+  },
+  {
+   "id": "401917387123717270",
+   "type": {
+    "text": "Dead Ball Rebound"
+   },
+   "text": "Cal State Fullerton Deadball Team Rebound.",
+   "awayScore": 94,
+   "homeScore": 89,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "2:08"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "2239"
+   }
+  },
+  {
+   "id": "401917387123717287",
+   "type": {
+    "text": "Substitution"
+   },
+   "text": "Tom Beattie subbing out for UC San Diego",
+   "awayScore": 94,
+   "homeScore": 89,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "2:08"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "28"
+   }
+  },
+  {
+   "id": "401917387123717288",
+   "type": {
+    "text": "Substitution"
+   },
+   "text": "Jordan Johnson subbing in for UC San Diego",
+   "awayScore": 94,
+   "homeScore": 89,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "2:08"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "28"
+   }
+  },
+  {
+   "id": "401917387123717317",
+   "type": {
+    "text": "MadeFreeThrow"
+   },
+   "text": "Kendrick De Luna misses free throw 2 of 2",
+   "awayScore": 94,
+   "homeScore": 89,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "2:07"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "2239"
+   }
+  },
+  {
+   "id": "401917387123717318",
+   "type": {
+    "text": "Defensive Rebound"
+   },
+   "text": "Kayde Dotson Defensive Rebound.",
+   "awayScore": 94,
+   "homeScore": 89,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "2:06"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "28"
+   }
+  },
+  {
+   "id": "401917387123717337",
+   "type": {
+    "text": "JumpShot"
+   },
+   "text": "Kayde Dotson makes 25-foot three point jumper (Alex Chaikin assists)",
+   "awayScore": 97,
+   "homeScore": 89,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "1:47"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "28"
+   }
+  },
+  {
+   "id": "401917387123717368",
+   "type": {
+    "text": "JumpShot"
+   },
+   "text": "Tiernan Stynes misses 22-foot three point jumper",
+   "awayScore": 97,
+   "homeScore": 89,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "1:34"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "2239"
+   }
+  },
+  {
+   "id": "401917387123717381",
+   "type": {
+    "text": "Defensive Rebound"
+   },
+   "text": "Jaden Vance Defensive Rebound.",
+   "awayScore": 97,
+   "homeScore": 89,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "1:31"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "28"
+   }
+  },
+  {
+   "id": "401917387123717409",
+   "type": {
+    "text": "PersonalFoul"
+   },
+   "text": "Foul on Kendrick De Luna.",
+   "awayScore": 97,
+   "homeScore": 89,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "1:27"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "2239"
+   }
+  },
+  {
+   "id": "401917387123717421",
+   "type": {
+    "text": "MadeFreeThrow"
+   },
+   "text": "Alex Chaikin makes free throw 1 of 2",
+   "awayScore": 98,
+   "homeScore": 89,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "1:27"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "28"
+   }
+  },
+  {
+   "id": "401917387123717438",
+   "type": {
+    "text": "Substitution"
+   },
+   "text": "Tiernan Stynes subbing out for Cal State Fullerton",
+   "awayScore": 98,
+   "homeScore": 89,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "1:27"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "2239"
+   }
+  },
+  {
+   "id": "401917387123717439",
+   "type": {
+    "text": "Substitution"
+   },
+   "text": "Anthony Ponga subbing in for Cal State Fullerton",
+   "awayScore": 98,
+   "homeScore": 89,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "1:27"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "2239"
+   }
+  },
+  {
+   "id": "401917387123717464",
+   "type": {
+    "text": "MadeFreeThrow"
+   },
+   "text": "Alex Chaikin makes free throw 2 of 2",
+   "awayScore": 99,
+   "homeScore": 89,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "1:27"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "28"
+   }
+  },
+  {
+   "id": "401917387123717470",
+   "type": {
+    "text": "JumpShot"
+   },
+   "text": "Joshua Ward misses 24-foot three point jumper",
+   "awayScore": 99,
+   "homeScore": 89,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "1:22"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "2239"
+   }
+  },
+  {
+   "id": "401917387123717471",
+   "type": {
+    "text": "Offensive Rebound"
+   },
+   "text": "Christian Williams Offensive Rebound.",
+   "awayScore": 99,
+   "homeScore": 89,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "1:19"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "2239"
+   }
+  },
+  {
+   "id": "401917387123717484",
+   "type": {
+    "text": "JumpShot"
+   },
+   "text": "Bailey Nunn makes 22-foot three point jumper (Joshua Ward assists)",
+   "awayScore": 99,
+   "homeScore": 92,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "1:13"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "2239"
+   }
+  },
+  {
+   "id": "401917387123717553",
+   "type": {
+    "text": "ShortTimeOut"
+   },
+   "text": "Cal State Fullerton Timeout",
+   "awayScore": 99,
+   "homeScore": 92,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "1:11"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "2239"
+   }
+  },
+  {
+   "id": "401917387123717646",
+   "type": {
+    "text": "ShortTimeOut"
+   },
+   "text": "UC San Diego Timeout",
+   "awayScore": 99,
+   "homeScore": 92,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "1:05"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "28"
+   }
+  },
+  {
+   "id": "401917387123717740",
+   "type": {
+    "text": "Substitution"
+   },
+   "text": "Jaden Vance subbing out for UC San Diego",
+   "awayScore": 99,
+   "homeScore": 92,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "1:05"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "28"
+   }
+  },
+  {
+   "id": "401917387123717741",
+   "type": {
+    "text": "Substitution"
+   },
+   "text": "Nate Calmese subbing in for UC San Diego",
+   "awayScore": 99,
+   "homeScore": 92,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "1:05"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "28"
+   }
+  },
+  {
+   "id": "401917387123717798",
+   "type": {
+    "text": "PersonalFoul"
+   },
+   "text": "Foul on Joshua Ward.",
+   "awayScore": 99,
+   "homeScore": 92,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "1:05"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "2239"
+   }
+  },
+  {
+   "id": "401917387123717831",
+   "type": {
+    "text": "Substitution"
+   },
+   "text": "Joshua Ward subbing out for Cal State Fullerton",
+   "awayScore": 99,
+   "homeScore": 92,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "1:05"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "2239"
+   }
+  },
+  {
+   "id": "401917387123717832",
+   "type": {
+    "text": "Substitution"
+   },
+   "text": "Tiernan Stynes subbing in for Cal State Fullerton",
+   "awayScore": 99,
+   "homeScore": 92,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "1:05"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "2239"
+   }
+  },
+  {
+   "id": "401917387123717841",
+   "type": {
+    "text": "MadeFreeThrow"
+   },
+   "text": "Kayde Dotson misses free throw 1 of 2",
+   "awayScore": 99,
+   "homeScore": 92,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "1:05"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "28"
+   }
+  },
+  {
+   "id": "401917387123717842",
+   "type": {
+    "text": "Dead Ball Rebound"
+   },
+   "text": "UC San Diego Deadball Team Rebound.",
+   "awayScore": 99,
+   "homeScore": 92,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "1:05"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "28"
+   }
+  },
+  {
+   "id": "401917387123717843",
+   "type": {
+    "text": "Substitution"
+   },
+   "text": "Nate Calmese subbing out for UC San Diego",
+   "awayScore": 99,
+   "homeScore": 92,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "1:05"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "28"
+   }
+  },
+  {
+   "id": "401917387123717844",
+   "type": {
+    "text": "Substitution"
+   },
+   "text": "Jaden Vance subbing in for UC San Diego",
+   "awayScore": 99,
+   "homeScore": 92,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "1:05"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "28"
+   }
+  },
+  {
+   "id": "401917387123717870",
+   "type": {
+    "text": "MadeFreeThrow"
+   },
+   "text": "Kayde Dotson misses free throw 2 of 2",
+   "awayScore": 99,
+   "homeScore": 92,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "1:04"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "28"
+   }
+  },
+  {
+   "id": "401917387123717871",
+   "type": {
+    "text": "Defensive Rebound"
+   },
+   "text": "Kendrick De Luna Defensive Rebound.",
+   "awayScore": 99,
+   "homeScore": 92,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "1:04"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "2239"
+   }
+  },
+  {
+   "id": "401917387123717873",
+   "type": {
+    "text": "DunkShot"
+   },
+   "text": "Christian Williams misses dunk",
+   "awayScore": 99,
+   "homeScore": 92,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "0:55"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "2239"
+   }
+  },
+  {
+   "id": "401917387123717874",
+   "type": {
+    "text": "Defensive Rebound"
+   },
+   "text": "Alex Chaikin Defensive Rebound.",
+   "awayScore": 99,
+   "homeScore": 92,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "0:52"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "28"
+   }
+  },
+  {
+   "id": "401917387123717877",
+   "type": {
+    "text": "Lost Ball Turnover"
+   },
+   "text": "Jordan Johnson traveling turnover",
+   "awayScore": 99,
+   "homeScore": 92,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "0:48"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "28"
+   }
+  },
+  {
+   "id": "401917387123717880",
+   "type": {
+    "text": "JumpShot"
+   },
+   "text": "Bailey Nunn misses 28-foot three point jumper",
+   "awayScore": 99,
+   "homeScore": 92,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "0:43"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "2239"
+   }
+  },
+  {
+   "id": "401917387123717881",
+   "type": {
+    "text": "Defensive Rebound"
+   },
+   "text": "Leo Beath Defensive Rebound.",
+   "awayScore": 99,
+   "homeScore": 92,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "0:40"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "28"
+   }
+  },
+  {
+   "id": "401917387123717887",
+   "type": {
+    "text": "PersonalFoul"
+   },
+   "text": "Foul on Tiernan Stynes.",
+   "awayScore": 99,
+   "homeScore": 92,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "0:35"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "2239"
+   }
+  },
+  {
+   "id": "401917387123717956",
+   "type": {
+    "text": "MadeFreeThrow"
+   },
+   "text": "Alex Chaikin misses free throw 1 of 2",
+   "awayScore": 99,
+   "homeScore": 92,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "0:35"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "28"
+   }
+  },
+  {
+   "id": "401917387123717957",
+   "type": {
+    "text": "Dead Ball Rebound"
+   },
+   "text": "UC San Diego Deadball Team Rebound.",
+   "awayScore": 99,
+   "homeScore": 92,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "0:35"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "28"
+   }
+  },
+  {
+   "id": "401917387123717961",
+   "type": {
+    "text": "MadeFreeThrow"
+   },
+   "text": "Alex Chaikin makes free throw 2 of 2",
+   "awayScore": 100,
+   "homeScore": 92,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "0:35"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "28"
+   }
+  },
+  {
+   "id": "401917387123717963",
+   "type": {
+    "text": "JumpShot"
+   },
+   "text": "Bailey Nunn misses 24-foot three point jumper",
+   "awayScore": 100,
+   "homeScore": 92,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "0:29"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "2239"
+   }
+  },
+  {
+   "id": "401917387123718009",
+   "type": {
+    "text": "PersonalFoul"
+   },
+   "text": "Foul on Tiernan Stynes.",
+   "awayScore": 100,
+   "homeScore": 92,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "0:28"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "2239"
+   }
+  },
+  {
+   "id": "401917387123718026",
+   "type": {
+    "text": "MadeFreeThrow"
+   },
+   "text": "Leo Beath makes free throw 1 of 2",
+   "awayScore": 101,
+   "homeScore": 92,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "0:28"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "28"
+   }
+  },
+  {
+   "id": "401917387123717964",
+   "type": {
+    "text": "Defensive Rebound"
+   },
+   "text": "Leo Beath Defensive Rebound.",
+   "awayScore": 101,
+   "homeScore": 92,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "0:27"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "28"
+   }
+  },
+  {
+   "id": "401917387123718053",
+   "type": {
+    "text": "MadeFreeThrow"
+   },
+   "text": "Leo Beath misses free throw 2 of 2",
+   "awayScore": 101,
+   "homeScore": 92,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "0:27"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "28"
+   }
+  },
+  {
+   "id": "401917387123718054",
+   "type": {
+    "text": "Defensive Rebound"
+   },
+   "text": "Kendrick De Luna Defensive Rebound.",
+   "awayScore": 101,
+   "homeScore": 92,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "0:26"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "2239"
+   }
+  },
+  {
+   "id": "401917387123718059",
+   "type": {
+    "text": "JumpShot"
+   },
+   "text": "Anthony Ponga misses 24-foot three point jumper",
+   "awayScore": 101,
+   "homeScore": 92,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "0:14"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "2239"
+   }
+  },
+  {
+   "id": "401917387123718060",
+   "type": {
+    "text": "Defensive Rebound"
+   },
+   "text": "Jaden Vance Defensive Rebound.",
+   "awayScore": 101,
+   "homeScore": 92,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "0:09"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "28"
+   }
+  },
+  {
+   "id": "401917387123718110",
+   "type": {
+    "text": "End Period"
+   },
+   "text": "End of 1st OT",
+   "awayScore": 101,
+   "homeScore": 92,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "0:00"
+   },
+   "scoringPlay": false
+  },
+  {
+   "id": "401917387123718122",
+   "type": {
+    "text": "End Game"
+   },
+   "text": "End of Game",
+   "awayScore": 101,
+   "homeScore": 92,
+   "period": {
+    "number": 3,
+    "displayValue": "OT"
+   },
+   "clock": {
+    "displayValue": "0:00"
+   },
+   "scoringPlay": false
+  }
+ ],
+ "header": {
+  "id": "401917387",
+  "competitions": [
+   {
+    "competitors": [
+     {
+      "homeAway": "home",
+      "team": {
+       "id": "2239",
+       "abbreviation": "CSUF",
+       "displayName": "Cal State Fullerton Titans"
+      }
+     },
+     {
+      "homeAway": "away",
+      "team": {
+       "id": "28",
+       "abbreviation": "UCSD",
+       "displayName": "UC San Diego Tritons"
+      }
+     }
+    ],
+    "status": {
+     "type": {
+      "id": "3",
+      "name": "STATUS_FINAL",
+      "state": "post",
+      "completed": true,
+      "description": "Final",
+      "detail": "Final/OT",
+      "shortDetail": "Final/OT"
+     }
+    }
+   }
+  ]
+ }
+}

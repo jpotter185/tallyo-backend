@@ -26,8 +26,6 @@ import java.util.Map;
 public class LiveOddsService {
 
     private static final Logger logger = LoggerFactory.getLogger(LiveOddsService.class);
-    // All of college football's Division I. Without it, ESPN lists only the games of ranked teams.
-    private static final String DIVISION_I = "&groups=90";
 
     private final RestTemplate restTemplate;
     private final EspnApiProperties espnApiProperties;
@@ -66,7 +64,8 @@ public class LiveOddsService {
         return String.format("%s?sport=%s&league=%s&limit=%d&dates=%s-%s%s", espnApiProperties.getScoreStripUrl(),
                 league.getSport().getValue(), league.getValue(), espnApiProperties.getScoreboard().getLimit(),
                 start.format(DateTimeFormatter.BASIC_ISO_DATE), end.format(DateTimeFormatter.BASIC_ISO_DATE),
-                league.hasRankings() ? DIVISION_I : "");
+                // Without it, ESPN lists only the games of ranked teams.
+                league.getDivisionOneGroup().isPresent() ? "&groups=" + league.getDivisionOneGroup().getAsInt() : "");
     }
 
     private static void setOdds(Game game, LiveOdds odds) {

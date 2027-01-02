@@ -27,7 +27,7 @@ import static com.tallyo.tallyo_backend.mapper.EspnJson.textOrNull;
 
 /**
  * Turns an ESPN summary into a game's plays by period, in the order they happened. Football has
- * drives. Hockey has one list of plays, and so does baseball, with every pitch in it. Soccer has
+ * drives. Hockey and basketball have one list of plays, and so does baseball, with every pitch in it. Soccer has
  * a commentary.
  */
 @Component
@@ -38,6 +38,7 @@ public class EspnPlayByPlayMapper {
     // time after the play, so together they'd read as a mistake.
     private static final Pattern SNAP_TIME = Pattern.compile("^\\((\\d{1,2}:\\d{2})\\) ");
     private static final String SHOOTOUT = "SO";
+    private static final String SUBSTITUTION = "Substitution";
 
     /** Without periods when ESPN lists no plays for the game. */
     public PlayByPlayResponse toPlayByPlay(EspnBoxscoreResponse summary, League league, int gameId) {
@@ -46,6 +47,7 @@ public class EspnPlayByPlayMapper {
             case FOOTBALL -> addDrives(summary, periods);
             case BASEBALL -> addHalfInnings(summary, periods);
             case HOCKEY -> addHockeyPlays(summary, periods);
+            case BASKETBALL -> addBasketballPlays(summary, periods);
             case SOCCER -> addCommentary(summary, periods);
         }
         return PlayByPlayResponse.builder()
@@ -215,6 +217,19 @@ public class EspnPlayByPlayMapper {
         }
     }
 
+    private static void addBasketballPlays(EspnBoxscoreResponse summary, Periods periods) {
+        for (JsonNode play : list(summary.getPlays())) {
+            Integer period = intOrNull(play.path("period").path("number"));
+            // About one in five plays is a substitution, which would bury the others.
+            if (period == null || textOrNull(play.path("text")) == null
+                    || SUBSTITUTION.equals(textOrNull(play.path("type").path("text")))) {
+                continue;
+            }
+            List<PlayResponse> plays = periods.wholePeriod(period);
+            plays.add(basePlay(play, plays.size()).teamId(textOrNull(play.path("team").path("id"))).build());
+        }
+    }
+
     private static void addCommentary(EspnBoxscoreResponse summary, Periods periods) {
         Map<String, String> teamIdsByName = new HashMap<>();
         teamsBySide(summary).values().forEach(team ->
@@ -323,6 +338,8 @@ public class EspnPlayByPlayMapper {
                 case BASEBALL -> String.valueOf(period);
                 case FOOTBALL -> withOvertime(period, 4);
                 case HOCKEY -> withOvertime(period, 3);
+                // College basketball's halves.
+                case BASKETBALL -> withOvertime(period, 2);
                 case SOCCER -> period <= 2 ? ordinal(period) : period <= 4 ? "ET " + (period - 2) : "Pens";
             };
         }

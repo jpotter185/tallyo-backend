@@ -45,7 +45,7 @@ public class GameDetailsMapper {
                 ? List.of()
                 : game.getLeaders().values().stream()
                 .sorted(Comparator.comparing((GameLeader leader) -> leader.getKey().getStatName(),
-                                StatDisplayOrder.LEADER_ORDER)
+                                StatDisplayOrder.leaderOrder(game.getLeague()))
                         .thenComparing(leader -> leader.getKey().getTeamId(),
                                 Comparator.nullsLast(Comparator.naturalOrder())))
                 .map(leader -> StatLeaderResponse.builder()
@@ -77,12 +77,17 @@ public class GameDetailsMapper {
                         .build())
                 .toList();
 
+        // In the other leagues the game itself has these.
+        boolean onDemand = game.getLeague() != null && game.getLeague().loadsDetailsOnDemand();
         return GameDetailsResponse.builder()
                 .gameId(String.valueOf(game.getId()))
                 .leaders(leaders)
                 .seasonLeaders(seasonLeaders)
                 .scoringPlays(scoringPlays)
                 .players(toPlayerStatGroups(game, awaitingPlay))
+                .stats(onDemand && !awaitingPlay ? GameResponseMapper.toStatResponse(game) : null)
+                .homeWinPercentage(onDemand ? game.getHomeWinPercentage() : null)
+                .awayWinPercentage(onDemand ? game.getAwayWinPercentage() : null)
                 .build();
     }
 

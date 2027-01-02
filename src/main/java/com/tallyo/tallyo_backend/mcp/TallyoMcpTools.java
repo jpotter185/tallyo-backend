@@ -23,8 +23,9 @@ import java.util.List;
 
 /**
  * Read-only MCP tools over tallyo's stored ESPN data, served at /mcp (see SecurityConfig for
- * auth). Tools call the same services as the REST controllers; nothing here writes data or
- * triggers an ESPN fetch (the admin backfill is deliberately not exposed).
+ * auth). Tools call the same services as the REST controllers; nothing here writes data (the
+ * admin backfill is deliberately not exposed). Like the controllers, they read standings and the
+ * details of a college basketball game from ESPN unless someone just did.
  */
 @Component
 public class TallyoMcpTools {
@@ -34,7 +35,7 @@ public class TallyoMcpTools {
     static final int MAX_LIMIT = 300;
 
     private static final String LEAGUE_DESCRIPTION =
-            "League code: nfl, cfb (college football), nhl, mls, or mlb";
+            "League code: nfl, cfb (college football), nhl, mls, mlb, or cbb (men's college basketball)";
     private static final String TIME_ZONE_DESCRIPTION =
             "IANA time zone for day boundaries and 'today', e.g. America/Chicago (default America/New_York)";
 
@@ -62,7 +63,7 @@ public class TallyoMcpTools {
     @McpTool(name = "get_context",
             description = "The league's current point in its season: year, seasonType (1 preseason, "
                     + "2 regular season, 3 postseason), week (season leagues: nfl, cfb) or date (daily "
-                    + "leagues: nhl, mls, mlb). Use it to fill in find_games filters for 'this week'.",
+                    + "leagues: nhl, mls, mlb, cbb). Use it to fill in find_games filters for 'this week'.",
             annotations = @McpAnnotations(readOnlyHint = true, idempotentHint = true, openWorldHint = false))
     public CurrentContext getContext(
             @McpToolParam(description = LEAGUE_DESCRIPTION) String league,
@@ -71,7 +72,7 @@ public class TallyoMcpTools {
     }
 
     @McpTool(name = "get_current_games",
-            description = "This week's games (nfl, cfb) or today's games (nhl, mls, mlb) with scores, "
+            description = "This week's games (nfl, cfb) or today's games (nhl, mls, mlb, cbb) with scores, "
                     + "status, records and spreads (the line from before the game, also while it is played).",
             annotations = @McpAnnotations(readOnlyHint = true, idempotentHint = true, openWorldHint = false))
     public GameSearchResult getCurrentGames(
@@ -90,7 +91,7 @@ public class TallyoMcpTools {
 
     @McpTool(name = "find_games",
             description = "Search stored games. Filters combine; leave any out to not filter on it. "
-                    + "Season leagues (nfl, cfb) use year + seasonType + week; daily leagues (nhl, mls, mlb) "
+                    + "Season leagues (nfl, cfb) use year + seasonType + week; daily leagues (nhl, mls, mlb, cbb) "
                     + "use date. Games come in kickoff order, oldest first. 'team' matches an abbreviation "
                     + "(BUF) or part of a name (Bills). Results are capped at 'limit'; 'truncated' says when "
                     + "more matched, so narrow by year, week or date (e.g. a team's season fits easily).",
@@ -132,8 +133,8 @@ public class TallyoMcpTools {
 
     @McpTool(name = "get_standings",
             description = "Current standings by division/conference group. playoffStatus says who has "
-                    + "clinched a playoff spot or been eliminated; null means undecided, or always for mls "
-                    + "and cfb, where ESPN doesn't say.",
+                    + "clinched a playoff spot or been eliminated; null means undecided, or always for mls, "
+                    + "cfb and cbb, where ESPN doesn't say.",
             annotations = @McpAnnotations(readOnlyHint = true, idempotentHint = true, openWorldHint = false))
     public List<StandingsGroupResponse> getStandings(@McpToolParam(description = LEAGUE_DESCRIPTION) String league) {
         return standingsService.getStandings(league(league));
@@ -165,7 +166,7 @@ public class TallyoMcpTools {
     }
 
     @McpTool(name = "get_game_dates",
-            description = "Days with games for a daily league (nhl, mls, mlb), YYYY-MM-DD, to pick a date for find_games.",
+            description = "Days with games for a daily league (nhl, mls, mlb, cbb), YYYY-MM-DD, to pick a date for find_games.",
             annotations = @McpAnnotations(readOnlyHint = true, idempotentHint = true, openWorldHint = false))
     public List<String> getGameDates(
             @McpToolParam(description = LEAGUE_DESCRIPTION) String league,
@@ -177,10 +178,10 @@ public class TallyoMcpTools {
 
     static League league(String code) {
         if (code == null || code.isBlank()) {
-            throw new InvalidRequestException("league is required: nfl, cfb, nhl, mls, or mlb");
+            throw new InvalidRequestException("league is required: nfl, cfb, nhl, mls, mlb, or cbb");
         }
         return League.fromId(code).orElseThrow(() ->
-                new InvalidRequestException("Unknown league '" + code + "': use nfl, cfb, nhl, mls, or mlb"));
+                new InvalidRequestException("Unknown league '" + code + "': use nfl, cfb, nhl, mls, mlb, or cbb"));
     }
 
     private static String timeZone(String tz) {

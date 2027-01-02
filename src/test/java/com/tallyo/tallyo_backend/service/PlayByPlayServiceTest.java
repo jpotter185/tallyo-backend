@@ -37,9 +37,10 @@ class PlayByPlayServiceTest {
 
     private final GameRepository gameRepository = mock(GameRepository.class);
     private final EspnService espnService = mock(EspnService.class);
+    private final OpenedGameService openedGameService = mock(OpenedGameService.class);
     private final Clock clock = mock(Clock.class);
     private final PlayByPlayService service =
-            new PlayByPlayService(gameRepository, espnService, new EspnPlayByPlayMapper(), clock);
+            new PlayByPlayService(gameRepository, espnService, new EspnPlayByPlayMapper(), openedGameService, clock);
     private Instant now = Instant.parse("2027-01-01T02:00:00Z");
 
     @BeforeEach
@@ -189,6 +190,16 @@ class PlayByPlayServiceTest {
 
         assertThat(service.getPlays(1).getPeriods()).isEmpty();
         verify(espnService, never()).fetchSummaryForGame(anyInt(), any());
+    }
+
+    @Test
+    void playsOfALeagueWithDetailsOnDemandComeWithThem() {
+        Game game = Game.builder().id(1).league(League.CBB).gameState(GameState.LIVE).build();
+        when(gameRepository.findById(1)).thenReturn(Optional.of(game));
+        when(openedGameService.getPlays(game)).thenReturn(new PlayByPlayResponse("1", List.of()));
+
+        assertThat(service.getPlays(1).getPeriods()).isEmpty();
+        verifyNoInteractions(espnService);
     }
 
     @Test

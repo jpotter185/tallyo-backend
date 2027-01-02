@@ -112,6 +112,22 @@ class EspnResponsesTest {
     }
 
     @Test
+    void collegeBasketballGames() {
+        Map<Integer, Game> games = games("cbb", League.CBB);
+
+        assertThat(games.get(401920583)).satisfies(game -> {
+            assertThat(game.getGameState()).isEqualTo(GameState.FINAL);
+            assertThat(game.getWinner()).isEqualTo(41);
+            assertThat(game.getAwayRank()).isEqualTo(21);
+            assertThat(game.getHomeRank()).isEqualTo(EspnGameMapper.UNRANKED);
+            // The season is named for the year it ends, unlike football's.
+            assertThat(game.getYear()).isEqualTo(2027);
+            assertThat(game.getWeek()).isZero();
+        });
+        assertThat(games.get(401917387).getShortPeriod()).isEqualTo("Final/OT");
+    }
+
+    @Test
     void hockeyGameBetweenPeriodsIsLive() {
         Game game = games("nhl-live", League.NHL).get(401892994);
 
@@ -235,6 +251,20 @@ class EspnResponsesTest {
         assertThat(players).extracting(row -> row.getKey().getCategory()).containsOnly("batting", "pitching");
         assertThat(players.get(0).getStarter()).isTrue();
         assertThat(players.get(0).getBatOrder()).isEqualTo(1);
+    }
+
+    @Test
+    void basketballSummary() {
+        EspnBoxscoreResponse summary = summary("cbb");
+
+        assertThat(stats(summary)).containsEntry("41 pointsInPaint", "36").hasSize(50);
+        assertThat(leaders(summary)).containsEntry("41 points", "N. Hines 17").hasSize(6);
+        assertThat(detailsMapper.toScoringPlays(summary, League.CBB, new Game())).isEmpty();
+        // ESPN gives the one table no name, and has the position on the player.
+        assertThat(detailsMapper.toPlayers(summary, 1)).isNotEmpty().allSatisfy(row -> {
+            assertThat(row.getKey().getCategory()).isEqualTo("players");
+            assertThat(row.getPosition()).isIn("F", "G", "C");
+        });
     }
 
     @Test

@@ -123,12 +123,15 @@ class LiveOddsServiceTest {
 
     // ESPN lists no games at all for this group in other leagues.
     @Test
-    void onlyCollegeFootballAsksForAWholeDivision() {
+    void onlyCollegeSportsAskForAWholeDivision() {
         attachOdds(League.CFB, liveGame(1));
+        attachOdds(League.CBB, liveGame(1));
         attachOdds(League.NHL, liveGame(1));
 
         verify(restTemplate).getForObject("https://espn.test/header?sport=football&league=college-football"
                 + "&limit=500&dates=20261230-20261231&groups=90", JsonNode.class);
+        verify(restTemplate).getForObject("https://espn.test/header?sport=basketball&league=mens-college-basketball"
+                + "&limit=500&dates=20261230-20261231&groups=50", JsonNode.class);
         verify(restTemplate).getForObject("https://espn.test/header?sport=hockey&league=nhl"
                 + "&limit=500&dates=20261230-20261231", JsonNode.class);
     }

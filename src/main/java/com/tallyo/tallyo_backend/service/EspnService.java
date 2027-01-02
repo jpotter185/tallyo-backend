@@ -6,6 +6,7 @@ import com.tallyo.tallyo_backend.entity.GameLeader;
 import com.tallyo.tallyo_backend.entity.GamePlayer;
 import com.tallyo.tallyo_backend.entity.GameStat;
 import com.tallyo.tallyo_backend.enums.League;
+import com.tallyo.tallyo_backend.enums.Sport;
 import com.tallyo.tallyo_backend.mapper.EspnBoxScoreMapper;
 import com.tallyo.tallyo_backend.mapper.EspnGameMapper;
 import com.tallyo.tallyo_backend.mapper.EspnSummaryDetailsMapper;
@@ -88,7 +89,8 @@ public class EspnService {
         int resolvedYear = year == 0 ? Year.now().getValue() : year;
         List<Game> games = fetchScheduleForRange(league,
                 LocalDate.of(resolvedYear, 1, 1), LocalDate.of(resolvedYear, 12, 31)).games();
-        if (withStats) {
+        // Details that aren't stored would be deleted again by the next save.
+        if (withStats && !league.loadsDetailsOnDemand()) {
             games.forEach(game -> attachStatsToGame(game, league));
         }
         return games;
@@ -97,8 +99,8 @@ public class EspnService {
     // One request a day, because ESPN's scoreboard answers 400 to a "dates=START-END" range,
     // even for one day. A game can be on more than one day's scoreboard.
     private List<Game> fetchDay(League league, LocalDate day) {
-        String url = leagueUrl(league) + String.format("/scoreboard?limit=%d&dates=%s",
-                espnApiProperties.getScoreboard().getLimit(), day.format(SCOREBOARD_DATE));
+        String url = leagueUrl(league) + String.format("/scoreboard?limit=%d%s&dates=%s",
+                espnApiProperties.getScoreboard().getLimit(), scoreboardGroup(league), day.format(SCOREBOARD_DATE));
         try {
             EspnScoreboardResponse scoreboard = restTemplate.getForObject(url, EspnScoreboardResponse.class);
             // ESPN lists no games as an empty list. Without one, the day isn't known to be empty.
@@ -127,8 +129,7 @@ public class EspnService {
             game.addStats(toGameStats(summary, game.getId()));
             // The summary can lag the scoreboard at the start of a game (or be fetched before
             // it, by a backfill). Its leaders are season leaders then, not this game's.
-            boolean isPregame = PREGAME_STATE.equals(espnSummaryDetailsMapper.toGameState(summary));
-            game.addLeaders(isPregame ? List.of() : espnSummaryDetailsMapper.toLeaders(summary, game.getId()));
+            game.addLeaders(isPregame(summary) ? List.of() : espnSummaryDetailsMapper.toLeaders(summary, game.getId()));
             game.addScoringPlays(espnSummaryDetailsMapper.toScoringPlays(summary, league, game));
             if (league.supportsPlayerStats()) {
                 game.addPlayers(espnSummaryDetailsMapper.toPlayers(summary, game.getId()));
@@ -151,14 +152,21 @@ public class EspnService {
     // request). Empty once it has started, when the summary lists the game's own leaders.
     public List<GameLeader> fetchSeasonLeaders(Game game, League league) {
         EspnBoxscoreResponse summary = fetchSummaryForGame(game.getId(), league);
-        if (summary == null) {
-            return List.of();
-        }
+        return summary == null ? List.of() : toSeasonLeaders(summary, game.getId());
+    }
+
+    /** Both teams' season leaders. Empty once the game has started. */
+    public List<GameLeader> toSeasonLeaders(EspnBoxscoreResponse summary, int gameId) {
         String state = espnSummaryDetailsMapper.toGameState(summary);
         if (state != null && !PREGAME_STATE.equals(state)) {
             return List.of();
         }
-        return espnSummaryDetailsMapper.toLeaders(summary, game.getId());
+        return espnSummaryDetailsMapper.toLeaders(summary, gameId);
+    }
+
+    /** Whether the summary is from before the game, so its leaders and stats are the season's. */
+    public boolean isPregame(EspnBoxscoreResponse summary) {
+        return PREGAME_STATE.equals(espnSummaryDetailsMapper.toGameState(summary));
     }
 
     // A game's player tables (one request), each with ESPN's team total on its first row.
@@ -186,6 +194,12 @@ public class EspnService {
                 .flatMap(team -> espnBoxScoreMapper.toGameStat(team, gameId).stream())
                 .filter(Objects::nonNull)
                 .collect(Collectors.toList());
+    }
+
+    // Basketball's scoreboard lists only the games of ranked teams without it. Football's is complete already.
+    private static String scoreboardGroup(League league) {
+        return league.getSport() == Sport.BASKETBALL && league.getDivisionOneGroup().isPresent()
+                ? "&groups=" + league.getDivisionOneGroup().getAsInt() : "";
     }
 
     private String leagueUrl(League league) {

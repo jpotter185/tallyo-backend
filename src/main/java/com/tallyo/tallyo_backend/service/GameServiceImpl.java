@@ -14,6 +14,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionTemplate;
 
 import java.time.Instant;
 import java.time.LocalDate;
@@ -27,12 +28,17 @@ public class GameServiceImpl implements GameService {
     private final GameRepository gameRepository;
     private final SeasonLeaderService seasonLeaderService;
     private final GameDetailsMapper gameDetailsMapper;
+    private final OpenedGameService openedGameService;
+    private final TransactionTemplate transactionTemplate;
 
     public GameServiceImpl(GameRepository gameRepository, SeasonLeaderService seasonLeaderService,
-                           GameDetailsMapper gameDetailsMapper) {
+                           GameDetailsMapper gameDetailsMapper, OpenedGameService openedGameService,
+                           TransactionTemplate transactionTemplate) {
         this.gameRepository = gameRepository;
         this.seasonLeaderService = seasonLeaderService;
         this.gameDetailsMapper = gameDetailsMapper;
+        this.openedGameService = openedGameService;
+        this.transactionTemplate = transactionTemplate;
     }
 
     @Override
@@ -70,12 +76,27 @@ public class GameServiceImpl implements GameService {
     }
 
     @Override
-    @Transactional(readOnly = true)
     public GameDetailsResponse getGameDetails(int gameId) {
-        Game game = gameRepository.findById(gameId)
-                .orElseThrow(() -> new ResourceNotFoundException("Game not found: " + gameId));
+        Game game = transactionTemplate.execute(status -> {
+            Game stored = gameRepository.findById(gameId)
+                    .orElseThrow(() -> new ResourceNotFoundException("Game not found: " + gameId));
+            if (!loadsDetailsOnDemand(stored)) {
+                Hibernate.initialize(stored.getLeaders());
+                Hibernate.initialize(stored.getScoringPlays());
+                Hibernate.initialize(stored.getPlayers());
+            }
+            return stored;
+        });
+        // After the transaction, so that waiting for ESPN doesn't hold a database connection.
+        if (loadsDetailsOnDemand(game)) {
+            return openedGameService.getDetails(game);
+        }
         return gameDetailsMapper.toResponse(game,
                 game.isAwaitingPlay() ? seasonLeaderService.findForGame(game) : List.of());
+    }
+
+    private static boolean loadsDetailsOnDemand(Game game) {
+        return game.getLeague() != null && game.getLeague().loadsDetailsOnDemand();
     }
 
     // Null when no date was asked for.
