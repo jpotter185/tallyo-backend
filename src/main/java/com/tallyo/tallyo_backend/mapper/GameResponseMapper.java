@@ -102,7 +102,7 @@ public class GameResponseMapper {
                 .build();
     }
 
-    private static StatResponse toStatResponse(Game game) {
+    static StatResponse toStatResponse(Game game) {
         if (game.getStats() == null) {
             return null;
         }

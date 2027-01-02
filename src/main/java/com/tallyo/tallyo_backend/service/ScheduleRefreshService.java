@@ -92,10 +92,13 @@ public class ScheduleRefreshService {
                 EspnService.RangeFetchResult fetched = fetchSchedule(league, start, end,
                         today.plusDays(SEASON_LOOKAHEAD_DAYS));
                 List<Game> games = fetched.games();
-                schedules.put(league, games);
+                // Their season leaders come with the rest of the details, when a game is opened.
+                if (!league.loadsDetailsOnDemand()) {
+                    schedules.put(league, games);
+                }
                 // A game missing from a day that couldn't be read isn't stale.
                 boolean canPrune = fetched.failedDays().isEmpty();
-                int[] counts = gameWriter.withLock(() -> new int[]{
+                int[] counts = gameWriter.withLock(league, () -> new int[]{
                         saveScheduleGames(games),
                         canPrune ? pruneStaleScheduledGames(league, games, start, end) : 0});
                 int saved = counts[0];

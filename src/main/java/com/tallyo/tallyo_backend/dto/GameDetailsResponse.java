@@ -15,4 +15,8 @@ public class GameDetailsResponse {
     private List<StatLeaderResponse> seasonLeaders;
     private List<ScoringPlayResponse> scoringPlays;
     private List<PlayerStatGroupResponse> players;
+    // These three are on the game itself, except in leagues whose details load on demand.
+    private StatResponse stats;
+    private String homeWinPercentage;
+    private String awayWinPercentage;
 }

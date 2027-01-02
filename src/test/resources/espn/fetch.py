@@ -6,6 +6,7 @@
   fetch.py odds football/nfl 20261231 nfl-live-odds.json 401873156
   fetch.py plays football/nfl 401873156 nfl-live-plays.json 4,9,10
   fetch.py plays baseball/mlb 401816533 mlb-plays.json 2
+  fetch.py scoreboard basketball/mens-college-basketball 20261231 cbb-scoreboard.json 401920583
 
 The third argument is a day or a game id, the last one the games to keep. For plays, the last one
 is the drives to keep in football, counted from 0, and the periods in the other sports. Values are left as ESPN sent them. Long lists
@@ -31,7 +32,8 @@ EVENT = {
                                         "homeTimeouts", "awayTimeouts", "balls", "strikes", "outs")},
                       "lastPlay": {"id": 1, "text": 1}},
         "competitors": {"id": 1, "homeAway": 1, "winner": 1, "score": 1, "records": 1, "curatedRank": 1, "team": TEAM}}}
-ATHLETE = {k: 1 for k in ("id", "firstName", "lastName", "fullName", "displayName", "shortName")}
+ATHLETE = {**{k: 1 for k in ("id", "firstName", "lastName", "fullName", "displayName", "shortName")},
+           "position": {"abbreviation": 1}}
 PLAY = {"id": 1, "text": 1, "homeScore": 1, "awayScore": 1, "period": 1, "clock": 1, "atBatId": 1, "scoringPlay": 1,
         "scoringType": 1, "type": 1, "team": {"id": 1, "abbreviation": 1}}
 LINES = {k: {"line": 1, "odds": 1} for k in ("open", "close", "current")}
@@ -96,6 +98,8 @@ def main():
     url = f"{BASE}/{league}/{query}"
     if kind == "odds":
         url = f"{SCORE_STRIP}?sport={league.replace('/', '&league=')}&dates={what}"
+    if league == "basketball/mens-college-basketball" and kind in ("scoreboard", "odds"):
+        url += "&groups=50"  # all of Division I
     with urllib.request.urlopen(url, timeout=30) as response:
         full = json.load(response)
     if kind == "scoreboard":

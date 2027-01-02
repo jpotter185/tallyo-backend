@@ -21,9 +21,12 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.endsWith;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 class EspnServiceTest {
@@ -105,6 +108,35 @@ class EspnServiceTest {
         assertThat(espnService.fetchGames(League.NHL, start, start.plusDays(2))).containsExactly(game);
         assertThatThrownBy(() -> espnService.fetchGames(League.NHL, start, start.plusDays(3)))
                 .isInstanceOf(ResourceAccessException.class);
+    }
+
+    // ESPN lists only the games of ranked teams otherwise. College football's list is complete without it.
+    @Test
+    void basketballScoreboardIsAskedForAllOfDivisionOne() {
+        when(restTemplate.getForObject(anyString(), eq(EspnScoreboardResponse.class)))
+                .thenReturn(EspnScoreboardResponse.builder().events(List.of()).build());
+        LocalDate day = LocalDate.of(2027, 1, 2);
+
+        espnService.fetchGames(League.CBB, day, day);
+        espnService.fetchGames(League.CFB, day, day);
+
+        verify(restTemplate).getForObject("https://espn.test/basketball/mens-college-basketball/scoreboard"
+                + "?limit=1000&groups=50&dates=20270102", EspnScoreboardResponse.class);
+        verify(restTemplate).getForObject("https://espn.test/football/college-football/scoreboard"
+                + "?limit=1000&dates=20270102", EspnScoreboardResponse.class);
+    }
+
+    // About 6,000 requests a season, for details that aren't stored.
+    @Test
+    void backfillNeverReadsTheDetailsOfALeagueThatLoadsThemOnDemand() {
+        Event event = mock(Event.class);
+        when(espnGameMapper.toGame(event, League.CBB)).thenReturn(Game.builder().id(1).build());
+        when(restTemplate.getForObject(anyString(), eq(EspnScoreboardResponse.class)))
+                .thenReturn(EspnScoreboardResponse.builder().events(List.of(event)).build());
+
+        assertThat(espnService.fetchYear(League.CBB, 2026, true)).hasSize(1);
+
+        verify(restTemplate, never()).getForObject(anyString(), eq(EspnBoxscoreResponse.class));
     }
 
     @Test

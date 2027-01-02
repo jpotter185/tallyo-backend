@@ -1,0 +1,300 @@
+{
+ "boxscore": {
+  "teams": [
+   {
+    "team": {
+     "id": "12",
+     "abbreviation": "ARIZ"
+    },
+    "statistics": [
+     {
+      "name": "streak",
+      "displayValue": "W4",
+      "label": "Streak"
+     },
+     {
+      "name": "avgPointsAgainst",
+      "displayValue": "72.7",
+      "label": "Points Against"
+     },
+     {
+      "name": "avgPoints",
+      "displayValue": "89.4",
+      "label": "Points Per Game"
+     },
+     {
+      "name": "fieldGoalPct",
+      "displayValue": "51",
+      "label": "Field Goal %"
+     },
+     {
+      "name": "threePointFieldGoalPct",
+      "displayValue": "38",
+      "label": "Three Point %"
+     },
+     {
+      "name": "avgRebounds",
+      "displayValue": "40.4",
+      "label": "Rebounds Per Game"
+     },
+     {
+      "name": "avgAssists",
+      "displayValue": "17.5",
+      "label": "Assists Per Game"
+     },
+     {
+      "name": "avgBlocks",
+      "displayValue": "4.3",
+      "label": "Blocks Per Game"
+     },
+     {
+      "name": "avgSteals",
+      "displayValue": "8.1",
+      "label": "Steals Per Game"
+     },
+     {
+      "name": "avgTeamTurnovers",
+      "displayValue": "0.1",
+      "label": "Team Turnovers Per Game"
+     },
+     {
+      "name": "avgTotalTurnovers",
+      "displayValue": "11.4",
+      "label": "Total Turnovers Per Game"
+     },
+     {
+      "name": "avgPointsAgainst",
+      "displayValue": "72.7",
+      "label": "Points Against"
+     }
+    ],
+    "homeAway": "away"
+   },
+   {
+    "team": {
+     "id": "66",
+     "abbreviation": "ISU"
+    },
+    "statistics": [
+     {
+      "name": "streak",
+      "displayValue": "W7",
+      "label": "Streak"
+     },
+     {
+      "name": "avgPointsAgainst",
+      "displayValue": "56.9",
+      "label": "Points Against"
+     },
+     {
+      "name": "avgPoints",
+      "displayValue": "78.6",
+      "label": "Points Per Game"
+     },
+     {
+      "name": "fieldGoalPct",
+      "displayValue": "46",
+      "label": "Field Goal %"
+     },
+     {
+      "name": "threePointFieldGoalPct",
+      "displayValue": "33",
+      "label": "Three Point %"
+     },
+     {
+      "name": "avgRebounds",
+      "displayValue": "38.2",
+      "label": "Rebounds Per Game"
+     },
+     {
+      "name": "avgAssists",
+      "displayValue": "15.6",
+      "label": "Assists Per Game"
+     },
+     {
+      "name": "avgBlocks",
+      "displayValue": "3.1",
+      "label": "Blocks Per Game"
+     },
+     {
+      "name": "avgSteals",
+      "displayValue": "12.9",
+      "label": "Steals Per Game"
+     },
+     {
+      "name": "avgTeamTurnovers",
+      "displayValue": "0.4",
+      "label": "Team Turnovers Per Game"
+     },
+     {
+      "name": "avgTotalTurnovers",
+      "displayValue": "12.6",
+      "label": "Total Turnovers Per Game"
+     },
+     {
+      "name": "avgPointsAgainst",
+      "displayValue": "56.9",
+      "label": "Points Against"
+     }
+    ],
+    "homeAway": "home"
+   }
+  ]
+ },
+ "leaders": [
+  {
+   "team": {
+    "id": "66",
+    "abbreviation": "ISU"
+   },
+   "leaders": [
+    {
+     "name": "pointsPerGame",
+     "displayName": "Points",
+     "leaders": [
+      {
+       "displayValue": "16.4",
+       "value": 16.428571701049805,
+       "athlete": {
+        "id": "5226071",
+        "lastName": "Singleton",
+        "fullName": "Tre Singleton",
+        "displayName": "Tre Singleton",
+        "shortName": "T. Singleton",
+        "position": {
+         "abbreviation": "F"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "assistsPerGame",
+     "displayName": "Assists",
+     "leaders": [
+      {
+       "displayValue": "5.0",
+       "value": 5.0,
+       "athlete": {
+        "id": "5106254",
+        "lastName": "Lipsey",
+        "fullName": "Tamin Lipsey",
+        "displayName": "Tamin Lipsey",
+        "shortName": "T. Lipsey",
+        "position": {
+         "abbreviation": "G"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "reboundsPerGame",
+     "displayName": "Rebounds",
+     "leaders": [
+      {
+       "displayValue": "6.9",
+       "value": 6.9285712242126465,
+       "athlete": {
+        "id": "5079838",
+        "lastName": "Buchanan",
+        "fullName": "Blake Buchanan",
+        "displayName": "Blake Buchanan",
+        "shortName": "B. Buchanan",
+        "position": {
+         "abbreviation": "F"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "team": {
+    "id": "12",
+    "abbreviation": "ARIZ"
+   },
+   "leaders": [
+    {
+     "name": "pointsPerGame",
+     "displayName": "Points",
+     "leaders": [
+      {
+       "displayValue": "21.0",
+       "value": 21.0,
+       "athlete": {
+        "id": "5174954",
+        "lastName": "Krivas",
+        "fullName": "Motiejus Krivas",
+        "displayName": "Motiejus Krivas",
+        "shortName": "M. Krivas",
+        "position": {
+         "abbreviation": "C"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "assistsPerGame",
+     "displayName": "Assists",
+     "leaders": [
+      {
+       "displayValue": "4.9",
+       "value": 4.909090995788574,
+       "athlete": {
+        "id": "5311896",
+        "lastName": "Kharchenkov",
+        "fullName": "Ivan Kharchenkov",
+        "displayName": "Ivan Kharchenkov",
+        "shortName": "I. Kharchenkov",
+        "position": {
+         "abbreviation": "F"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "reboundsPerGame",
+     "displayName": "Rebounds",
+     "leaders": [
+      {
+       "displayValue": "10.5",
+       "value": 10.5,
+       "athlete": {
+        "id": "5174954",
+        "lastName": "Krivas",
+        "fullName": "Motiejus Krivas",
+        "displayName": "Motiejus Krivas",
+        "shortName": "M. Krivas",
+        "position": {
+         "abbreviation": "C"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "header": {
+  "id": "401922769",
+  "competitions": [
+   {
+    "status": {
+     "type": {
+      "id": "1",
+      "name": "STATUS_SCHEDULED",
+      "state": "pre",
+      "completed": false,
+      "description": "Scheduled",
+      "detail": "Sat, January 2nd at 12:00 PM EST",
+      "shortDetail": "1/2 - 12:00 PM EST"
+     }
+    }
+   }
+  ]
+ }
+}

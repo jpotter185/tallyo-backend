@@ -1,0 +1,260 @@
+{
+ "events": [
+  {
+   "id": "401920583",
+   "date": "2027-01-01T00:00Z",
+   "name": "UConn Huskies at Butler Bulldogs",
+   "season": {
+    "year": 2027,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "competitions": [
+    {
+     "id": "401920583",
+     "venue": {
+      "fullName": "Hinkle Fieldhouse",
+      "address": {
+       "city": "Indianapolis",
+       "state": "IN"
+      }
+     },
+     "competitors": [
+      {
+       "id": "2086",
+       "homeAway": "home",
+       "winner": false,
+       "team": {
+        "id": "2086",
+        "location": "Butler",
+        "abbreviation": "BTLR",
+        "displayName": "Butler Bulldogs",
+        "color": "0d1361",
+        "alternateColor": "00a3e0",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2086.png"
+       },
+       "score": "60",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "8-7"
+        },
+        {
+         "name": "Home",
+         "type": "home",
+         "summary": "7-3"
+        },
+        {
+         "name": "Road",
+         "type": "road",
+         "summary": "0-3"
+        },
+        {
+         "name": "vs. Conf.",
+         "type": "vsconf",
+         "summary": "0-3"
+        }
+       ]
+      },
+      {
+       "id": "41",
+       "homeAway": "away",
+       "winner": true,
+       "team": {
+        "id": "41",
+        "location": "UConn",
+        "abbreviation": "CONN",
+        "displayName": "UConn Huskies",
+        "color": "0c2340",
+        "alternateColor": "a2aaad",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/41.png"
+       },
+       "score": "72",
+       "curatedRank": {
+        "current": 21
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "10-4"
+        },
+        {
+         "name": "Home",
+         "type": "home",
+         "summary": "8-0"
+        },
+        {
+         "name": "Road",
+         "type": "road",
+         "summary": "1-1"
+        },
+        {
+         "name": "vs. Conf.",
+         "type": "vsconf",
+         "summary": "2-0"
+        }
+       ]
+      }
+     ],
+     "notes": [],
+     "status": {
+      "clock": 0.0,
+      "displayClock": "0:00",
+      "period": 2,
+      "type": {
+       "id": "3",
+       "name": "STATUS_FINAL",
+       "state": "post",
+       "completed": true,
+       "description": "Final",
+       "detail": "Final",
+       "shortDetail": "Final"
+      }
+     },
+     "startDate": "2027-01-01T00:00Z",
+     "broadcast": "FS1"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://www.espn.com/mens-college-basketball/game/_/gameId/401920583/uconn-butler"
+    }
+   ]
+  },
+  {
+   "id": "401917387",
+   "date": "2026-12-31T22:00Z",
+   "name": "UC San Diego Tritons at Cal State Fullerton Titans",
+   "season": {
+    "year": 2027,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "competitions": [
+    {
+     "id": "401917387",
+     "venue": {
+      "fullName": "Titan Gym",
+      "address": {
+       "city": "Fullerton",
+       "state": "CA"
+      }
+     },
+     "competitors": [
+      {
+       "id": "2239",
+       "homeAway": "home",
+       "winner": false,
+       "team": {
+        "id": "2239",
+        "location": "Cal State Fullerton",
+        "abbreviation": "CSUF",
+        "displayName": "Cal State Fullerton Titans",
+        "color": "003767",
+        "alternateColor": "ff8300",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2239.png"
+       },
+       "score": "92",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "8-5"
+        },
+        {
+         "name": "Home",
+         "type": "home",
+         "summary": "5-2"
+        },
+        {
+         "name": "Road",
+         "type": "road",
+         "summary": "3-3"
+        },
+        {
+         "name": "vs. Conf.",
+         "type": "vsconf",
+         "summary": "1-2"
+        }
+       ]
+      },
+      {
+       "id": "28",
+       "homeAway": "away",
+       "winner": true,
+       "team": {
+        "id": "28",
+        "location": "UC San Diego",
+        "abbreviation": "UCSD",
+        "displayName": "UC San Diego Tritons",
+        "color": "000000",
+        "alternateColor": "ffcd00",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/28.png"
+       },
+       "score": "101",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "6-7"
+        },
+        {
+         "name": "Home",
+         "type": "home",
+         "summary": "5-1"
+        },
+        {
+         "name": "Road",
+         "type": "road",
+         "summary": "1-4"
+        },
+        {
+         "name": "vs. Conf.",
+         "type": "vsconf",
+         "summary": "1-2"
+        }
+       ]
+      }
+     ],
+     "notes": [],
+     "status": {
+      "clock": 0.0,
+      "displayClock": "0:00",
+      "period": 3,
+      "type": {
+       "id": "3",
+       "name": "STATUS_FINAL",
+       "state": "post",
+       "completed": true,
+       "description": "Final",
+       "detail": "Final/OT",
+       "shortDetail": "Final/OT"
+      }
+     },
+     "startDate": "2026-12-31T22:00Z",
+     "broadcast": "ESPN+"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://www.espn.com/mens-college-basketball/game/_/gameId/401917387/uc-san-diego-fullerton"
+    }
+   ]
+  }
+ ]
+}

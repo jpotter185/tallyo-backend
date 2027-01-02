@@ -36,7 +36,7 @@ public class RestTemplateConfig {
         restTemplate.setInterceptors(List.of((request, body, execution) -> {
             request.getHeaders().set("User-Agent", ESPN_USER_AGENT);
             return execution.execute(request, body);
-        }));
+        }, new GzipInterceptor()));
         return restTemplate;
     }
 }

@@ -1,5 +1,8 @@
 package com.tallyo.tallyo_backend.mapper;
 
+import com.tallyo.tallyo_backend.enums.League;
+import com.tallyo.tallyo_backend.enums.Sport;
+
 import java.util.Comparator;
 import java.util.List;
 
@@ -17,16 +20,25 @@ public final class StatDisplayOrder {
             "goals", "assists", "points",
             "totalShots", "accuratePasses", "defensiveInterventions", "saves");
 
+    // ESPN's basketball leaders, of a game and of a season. Apart, because hockey has assists before points.
+    private static final List<String> BASKETBALL_LEADERS = List.of(
+            "points", "rebounds", "assists", "pointsPerGame", "reboundsPerGame", "assistsPerGame");
+
     // ESPN box score stat groups (football, then baseball).
     private static final List<String> PLAYER_CATEGORIES = List.of(
             "passing", "rushing", "receiving", "fumbles", "defensive", "interceptions",
             "kickReturns", "puntReturns", "kicking", "punting",
             "batting", "pitching");
 
-    public static final Comparator<String> LEADER_ORDER = byRankThenName(LEADERS);
+    private static final Comparator<String> LEADER_ORDER = byRankThenName(LEADERS);
+    private static final Comparator<String> BASKETBALL_LEADER_ORDER = byRankThenName(BASKETBALL_LEADERS);
     public static final Comparator<String> PLAYER_CATEGORY_ORDER = byRankThenName(PLAYER_CATEGORIES);
 
     private StatDisplayOrder() {
+    }
+
+    public static Comparator<String> leaderOrder(League league) {
+        return league != null && league.getSport() == Sport.BASKETBALL ? BASKETBALL_LEADER_ORDER : LEADER_ORDER;
     }
 
     private static Comparator<String> byRankThenName(List<String> ranked) {

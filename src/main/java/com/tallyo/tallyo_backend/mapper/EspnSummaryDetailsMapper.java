@@ -35,6 +35,8 @@ import static com.tallyo.tallyo_backend.mapper.EspnJson.textOrNull;
 @Component
 public class EspnSummaryDetailsMapper {
 
+    private static final String ONLY_PLAYER_GROUP = "players";
+
     /** ESPN's state for the summary's game: "pre", "in" or "post". Null if the summary doesn't say. */
     public String toGameState(EspnBoxscoreResponse summary) {
         JsonNode header = summary.getHeader();
@@ -44,7 +46,7 @@ public class EspnSummaryDetailsMapper {
 
     /**
      * Sets each team's chance to win, from 0 to 1, as ESPN gives it after the latest play. ESPN
-     * has these for football and baseball only, so in other leagues the game has none. It lists
+     * has these for football, baseball and basketball only, so in other leagues the game has none. It lists
      * the home team's chance and the chance of a tie, and the away team has the rest.
      */
     public void setWinPercentages(EspnBoxscoreResponse summary, Game game) {
@@ -140,13 +142,16 @@ public class EspnSummaryDetailsMapper {
             }
             for (JsonNode statGroup : teamBlock.path("statistics")) {
                 // Baseball labels groups by "type" (batting/pitching); football only
-                // has "name" (passing/rushing/receiving/...).
+                // has "name" (passing/rushing/receiving/...). Basketball has one group without either.
                 String category = textOrNull(statGroup.path("type"));
                 if (category == null) {
                     category = textOrNull(statGroup.path("name"));
                 }
+                if (category == null) {
+                    category = ONLY_PLAYER_GROUP;
+                }
                 String labels = joinValues(statGroup.path("labels"));
-                if (category == null || labels == null) {
+                if (labels == null) {
                     continue;
                 }
                 String totals = teamTotals(statGroup);
@@ -162,7 +167,7 @@ public class EspnSummaryDetailsMapper {
                             .key(new GamePlayerKey(gameId, teamId, playerId, category))
                             .playerName(fullName(athlete))
                             .playerShortName(shortName(athlete))
-                            .position(textOrNull(athleteEntry.path("position").path("abbreviation")))
+                            .position(position(athleteEntry))
                             .batOrder(intOrNull(athleteEntry.path("batOrder")))
                             // Football athletes carry no starter flag; null (not false) keeps
                             // the frontend from rendering every row as a bench player.
@@ -209,6 +214,13 @@ public class EspnSummaryDetailsMapper {
             return firstName.charAt(0) + ". " + lastName;
         }
         return textOrNull(athlete.path("displayName"));
+    }
+
+    // Basketball has it on the athlete.
+    private String position(JsonNode athleteEntry) {
+        String position = textOrNull(athleteEntry.path("position").path("abbreviation"));
+        return position != null ? position
+                : textOrNull(athleteEntry.path("athlete").path("position").path("abbreviation"));
     }
 
     private String joinValues(JsonNode arrayNode) {
@@ -273,6 +285,8 @@ public class EspnSummaryDetailsMapper {
             case FOOTBALL -> summary.getScoringPlays();
             case HOCKEY, BASEBALL -> summary.getPlays();
             case SOCCER -> summary.getKeyEvents();
+            // A game has about 80, so they'd only repeat the play by play.
+            case BASKETBALL -> null;
         };
     }
 

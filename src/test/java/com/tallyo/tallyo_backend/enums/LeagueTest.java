@@ -23,7 +23,8 @@ class LeagueTest {
                         tuple("nfl", "season", true, "football", "away-left", true, true),
                         tuple("cfb", "season", true, "football", "away-left", true, true),
                         tuple("nhl", "date", false, "hockey", "away-left", false, false),
-                        tuple("mlb", "date", false, "baseball", "away-left", true, true));
+                        tuple("mlb", "date", false, "baseball", "away-left", true, true),
+                        tuple("cbb", "date", false, "basketball", "away-left", true, true));
         assertThat(League.active()).allSatisfy(league -> {
             assertThat(league.supportsStandings()).isTrue();
             assertThat(league.supportsLiveDetails()).isTrue();
@@ -31,9 +32,11 @@ class LeagueTest {
     }
 
     @Test
-    void onlyTheseLeaguesHaveInjuriesAndRankings() {
+    void onlyTheseLeaguesHaveTheseFeatures() {
         assertThat(Arrays.stream(League.values()).filter(League::supportsInjuries)).containsExactly(League.NFL);
-        assertThat(Arrays.stream(League.values()).filter(League::hasRankings)).containsExactly(League.CFB);
+        assertThat(Arrays.stream(League.values()).filter(League::hasRankings))
+                .containsExactly(League.CFB, League.CBB);
+        assertThat(Arrays.stream(League.values()).filter(League::loadsDetailsOnDemand)).containsExactly(League.CBB);
         assertThat(Arrays.stream(League.values()).filter(League::isRetired)).containsExactly(League.WORLD_CUP);
     }
 

@@ -16,6 +16,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.regex.Pattern;
 
 /**
  * Maps ESPN standings payloads into standings groups. ESPN's response shape
@@ -27,6 +28,10 @@ import java.util.Set;
 public class EspnStandingsMapper {
 
     private static final Logger log = LoggerFactory.getLogger(EspnStandingsMapper.class);
+
+    // College basketball repeats every stat for home and road games and for games against ranked teams, like
+    // "home_pointsfor". Those are most of the payload, and the records they come from ("home") have their own entry.
+    private static final Pattern SPLIT_STAT = Pattern.compile("(home|road|vs(ap|usa)rankedteams)_.+");
 
     private static final String FALLBACK_LOGO =
             "https://a.espncdn.com/i/teamlogos/leagues/500/nhl.png";
@@ -177,7 +182,7 @@ public class EspnStandingsMapper {
         for (JsonNode stat : standingEntry.path("stats")) {
             String type = textOrDefault(stat.path("type"), null);
             String displayValue = textOrDefault(stat.path("displayValue"), null);
-            if (type != null && displayValue != null) {
+            if (type != null && displayValue != null && !SPLIT_STAT.matcher(type).matches()) {
                 stats.put(type, displayValue);
             }
         }

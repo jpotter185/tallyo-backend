@@ -19,7 +19,10 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-/** Keeps the games being played up to date, every 20 seconds. */
+/**
+ * Keeps the games being played up to date, every 20 seconds, with their stats. Leagues whose details load on demand
+ * have a job of their own, {@link ScoreUpdateService}.
+ */
 @Service
 public class LiveGameService {
 
@@ -58,7 +61,7 @@ public class LiveGameService {
         try {
             leagues = gameRepository.findLeaguesNeedingUpdate().stream()
                     .map(League::valueOf)
-                    .filter(league -> !league.isRetired())
+                    .filter(league -> !league.isRetired() && !league.loadsDetailsOnDemand())
                     .toList();
         } catch (Exception e) {
             logger.error("Could not check for live games: {}", e.getMessage());
@@ -76,7 +79,7 @@ public class LiveGameService {
             try {
                 List<Game> games = espnService.fetchGames(league, today.minusDays(1), today);
                 liveOddsService.attachOdds(games, league, today.minusDays(1), today);
-                updatedGameCount += gameWriter.withLock(() -> updateLiveGames(league, games));
+                updatedGameCount += gameWriter.withLock(league, () -> updateLiveGames(league, games));
             } catch (Exception e) {
                 logger.error("Error updating games for league {}:", league, e);
             }
@@ -119,7 +122,14 @@ public class LiveGameService {
         List<Game> toSave = toUpdate.stream()
                 .filter(game -> !incomplete.contains(game.getId()))
                 .toList();
-        toSave.stream()
+        setFinalSince(toSave, stored, now);
+        gameWriter.keepCurrentTeams(toSave);
+        gameWriter.saveGames(toSave);
+        return toSave.size();
+    }
+
+    static void setFinalSince(List<Game> games, Map<Integer, StoredGame> stored, Instant now) {
+        games.stream()
                 .filter(Game::isFinal)
                 .forEach(game -> {
                     StoredGame existing = stored.get(game.getId());
@@ -127,14 +137,11 @@ public class LiveGameService {
                     game.setFinalSince(wasFinal && existing.finalSince() != null
                             ? existing.finalSince() : now);
                 });
-        gameWriter.keepCurrentTeams(toSave);
-        gameWriter.saveGames(toSave);
-        return toSave.size();
     }
 
     // The scoreboard has no line once a game starts. The live odds come with it, but a game
     // without them keeps the stored one while it's played.
-    private static void keepPregameLines(List<Game> games, Map<Integer, StoredGame> stored) {
+    static void keepPregameLines(List<Game> games, Map<Integer, StoredGame> stored) {
         games.stream()
                 .filter(game -> game.isLive() && game.getSpreadText() == null && stored.containsKey(game.getId()))
                 .forEach(game -> game.setSpreadText(stored.get(game.getId()).spreadText()));

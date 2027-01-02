@@ -5,6 +5,7 @@ import com.tallyo.tallyo_backend.mapper.GameDetailsMapper;
 import com.tallyo.tallyo_backend.repository.GameRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.transaction.support.TransactionTemplate;
 
 import java.time.Instant;
 
@@ -15,7 +16,7 @@ class GameServiceImplTest {
 
     private final GameRepository gameRepository = mock(GameRepository.class);
     private final GameServiceImpl service = new GameServiceImpl(gameRepository, mock(SeasonLeaderService.class),
-            new GameDetailsMapper());
+            new GameDetailsMapper(), mock(OpenedGameService.class), mock(TransactionTemplate.class));
 
     @Test
     void searchPassesTheDayInTheCallersZoneAndTheTeamInLowerCase() {

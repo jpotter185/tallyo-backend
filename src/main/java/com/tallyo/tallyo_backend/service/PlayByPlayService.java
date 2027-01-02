@@ -24,7 +24,8 @@ import java.util.stream.IntStream;
  * Each game's play by play. It's kept in memory only, since ESPN still has the plays of old
  * games. Live games cost no request of their own: the live job hands over the summary it reads
  * every 20 seconds. ESPN is only asked for a game that nobody has opened for a while, or that
- * the live job isn't reading.
+ * the live job isn't reading. In leagues whose details load on demand, the plays come with them
+ * from {@link OpenedGameService}.
  */
 @Service
 public class PlayByPlayService {
@@ -43,6 +44,7 @@ public class PlayByPlayService {
     private final GameRepository gameRepository;
     private final EspnService espnService;
     private final EspnPlayByPlayMapper mapper;
+    private final OpenedGameService openedGameService;
     private final Clock clock;
 
     // The games read longest ago are dropped first. Guarded by itself.
@@ -60,10 +62,11 @@ public class PlayByPlayService {
     }
 
     public PlayByPlayService(GameRepository gameRepository, EspnService espnService,
-                             EspnPlayByPlayMapper mapper, Clock clock) {
+                             EspnPlayByPlayMapper mapper, OpenedGameService openedGameService, Clock clock) {
         this.gameRepository = gameRepository;
         this.espnService = espnService;
         this.mapper = mapper;
+        this.openedGameService = openedGameService;
         this.clock = clock;
     }
 
@@ -71,10 +74,16 @@ public class PlayByPlayService {
     public PlayByPlayResponse getPlays(int gameId) {
         Kept entry = find(gameId);
         if (!isFresh(entry)) {
+            Game game = gameRepository.findById(gameId)
+                    .orElseThrow(() -> new ResourceNotFoundException("Game not found: " + gameId));
+            if (game.getLeague() != null && game.getLeague().loadsDetailsOnDemand()) {
+                // Before the lock, which games of other leagues share.
+                return openedGameService.getPlays(game);
+            }
             synchronized (fetchLocks.get(Math.floorMod(gameId, fetchLocks.size()))) {
                 entry = find(gameId);
                 if (!isFresh(entry)) {
-                    entry = load(gameId, entry);
+                    entry = load(game, entry);
                 }
             }
         }
@@ -102,9 +111,8 @@ public class PlayByPlayService {
         }
     }
 
-    private Kept load(int gameId, Kept old) {
-        Game game = gameRepository.findById(gameId)
-                .orElseThrow(() -> new ResourceNotFoundException("Game not found: " + gameId));
+    private Kept load(Game game, Kept old) {
+        int gameId = game.getId();
         if (game.isAwaitingPlay()) {
             return new Kept(new PlayByPlayResponse(String.valueOf(gameId), List.of()), clock.instant());
         }

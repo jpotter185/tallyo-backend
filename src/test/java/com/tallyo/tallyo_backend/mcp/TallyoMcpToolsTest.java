@@ -90,7 +90,7 @@ class TallyoMcpToolsTest {
         assertThat(TallyoMcpTools.league("NFL")).isEqualTo(League.NFL);
         assertThat(TallyoMcpTools.league(" mlb ")).isEqualTo(League.MLB);
         assertThatThrownBy(() -> TallyoMcpTools.league("xfl"))
-                .isInstanceOf(InvalidRequestException.class).hasMessageContaining("nfl, cfb, nhl, mls, or mlb");
+                .isInstanceOf(InvalidRequestException.class).hasMessageContaining("nfl, cfb, nhl, mls, mlb, or cbb");
     }
 
     @Test

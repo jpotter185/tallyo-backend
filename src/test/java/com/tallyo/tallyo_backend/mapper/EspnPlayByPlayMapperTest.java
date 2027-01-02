@@ -45,6 +45,25 @@ class EspnPlayByPlayMapperTest {
         assertThat(quarters.get(1).getGroups().get(0)).isSameAs(quarters.get(0).getGroups().get(0));
     }
 
+    @Test
+    void basketballHasOneListOfPlaysPerHalfAndOvertimeWithoutSubstitutions() {
+        List<PlayPeriodResponse> periods = plays("cbb", League.CBB);
+
+        assertThat(periods).singleElement().satisfies(period -> {
+            assertThat(period.getNumber()).isEqualTo(3);
+            assertThat(period.getLabel()).isEqualTo("OT");
+            assertThat(period.getGroups()).hasSize(1);
+        });
+        List<PlayResponse> plays = periods.get(0).getGroups().get(0).getPlays();
+        assertThat(plays).extracting(PlayResponse::getText).noneMatch(text -> text.contains("subbing"))
+                .endsWith("End of 1st OT", "End of Game");
+        assertThat(plays).filteredOn(PlayResponse::isScoringPlay).isNotEmpty().allSatisfy(play -> {
+            assertThat(play.getTeamId()).isIn("28", "2239");
+            assertThat(play.getHomeScore()).isNotNull();
+            assertThat(play.getClock()).isNotNull();
+        });
+    }
+
     // ESPN lists it as the last of the previous drives too.
     @Test
     void driveBeingPlayedIsListedOnceAndHasNoResult() {

@@ -91,30 +91,40 @@ public class SeasonLeaderService {
         if (game.getLeague() == null || teamIds.isEmpty()) {
             return List.of();
         }
-        return repository.findByTeams(game.getLeague(), teamIds).stream()
+        return inDisplayOrder(game.getLeague(), repository.findByTeams(game.getLeague(), teamIds).stream()
                 // Rows are tagged with the game they came from, so preseason rows stay off
                 // regular-season games, and last season's off this season's.
-                .filter(leader -> leader.getYear() == game.getYear() && leader.getSeasonType() == game.getSeasonType())
-                .sorted(Comparator.comparing((TeamSeasonLeader leader) -> leader.getKey().getStatName(),
-                                StatDisplayOrder.LEADER_ORDER)
+                .filter(leader -> leader.getYear() == game.getYear()
+                        && leader.getSeasonType() == game.getSeasonType()));
+    }
+
+    static List<TeamSeasonLeader> inDisplayOrder(League league, Stream<TeamSeasonLeader> leaders) {
+        return leaders.sorted(Comparator.comparing((TeamSeasonLeader leader) -> leader.getKey().getStatName(),
+                                StatDisplayOrder.leaderOrder(league))
                         .thenComparing(leader -> leader.getKey().getTeamId()))
                 .toList();
+    }
+
+    /** @param source the game whose summary lists the leader */
+    static TeamSeasonLeader toSeasonLeader(League league, Game source, GameLeader leader, Instant updatedAt) {
+        return TeamSeasonLeader.builder()
+                .key(new TeamSeasonLeaderKey(league, leader.getKey().getTeamId(),
+                        leader.getKey().getStatName()))
+                .year(source.getYear())
+                .seasonType(source.getSeasonType())
+                .displayName(leader.getDisplayName())
+                .statValue(leader.getStatValue())
+                .displayValue(leader.getDisplayValue())
+                .playerName(leader.getPlayerName())
+                .playerShortName(leader.getPlayerShortName())
+                .updatedAt(updatedAt)
+                .build();
     }
 
     private void replaceLeaders(League league, Integer teamId, Game source, List<GameLeader> leaders) {
         Instant updatedAt = Instant.now();
         List<TeamSeasonLeader> rows = leaders.stream()
-                .map(leader -> TeamSeasonLeader.builder()
-                        .key(new TeamSeasonLeaderKey(league, teamId, leader.getKey().getStatName()))
-                        .year(source.getYear())
-                        .seasonType(source.getSeasonType())
-                        .displayName(leader.getDisplayName())
-                        .statValue(leader.getStatValue())
-                        .displayValue(leader.getDisplayValue())
-                        .playerName(leader.getPlayerName())
-                        .playerShortName(leader.getPlayerShortName())
-                        .updatedAt(updatedAt)
-                        .build())
+                .map(leader -> toSeasonLeader(league, source, leader, updatedAt))
                 .toList();
         transactionTemplate.executeWithoutResult(status -> {
             repository.deleteByTeam(league, teamId);
